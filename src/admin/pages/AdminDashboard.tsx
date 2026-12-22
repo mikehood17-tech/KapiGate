@@ -55,7 +55,7 @@ export function AdminDashboard() {
   return (
     <div className="admin-page">
       <AdminPageHeader
-        title="Dashboard"
+        title="Дашборд"
         description="Users, spend, keys and request health."
         actions={
           <Link className="btn btn-primary" to="/admin/users">
@@ -69,7 +69,7 @@ export function AdminDashboard() {
         <article className="admin-stat-card">
           <div className="admin-stat-label">
             <IconWallet size={16} />
-            <span>APInex Balance</span>
+            <span>Баланс APInex</span>
           </div>
           <strong className="provider-balance">{balanceUsdFormatted}</strong>
           <small>{apinexKey ? 'Available USD wallet' : 'No key configured'}</small>
@@ -89,7 +89,7 @@ export function AdminDashboard() {
         <article className="admin-stat-card">
           <div className="admin-stat-label">
             <IconTicket size={16} />
-            <span>Subscription Balance</span>
+            <span>Баланс подписки</span>
           </div>
           <strong className="provider-balance">{subTokensFormatted}</strong>
           <small>{apinexKey?.subscriptionPlan ? apinexKey.subscriptionPlan : 'Tokens remaining'}</small>
@@ -131,7 +131,7 @@ export function AdminDashboard() {
         <article className="admin-stat-card">
           <div className="admin-stat-label">
             <IconPulse size={16} />
-            <span>Daily earnings</span>
+            <span>Доход за день</span>
           </div>
           <strong className="provider-balance">
             {(() => {
@@ -147,7 +147,7 @@ export function AdminDashboard() {
         <article className="admin-stat-card">
           <div className="admin-stat-label">
             <IconUsers size={16} />
-            <span>Total users</span>
+            <span>Всего пользователей</span>
           </div>
           <strong>{formatNumber(data.stats.users)}</strong>
           <small>{data.stats.activeUsers} active</small>
@@ -156,10 +156,10 @@ export function AdminDashboard() {
         <article className={`admin-stat-card ${data.stats.errorRate > 5 ? 'danger' : ''}`}>
           <div className="admin-stat-label">
             <IconPulse size={16} />
-            <span>Error rate</span>
+            <span>Доля ошибок</span>
           </div>
           <strong>{data.stats.errorRate.toFixed(1)}%</strong>
-          <small>Last 7 days</small>
+          <small>За 7 дней</small>
         </article>
       </section>
 
@@ -167,10 +167,10 @@ export function AdminDashboard() {
         <article className="admin-card">
           <div className="admin-card-header">
             <div>
-              <h2>Usage spend</h2>
-              <p>Total tokens processed by day (free & paid)</p>
+              <h2>Расходы на использование</h2>
+              <p>Токенов обработано по дням (бесплатные и платные)</p>
             </div>
-            <span className="admin-chip">Last 7 days</span>
+            <span className="admin-chip">7 дней</span>
           </div>
           <div className="admin-spend-chart">
             <SpendChart

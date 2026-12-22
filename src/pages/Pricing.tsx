@@ -113,23 +113,23 @@ export function PricingPage() {
       <div className="pricing-page-wrap">
         {/* Hero Header */}
         <header className="pricing-hero-head">
-          <h1>Model &amp; Token Pricing</h1>
+          <h1>Цены на модели и токены</h1>
         </header>
 
         <section className="card" aria-labelledby="subs-heading">
           <div className="subscriptions-header">
             <div>
-              <span className="subscriptions-tag">Free models</span>
-              <h2 id="subs-heading">Subscriptions</h2>
-              <p>A timed token pool. When it ends, the daily free allowance takes over.</p>
+              <span className="subscriptions-tag">Бесплатные модели</span>
+              <h2 id="subs-heading">Подписки</h2>
+              <p>Пул токенов на срок. Когда он заканчивается, действует дневной бесплатный лимит.</p>
             </div>
           </div>
           <div className="subs-plan-grid">
             {plans.map((plan) => (
               <article key={plan.key} className={`subs-plan ${plan.isFeatured ? 'is-featured' : ''}`}>
                 <strong>{plan.label}</strong>
-                <em>{plan.days} day{plan.days === 1 ? '' : 's'}</em>
-                <b>{plan.kind === 'unlimited' ? 'Unlimited' : formatTokenCount(plan.tokenLimit ?? 0)}</b>
+                <em>{plan.days} дн.</em>
+                <b>{plan.kind === 'unlimited' ? 'Без лимита' : formatTokenCount(plan.tokenLimit ?? 0)}</b>
                 <span>${Number.isInteger(plan.priceUsd) ? plan.priceUsd : plan.priceUsd.toFixed(2)}</span>
               </article>
             ))}
@@ -137,10 +137,10 @@ export function PricingPage() {
           <div className="pricing-action-bar">
             <div className="pricing-action-btns">
               <Link className="btn btn-primary" to="/register" target="_blank" rel="noreferrer">
-                Get started
+                Начать
               </Link>
               <Link className="btn btn-secondary" to="/subscriptions" target="_blank" rel="noreferrer">
-                View subscriptions
+                Посмотреть подписки
               </Link>
             </div>
           </div>
@@ -150,8 +150,8 @@ export function PricingPage() {
         <section className="pricing-models-card">
           <div className="pricing-section-top">
             <div className="pricing-section-title-wrap">
-              <h2>Pay-As-You-Go Models</h2>
-              <p>One flat <BrandName /> rate covers both input and output. Zero split markup.</p>
+              <h2>Модели с оплатой по факту</h2>
+              <p>Единый тариф <BrandName /> на ввод и вывод. Без наценки за раздельные ставки.</p>
             </div>
           </div>
 
@@ -174,7 +174,7 @@ export function PricingPage() {
 
             <input
               type="text"
-              placeholder="Search models…"
+              placeholder="Поиск моделей…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pricing-search-input"
@@ -185,11 +185,11 @@ export function PricingPage() {
             <table className="models-table">
               <thead>
                 <tr>
-                  <th className="th-name">Name</th>
-                  <th className="th-ctx">Context</th>
-                  <th className="th-price">Input / 1M</th>
-                  <th className="th-price">Output / 1M</th>
-                  <th className="th-uptime">Uptime</th>
+                  <th className="th-name">Название</th>
+                  <th className="th-ctx">Контекст</th>
+                  <th className="th-price">Ввод / 1 млн</th>
+                  <th className="th-price">Вывод / 1 млн</th>
+                  <th className="th-uptime">Доступность</th>
                   <th className="th-action" />
                 </tr>
               </thead>
@@ -232,12 +232,12 @@ export function PricingPage() {
                               <button
                                 className={`model-cell-copy ${isCopied ? 'is-copied' : ''}`}
                                 type="button"
-                                title="Copy model ID"
-                                aria-label={`Copy ${displayId}`}
+                                title="Скопировать ID модели"
+                                aria-label={`Скопировать ${displayId}`}
                                 onClick={(event) => {
                                   event.stopPropagation()
                                   void navigator.clipboard?.writeText(displayId)
-                                  toast(`Copied ${displayId}`)
+                                  toast(`Скопировано: ${displayId}`)
                                   setCopiedId(displayId)
                                   setTimeout(() => setCopiedId(null), 1800)
                                 }}
@@ -308,7 +308,7 @@ export function PricingPage() {
                             })
                           }}
                         >
-                          <span>More</span>
+                          <span>Подробнее</span>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                             <path d="M5 12h14M12 5l7 7-7 7" />
                           </svg>
@@ -328,7 +328,7 @@ export function PricingPage() {
           onClose={() => setPreview(null)}
           onCopy={(text) => {
             void navigator.clipboard?.writeText(text)
-            toast(text.includes('\n') ? 'Copied' : `Copied ${text}`)
+            toast(text.includes('\n') ? 'Скопировано' : `Скопировано: ${text}`)
           }}
         />
       </div>

@@ -22,20 +22,20 @@ export function PublicChrome({ children, newTab = true }: { children: ReactNode;
       <header className="pub-topbar">
         {item('/', <><img src="/brand/mark.png" alt="" width={28} height={28} /><strong><BrandName /></strong></>, 'pub-brand')}
         <nav className="pub-nav" aria-label="Public">
-          {onPricing ? null : item('/pricing', 'Pricing')}
-          {item('/models', 'Models')}
-          {item('/docs', 'Documentation')}
-          {item('/status', 'Status')}
+          {onPricing ? null : item('/pricing', 'Тарифы')}
+          {item('/models', 'Модели')}
+          {item('/docs', 'Документация')}
+          {item('/status', 'Статус')}
 
-          {item('/login', 'Log in', 'btn btn-secondary btn-sm')}
-          {item('/register', 'Sign up', 'btn btn-primary btn-sm')}
+          {item('/login', 'Войти', 'btn btn-secondary btn-sm')}
+          {item('/register', 'Регистрация', 'btn btn-primary btn-sm')}
         </nav>
       </header>
       <main className="pub-main">{children}</main>
       <footer className="pub-footer">
         {item('/', <BrandName />)}
-        {item('/docs', 'Documentation')}
-        {item('/models', 'Models')}
+        {item('/docs', 'Документация')}
+        {item('/models', 'Модели')}
 
       </footer>
     </div>

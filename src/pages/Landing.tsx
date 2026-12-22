@@ -141,7 +141,7 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
         {/* Controls: Custom Model Picker & Volume Slider */}
         <div className="lp-deck-controls">
           <div className="lp-deck-field has-model-picker" ref={modelPickRef}>
-            <label className="lp-deck-label">Target Model</label>
+            <label className="lp-deck-label">Модель</label>
             <div className="lp-model-picker-wrap">
               <button
                 type="button"
@@ -154,7 +154,7 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
                     <span className="lp-model-btn-name">{selected.name}</span>
                   </span>
                 ) : (
-                  <span>Select model</span>
+                  <span>Выбрать модель</span>
                 )}
                 <div className="lp-model-btn-meta">
                   {selected ? (
@@ -171,13 +171,13 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
               {modelOpen && (
                 <div className="lp-model-dropdown">
                   <div className="lp-model-dropdown-head">
-                    <span>Available Models</span>
-                    <span className="lp-model-count">{filteredOptions.length} models</span>
+                    <span>Доступные модели</span>
+                    <span className="lp-model-count">Моделей: {filteredOptions.length}</span>
                   </div>
                   <div className="lp-model-search-wrap">
                     <input
                       type="text"
-                      placeholder="Search model or provider…"
+                      placeholder="Поиск модели или провайдера…"
                       value={modelSearch}
                       onChange={(e) => setModelSearch(e.target.value)}
                       className="lp-model-search-input"
@@ -220,8 +220,8 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
 
           <div className="lp-deck-field has-volume">
             <div className="lp-deck-vol-label">
-              <span>Volume</span>
-              <strong>{millions}M Tokens</strong>
+              <span>Объём</span>
+              <strong>{millions} млн токенов</strong>
             </div>
             <input
               type="range"
@@ -232,7 +232,7 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
               onChange={(e) => setMillions(Number(e.target.value))}
               className="lp-deck-slider"
               style={{
-                background: `linear-gradient(to right, #b388ff 0%, #818cf8 ${millions}%, rgba(255, 255, 255, 0.08) ${millions}%, rgba(255, 255, 255, 0.08) 100%)`,
+                background: `linear-gradient(to right, #2f6bff 0%, #5b8cff ${millions}%, rgba(15, 23, 42, 0.10) ${millions}%, rgba(15, 23, 42, 0.10) 100%)`,
               }}
             />
             <div className="lp-deck-preset-pills">
@@ -254,17 +254,17 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
         <div className="lp-comparison-duel">
           <div className="lp-duel-card lp-duel-official">
             <div className="lp-duel-header">
-              <span className="lp-duel-tag">Direct Vendor</span>
-              <small>Official list price</small>
+              <span className="lp-duel-tag">Напрямую у вендора</span>
+              <small>Официальный прайс</small>
             </div>
             <div className="lp-duel-split-grid">
               <div className="lp-split-box">
-                <span className="lp-split-name">Input</span>
+                <span className="lp-split-name">Ввод</span>
                 <strong className="lp-split-num">{formatSpend(officialInput)}</strong>
               </div>
               <div className="lp-split-divider" />
               <div className="lp-split-box">
-                <span className="lp-split-name">Output</span>
+                <span className="lp-split-name">Вывод</span>
                 <strong className="lp-split-num">{formatSpend(officialOutput)}</strong>
               </div>
             </div>
@@ -272,10 +272,10 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
 
           <div className="lp-duel-card lp-duel-ours">
             <div className="lp-duel-header">
-              <span className="lp-duel-tag is-ours"><BrandName /> Gateway</span>
+              <span className="lp-duel-tag is-ours">Шлюз <BrandName /></span>
               {savingsMult ? (
                 <span className="lp-savings-badge">
-                  {savingsMult}× cheaper
+                  дешевле в {savingsMult}×
                 </span>
               ) : null}
             </div>
@@ -291,7 +291,7 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
 
       {/* Modern Providers Ribbon */}
       <div className="lp-deck-providers-bar">
-        <span className="lp-deck-prov-title">Upstream:</span>
+        <span className="lp-deck-prov-title">Провайдеры:</span>
         <div className="lp-deck-prov-list">
           {LANDING_PROVIDERS.map((name) => (
             <span key={name} className={`lp-deck-chip lp-deck-chip-${providerSlug(name)}`}>
@@ -349,13 +349,13 @@ export function Landing() {
             <span><BrandName /></span>
           </a>
           <nav className="lp-nav">
-            <a href="/models" target="_blank" rel="noreferrer">Models</a>
-            <a href="/docs" target="_blank" rel="noreferrer">Documentation</a>
-            <a href="/status" target="_blank" rel="noreferrer">Status</a>
+            <a href="/models" target="_blank" rel="noreferrer">Модели</a>
+            <a href="/docs" target="_blank" rel="noreferrer">Документация</a>
+            <a href="/status" target="_blank" rel="noreferrer">Статус</a>
 
           </nav>
           <div className="lp-header-actions">
-            <div className="lp-social" aria-label="Community">
+            <div className="lp-social" aria-label="Сообщество">
               {links.telegram ? (
               <a
                 className="lp-social-btn lp-social-tg"
@@ -376,7 +376,7 @@ export function Landing() {
                 href={links.x}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Follow on X"
+                aria-label="Мы в X"
                 title="X"
               >
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden>
@@ -387,15 +387,15 @@ export function Landing() {
             </div>
             {loggedIn ? (
               <a className="btn btn-primary" href="/overview" target="_blank" rel="noreferrer">
-                Open dashboard
+                Открыть кабинет
               </a>
             ) : (
               <>
                 <a className="btn btn-ghost lp-btn-login" href="/login" target="_blank" rel="noreferrer">
-                  Log in
+                  Войти
                 </a>
                 <a className="btn btn-primary" href="/register" target="_blank" rel="noreferrer">
-                  Register
+                  Регистрация
                 </a>
               </>
             )}
@@ -414,27 +414,27 @@ export function Landing() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <h1 className="lp-hero-headline">
-            Every AI Model. <br />
-            <span className="lp-hero-gradient-text">One Unified Balance.</span>
+            Все AI-модели. <br />
+            <span className="lp-hero-gradient-text">Один баланс.</span>
           </h1>
 
           <p className="lp-hero-desc">
-            Access Claude, DeepSeek, GPT, and more models 10X cheaper than official rates. Connect through a single universal API key.
+            Доступ к Claude, DeepSeek, GPT и другим моделям в 10 раз дешевле официальных тарифов. Один универсальный API-ключ для всего.
           </p>
 
           <div className="lp-metric-pill">
             <span className="lp-metric-dot" />
-            <span className="lp-metric-label">Compute from</span>
+            <span className="lp-metric-label">Цена от</span>
             <strong className="lp-metric-num">$0.00</strong>
-            <span className="lp-metric-unit">/ 1M tokens</span>
+            <span className="lp-metric-unit">за 1 млн токенов</span>
           </div>
 
           <div className="lp-hero-cta">
             <a className="btn btn-primary btn-lg lp-hero-btn-main" href={loggedIn ? '/overview' : '/register'} target="_blank" rel="noreferrer">
-              {loggedIn ? 'Open dashboard' : 'Get free API key'}
+              {loggedIn ? 'Открыть кабинет' : 'Получить API-ключ'}
             </a>
             <a className="btn btn-secondary btn-lg" href="/models" target="_blank" rel="noreferrer">
-              Explore models
+              Каталог моделей
             </a>
           </div>
         </motion.div>

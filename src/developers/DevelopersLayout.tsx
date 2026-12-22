@@ -18,25 +18,25 @@ type NavGroup = {
 
 const NAV: NavGroup[] = [
   {
-    title: 'Start',
+    title: 'Начало',
     items: [
-      { to: '/docs', label: 'Overview', end: true },
-      { to: '/docs/auth', label: 'Authentication' },
-      { to: '/docs/balance', label: 'Balance' },
-      { to: '/docs/subscription', label: 'Subscription' },
+      { to: '/docs', label: 'Обзор', end: true },
+      { to: '/docs/auth', label: 'Аутентификация' },
+      { to: '/docs/balance', label: 'Баланс' },
+      { to: '/docs/subscription', label: 'Подписка' },
       { to: '/docs/rpm', label: 'RPM' },
-      { to: '/docs/errors', label: 'Errors' },
+      { to: '/docs/errors', label: 'Ошибки' },
     ],
   },
   {
-    title: 'Models',
+    title: 'Модели',
     items: [
-      { to: '/docs/models', label: 'Catalog', end: true },
-      { to: '/docs/models/chat', label: 'Chat' },
-      { to: '/docs/models/responses', label: 'Responses' },
-      { to: '/docs/models/messages', label: 'Messages' },
-      { to: '/docs/models/decisions', label: 'Decisions' },
-      { to: '/docs/models/connect', label: 'Connect' },
+      { to: '/docs/models', label: 'Каталог', end: true },
+      { to: '/docs/models/chat', label: 'Чат' },
+      { to: '/docs/models/responses', label: 'Ответы' },
+      { to: '/docs/models/messages', label: 'Сообщения' },
+      { to: '/docs/models/decisions', label: 'Решения' },
+      { to: '/docs/models/connect', label: 'Подключение' },
     ],
   },
 ]

@@ -100,11 +100,11 @@ export function UserAuth(props: UserAuthProps) {
           <span><BrandName /></span>
         </Link>
         <div className="auth-rail-copy">
-          <p className="auth-rail-kicker">One key</p>
-          <h2>Every model. One balance.</h2>
+          <p className="auth-rail-kicker">Один ключ</p>
+          <h2>Все модели. Один баланс.</h2>
           <ul>
-            <li>OpenAI-compatible base URL</li>
-            <li>Prepaid wallet, no monthly plan</li>
+            <li>Base URL, совместимый с OpenAI</li>
+            <li>Предоплатный кошелёк, без абонплаты</li>
           </ul>
         </div>
       </aside>
@@ -116,17 +116,17 @@ export function UserAuth(props: UserAuthProps) {
             <span><BrandName /></span>
           </Link>
 
-          <p className="auth-kicker">{registering ? 'Create account' : 'Sign in'}</p>
-          <h1>{registering ? 'Start with Google' : 'Welcome back'}</h1>
+          <p className="auth-kicker">{registering ? 'Создание аккаунта' : 'Вход'}</p>
+          <h1>{registering ? 'Начните с Google' : 'С возвращением'}</h1>
           <p className="auth-lead">
-            Same button either way. An existing Google account signs in. A new one creates the account.
+            Кнопка одна для обоих случаев. Существующий аккаунт Google войдёт, новый — будет создан.
           </p>
 
           {error ? <p className="auth-error" role="alert">{error}</p> : null}
 
           {activeReferralCode ? (
             <div className="user-auth-referral-tag">
-              <span>Referral <strong>{activeReferralCode}</strong></span>
+              <span>Реферал <strong>{activeReferralCode}</strong></span>
             </div>
           ) : null}
 
@@ -136,18 +136,18 @@ export function UserAuth(props: UserAuthProps) {
               href="/api/user/auth/google"
             >
               <GoogleIcon />
-              Continue with Google
+              Продолжить с Google
             </a>
           ) : (
-            <p className="auth-error">Google sign-in is temporarily unavailable.</p>
+            <p className="auth-error">Вход через Google временно недоступен.</p>
           )}
 
 
           <p className="auth-switch">
-            {registering ? 'Already have an account?' : 'New here?'}
+            {registering ? 'Уже есть аккаунт?' : 'Впервые здесь?'}
             {' '}
             <Link to={registering ? '/login' : '/register'}>
-              {registering ? 'Sign in' : 'Create an account'}
+              {registering ? 'Войти' : 'Создать аккаунт'}
             </Link>
           </p>
         </div>

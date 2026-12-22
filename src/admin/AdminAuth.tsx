@@ -60,7 +60,7 @@ export function AdminAuth({ children }: AdminAuthProps) {
   }
 
   if (loading) {
-    return <div className="admin-loading">Checking admin session…</div>
+    return <div className="admin-loading">Проверяем сессию администратора…</div>
   }
 
   if (!user) {
@@ -73,13 +73,13 @@ export function AdminAuth({ children }: AdminAuthProps) {
             </div>
             <div>
               <strong><BrandName /></strong>
-              <small>Admin console</small>
+              <small>Админ-консоль</small>
             </div>
           </div>
           <div className="admin-login-copy">
-            <span className="eyebrow">Private workspace</span>
-            <h1>Sign in to control plane</h1>
-            <p>Manage users, models, balances and platform operations from one place.</p>
+            <span className="eyebrow">Закрытый раздел</span>
+            <h1>Вход в панель управления</h1>
+            <p>Пользователи, модели, балансы и операции платформы в одном месте.</p>
           </div>
 
           <form className="admin-login-form" onSubmit={login}>
@@ -94,7 +94,7 @@ export function AdminAuth({ children }: AdminAuthProps) {
             />
             {error ? <p className="admin-login-error">{error}</p> : null}
             <button className="btn btn-primary btn-lg" type="submit" disabled={submitting}>
-              {submitting ? 'Signing in…' : 'Sign in'}
+              {submitting ? 'Signing in…' : 'Войти'}
             </button>
           </form>
         </div>

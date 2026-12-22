@@ -5,9 +5,8 @@
   min-height: 100dvh;
   color: var(--text);
   background:
-    radial-gradient(900px 420px at 80% -10%, rgba(179, 136, 255, 0.08), transparent 55%),
-    var(--bg);
-}
+    radial-gradient(900px 420px at 80% -10%, rgba(47, 107, 255, 0.08), transparent 55%),
+    var(--bg)}
 
 .ref-side {
   position: sticky;
@@ -20,10 +19,9 @@
   gap: 10px 16px;
   padding: 10px 18px 12px;
   border-bottom: 1px solid var(--border);
-  background: rgba(28, 31, 36, 0.92);
+  background: #ffffff;
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
+  -webkit-backdrop-filter: blur(16px)}
 
 .ref-brand {
   grid-area: brand;
@@ -32,32 +30,27 @@
   gap: 10px;
   padding: 2px 4px;
   color: inherit;
-  text-decoration: none;
-}
+  text-decoration: none}
 
 .ref-brand img {
-  border-radius: 8px;
-}
+  border-radius: 8px}
 
 .ref-brand strong {
   display: block;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.1;
-}
+  line-height: 1.1}
 
 .ref-brand small {
   color: var(--text-muted);
-  font-size: 12px;
-}
+  font-size: 12px}
 
 .ref-nav-wrap {
   grid-area: nav;
   position: relative;
   min-width: 0;
-  overflow: hidden;
-}
+  overflow: hidden}
 
 .ref-nav-wrap::after {
   content: '';
@@ -67,8 +60,7 @@
   bottom: 0;
   width: 42px;
   pointer-events: none;
-  background: linear-gradient(to right, transparent, rgba(28, 31, 36, 0.96));
-}
+  background: linear-gradient(to right, transparent, #ffffff)}
 
 .ref-nav {
   display: flex;
@@ -79,19 +71,16 @@
   overflow-x: auto;
   padding: 2px 8px;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
+  scrollbar-width: none}
 
 .ref-nav::-webkit-scrollbar {
-  display: none;
-}
+  display: none}
 
 .ref-nav > div {
   display: flex;
   align-items: center;
   gap: 4px;
-  flex-shrink: 0;
-}
+  flex-shrink: 0}
 
 .ref-nav-label {
   margin-right: 6px;
@@ -99,8 +88,7 @@
   font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
-}
+  color: var(--text-muted)}
 
 .ref-nav-link {
   display: inline-flex;
@@ -108,33 +96,28 @@
   height: 32px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
   color: var(--text-secondary);
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
-}
+  white-space: nowrap}
 
 .ref-nav-link:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
-}
+  background: rgba(15, 23, 42, 0.028)}
 
 .ref-nav-link.is-active {
   color: #0c202d;
   background: var(--accent);
-  border-color: transparent;
-}
+  border-color: transparent}
 
 .ref-nav-ico {
-  display: none;
-}
+  display: none}
 
 .ref-side-actions {
-  grid-area: actions;
-}
+  grid-area: actions}
 
 .ref-origin {
   grid-area: origin;
@@ -145,38 +128,32 @@
   min-width: 0;
   padding: 7px 12px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
+  background: rgba(15, 23, 42, 0.02);
+  border: 1px solid rgba(15, 23, 42, 0.08)}
 
 .ref-origin span {
   font-size: 11px;
-  color: var(--text-secondary);
-}
+  color: var(--text-secondary)}
 
 .ref-origin code {
   font-size: 11px;
   color: var(--accent-hover);
-  font-variant-numeric: tabular-nums;
-}
+  font-variant-numeric: tabular-nums}
 
 .ref-side-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 0 0 auto;
-}
+  flex: 0 0 auto}
 
 .ref-side-actions .btn {
   height: 34px;
   white-space: nowrap;
-  text-decoration: none;
-}
+  text-decoration: none}
 
 .ref-main {
   min-width: 0;
-  padding: 28px;
-}
+  padding: 28px}
 
 .ref-page {
   width: 100%;
@@ -184,16 +161,14 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  animation: page-in 0.35s var(--ease) both;
-}
+  animation: page-in 0.35s var(--ease) both}
 
 .ref-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
-}
+  flex-wrap: wrap}
 
 .ref-kicker {
   display: inline-flex;
@@ -206,26 +181,23 @@
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #b388ff;
-  background: rgba(179, 136, 255, 0.12);
-  border: 1px solid rgba(179, 136, 255, 0.28);
-}
+  color: #2f6bff;
+  background: rgba(47, 107, 255, 0.12);
+  border: 1px solid rgba(47, 107, 255, 0.28)}
 
 .ref-head h1 {
   margin: 0;
   font-size: 26px;
   font-weight: 750;
   letter-spacing: -0.03em;
-  color: #f8fafc;
-}
+  color: #111827}
 
 .ref-head p {
   margin: 6px 0 0;
   max-width: 68ch;
   font-size: 13.5px;
   line-height: 1.5;
-  color: #94a3b8;
-}
+  color: #5b6472}
 
 .ref-route {
   display: inline-flex;
@@ -234,10 +206,9 @@
   height: 38px;
   padding: 0 12px 0 6px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(14, 18, 24, 0.85);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-}
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.088)}
 
 .ref-verb {
   display: inline-flex;
@@ -247,128 +218,109 @@
   border-radius: 8px;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-}
+  letter-spacing: 0.04em}
 
 .ref-verb-get {
-  color: #b388ff;
-  background: rgba(179, 136, 255, 0.14);
-  border: 1px solid rgba(179, 136, 255, 0.28);
-}
+  color: #2f6bff;
+  background: rgba(47, 107, 255, 0.14);
+  border: 1px solid rgba(47, 107, 255, 0.28)}
 
 .ref-verb-post {
   color: #0c202d;
-  background: var(--accent);
-}
+  background: var(--accent)}
 
 .ref-route code {
   font-size: 13px;
-  color: #e2e8f0;
-}
+  color: #1f2937}
 
 .ref-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
+  gap: 12px}
 
 .ref-metric {
   padding: 16px 18px;
   border-radius: 14px;
   background:
-    radial-gradient(120% 120% at 0% 0%, rgba(179, 136, 255, 0.08), transparent 60%),
-    rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+    radial-gradient(120% 120% at 0% 0%, rgba(47, 107, 255, 0.08), transparent 60%),
+    #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   display: grid;
   gap: 4px;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
-}
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease)}
 
 .ref-metric:hover {
   transform: translateY(-2px);
-  border-color: rgba(179, 136, 255, 0.35);
-  text-decoration: none;
-}
+  border-color: rgba(47, 107, 255, 0.35);
+  text-decoration: none}
 
 .ref-metric small {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--text-muted);
-}
+  color: var(--text-muted)}
 
 .ref-metric strong {
   font-size: 16px;
   font-weight: 750;
   letter-spacing: -0.02em;
-  color: #f8fafc;
-}
+  color: #111827}
 
 .ref-metric span {
   font-size: 12px;
-  color: #94a3b8;
-  line-height: 1.4;
-}
+  color: #5b6472;
+  line-height: 1.4}
 
 .ref-card {
   padding: 18px 20px 8px;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
-}
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.063)}
 
 .ref-card h2 {
   margin: 0 0 12px;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #f1f5f9;
-}
+  color: #111827}
 
 .ref-card h3 {
   margin: 18px 0 8px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #e2e8f0;
-}
+  color: #1f2937}
 
 .ref-card p,
 .ref-card li {
-  color: #94a3b8;
+  color: #5b6472;
   font-size: 13.5px;
-  line-height: 1.6;
-}
+  line-height: 1.6}
 
 .ref-card p {
-  margin: 0 0 12px;
-}
+  margin: 0 0 12px}
 
 .ref-card ul,
 .ref-card ol {
   margin: 0 0 14px;
-  padding-left: 1.15em;
-}
+  padding-left: 1.15em}
 
 .ref-card a:not(.btn):not(.ref-shot) {
-  color: #b388ff;
+  color: #2f6bff;
   font-weight: 600;
-  text-decoration: none;
-}
+  text-decoration: none}
 
 .ref-card a:not(.btn):hover {
-  text-decoration: underline;
-}
+  text-decoration: underline}
 
 .ref-card code,
 .ref-inline {
   font-family: var(--mono);
   font-size: 12px;
-  color: #c9a8ff;
-}
+  color: #5b8cff}
 
 .ref-steps {
   display: grid;
@@ -376,19 +328,17 @@
   margin: 0 0 14px;
   padding: 0;
   list-style: none;
-  counter-reset: refstep;
-}
+  counter-reset: refstep}
 
 .ref-steps li {
   position: relative;
   display: block;
   padding: 11px 14px 11px 48px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
-  line-height: 1.55;
-}
+  background: rgba(15, 23, 42, 0.048);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  color: #374151;
+  line-height: 1.55}
 
 .ref-steps li::before {
   counter-increment: refstep;
@@ -398,40 +348,34 @@
   top: 12px;
   font-size: 11px;
   font-weight: 750;
-  color: #b388ff;
-}
+  color: #2f6bff}
 
 .ref-fields {
   display: grid;
   gap: 8px;
-  margin: 0 0 14px;
-}
+  margin: 0 0 14px}
 
 .ref-field {
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
+  background: rgba(15, 23, 42, 0.048);
+  border: 1px solid rgba(15, 23, 42, 0.07)}
 
 .ref-field header {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 6px;
-}
+  margin-bottom: 6px}
 
 .ref-field header code {
   font-size: 13px;
-  color: #f8fafc;
-}
+  color: #111827}
 
 .ref-field-type {
   font-family: var(--mono);
   font-size: 11.5px;
-  color: #b388ff;
-}
+  color: #2f6bff}
 
 .ref-field header em {
   margin-left: auto;
@@ -439,23 +383,19 @@
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
+  text-transform: uppercase}
 
 .ref-field header em.is-req {
-  color: #fca5a5;
-}
+  color: #b91c1c}
 
 .ref-field header em.is-opt {
-  color: var(--text-muted);
-}
+  color: var(--text-muted)}
 
 .ref-field p {
   margin: 0;
-  color: #94a3b8;
+  color: #5b6472;
   font-size: 13px;
-  line-height: 1.5;
-}
+  line-height: 1.5}
 
 .ref-note {
   display: grid;
@@ -463,50 +403,43 @@
   margin: 0 0 14px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(179, 136, 255, 0.22);
+  border: 1px solid rgba(47, 107, 255, 0.22);
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(179, 136, 255, 0.1), transparent 62%),
-    rgba(14, 22, 38, 0.72);
-}
+    radial-gradient(120% 140% at 0% 0%, rgba(47, 107, 255, 0.1), transparent 62%),
+    #ffffff}
 
 .ref-note strong {
   font-size: 13px;
-  color: #f1f5f9;
-}
+  color: #111827}
 
 .ref-note p {
   margin: 0;
-  color: #94a3b8;
-}
+  color: #5b6472}
 
 .ref-note.is-warn {
   border-color: rgba(232, 179, 57, 0.32);
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(232, 179, 57, 0.12), transparent 62%),
-    rgba(28, 22, 14, 0.72);
-}
+    #ffffff}
 
 .ref-note.is-ok {
   border-color: rgba(16, 185, 129, 0.28);
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(16, 185, 129, 0.1), transparent 62%),
-    rgba(12, 28, 22, 0.72);
-}
+    #ffffff}
 
 .ref-note .btn {
   justify-self: start;
   margin-top: 6px;
   color: #0c202d;
-  text-decoration: none;
-}
+  text-decoration: none}
 
 .ref-term {
   margin: 0 0 14px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   background: #12151b;
-  overflow: hidden;
-}
+  overflow: hidden}
 
 .ref-term-bar {
   display: flex;
@@ -514,69 +447,59 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07)}
 
 .ref-term-meta {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
-}
+  min-width: 0}
 
 .ref-term-dots {
   display: flex;
-  gap: 5px;
-}
+  gap: 5px}
 
 .ref-term-dots span {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-}
+  background: rgba(15, 23, 42, 0.08)}
 
 .ref-term-dots span:first-child {
-  background: #ef5c5c;
-}
+  background: #ef5c5c}
 
 .ref-term-dots span:nth-child(2) {
-  background: #e8b339;
-}
+  background: #e8b339}
 
 .ref-term-lang {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #b388ff;
-}
+  color: #2f6bff}
 
 .ref-term-meta strong {
   font-size: 12.5px;
   font-weight: 600;
-  color: #94a3b8;
+  color: #5b6472;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  white-space: nowrap}
 
 .ref-term-copy {
   height: 28px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: #cbd5e1;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.022);
+  color: #374151;
   font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
-}
+  cursor: pointer}
 
 .ref-term-copy:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
-}
+  color: #111827;
+  border-color: rgba(15, 23, 42, 0.16)}
 
 .ref-term pre {
   margin: 0;
@@ -585,32 +508,28 @@
   font-family: var(--mono);
   font-size: 12.5px;
   line-height: 1.55;
-  color: #cbd5e1;
-}
+  color: #374151}
 
 .ref-table-wrap {
   margin: 0 0 14px;
   overflow: auto;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.18);
-}
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.04)}
 
 .ref-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 640px;
-}
+  min-width: 640px}
 
 .ref-table th,
 .ref-table td {
   padding: 11px 14px;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
   font-size: 13px;
-  color: #94a3b8;
-}
+  color: #5b6472}
 
 .ref-table th {
   font-size: 11px;
@@ -618,25 +537,20 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.03);
-}
+  background: rgba(15, 23, 42, 0.02)}
 
 .ref-table tr:last-child td {
-  border-bottom: 0;
-}
+  border-bottom: 0}
 
 .ref-table code {
-  color: #e2e8f0;
-  font-size: 12px;
-}
+  color: #1f2937;
+  font-size: 12px}
 
 .ref-table strong {
-  color: #f8fafc;
-}
+  color: #111827}
 
 .ref-type {
-  color: #b388ff !important;
-}
+  color: #2f6bff !important}
 
 .ref-pill {
   display: inline-flex;
@@ -647,49 +561,42 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  vertical-align: middle;
-}
+  vertical-align: middle}
 
 .ref-pill.is-req {
-  color: #fca5a5;
+  color: #b91c1c;
   background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.22);
-}
+  border: 1px solid rgba(239, 68, 68, 0.22)}
 
 .ref-pill.is-opt {
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
+  background: rgba(15, 23, 42, 0.022);
+  border: 1px solid rgba(15, 23, 42, 0.08)}
 
 .ref-default {
   margin-top: 6px;
   font-size: 12px;
-  color: var(--text-muted);
-}
+  color: var(--text-muted)}
 
 .ref-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 10px;
-  margin: 0 0 14px;
-}
+  margin: 0 0 14px}
 
 .ref-tile {
   display: grid;
   gap: 6px;
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.044);
   color: inherit;
-  text-decoration: none;
-}
+  text-decoration: none}
 
 .ref-tile:hover {
-  border-color: rgba(179, 136, 255, 0.35);
-  text-decoration: none;
-}
+  border-color: rgba(47, 107, 255, 0.35);
+  text-decoration: none}
 
 .ref-tile em {
   font-style: normal;
@@ -697,25 +604,21 @@
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #b388ff;
-}
+  color: #2f6bff}
 
 .ref-tile strong {
   font-size: 13.5px;
-  color: #f8fafc;
-}
+  color: #111827}
 
 .ref-tile span {
   font-size: 12.5px;
   line-height: 1.45;
-  color: #94a3b8;
-}
+  color: #5b6472}
 
 .ref-status {
   display: grid;
   gap: 8px;
-  margin: 0 0 14px;
-}
+  margin: 0 0 14px}
 
 .ref-status div {
   display: grid;
@@ -724,31 +627,26 @@
   align-items: center;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
+  background: rgba(15, 23, 42, 0.048);
+  border: 1px solid rgba(15, 23, 42, 0.07)}
 
 .ref-status strong {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
-  color: #f8fafc;
-}
+  color: #111827}
 
 .ref-status span {
   font-size: 13px;
-  color: #94a3b8;
-}
+  color: #5b6472}
 
 .ref-figure {
-  color: #b388ff;
-  font-variant-numeric: tabular-nums;
-}
+  color: #2f6bff;
+  font-variant-numeric: tabular-nums}
 
 .ref-muted {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #64748b;
-}
+  color: #6b7280}
 
 .ref-shot {
   display: flex;
@@ -759,35 +657,31 @@
   margin: 0 0 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.22);
-  color: #e2e8f0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.048);
+  color: #1f2937;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  text-align: left;
-}
+  text-align: left}
 
 .ref-shot small {
-  color: #b388ff;
+  color: #2f6bff;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
+  text-transform: uppercase}
 
 .ref-shot-body {
   margin: 0 0 14px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
+  border: 1px solid rgba(15, 23, 42, 0.08)}
 
 .ref-shot-body img {
   display: block;
   width: 100%;
-  height: auto;
-}
+  height: auto}
 
 @media (max-width: 980px) {
   .ref-side {
@@ -797,51 +691,40 @@
       "origin origin"
       "nav nav";
     gap: 10px;
-    padding: 10px 12px 12px;
-  }
+    padding: 10px 12px 12px}
 
   .ref-brand {
-    min-width: 0;
-  }
+    min-width: 0}
 
   .ref-brand span {
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+    white-space: nowrap}
 
   .ref-origin {
-    display: flex;
-  }
+    display: flex}
 
   .ref-origin code {
     overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    text-overflow: ellipsis}
 
   .ref-nav-wrap {
-    width: 100%;
-  }
+    width: 100%}
 
   .ref-metrics {
-    grid-template-columns: 1fr 1fr;
-  }
+    grid-template-columns: 1fr 1fr}
 
   .ref-main {
-    padding: 18px 14px 48px;
-  }
+    padding: 18px 14px 48px}
 }
 
 @media (max-width: 640px) {
   .ref-status div {
-    grid-template-columns: 1fr;
-  }
+    grid-template-columns: 1fr}
 
   .ref-brand small {
-    display: none;
-  }
+    display: none}
 
   .ref-side-actions .btn {
-    padding: 0 12px;
-  }
+    padding: 0 12px}
 }

@@ -219,11 +219,11 @@ export function AdminModels() {
   return (
     <div className="admin-page">
       <AdminPageHeader
-        title="Models"
+        title="Модели"
         description={`${models.length} text models`}
         actions={
           <>
-            <SearchField value={query} onChange={setQuery} placeholder="Search models…" />
+            <SearchField value={query} onChange={setQuery} placeholder="Поиск моделей…" />
             <button
               className="btn btn-secondary"
               type="button"
@@ -284,7 +284,7 @@ export function AdminModels() {
       <div className="admin-card admin-table-wrap">
         {filtered.length === 0 ? (
             <EmptyState
-              title={models.length === 0 ? 'No models yet' : 'No matches'}
+              title={models.length === 0 ? 'Моделей пока нет' : 'Ничего не найдено'}
               description={models.length === 0 ? 'Import the full APInex catalog in one click or add a single model.' : 'Try another filter.'}
               action={
                 models.length === 0 ? (
@@ -313,13 +313,13 @@ export function AdminModels() {
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th className="order-col">Order</th>
-                  <th>Model</th>
-                  <th>Category</th>
-                  <th>Context</th>
-                  <th>Input / Output $ / 1M</th>
-                  <th>Status</th>
-                  <th className="model-health-col">Health</th>
+                  <th className="order-col">Порядок</th>
+                  <th>Модель</th>
+                  <th>Категория</th>
+                  <th>Контекст</th>
+                  <th>Ввод / вывод, $ / 1 млн</th>
+                  <th>Статус</th>
+                  <th className="model-health-col">Здоровье</th>
                   <th />
                 </tr>
               </thead>
@@ -429,10 +429,10 @@ export function AdminModels() {
                               )
                             }}
                           >
-                            <option value="auto">Auto</option>
-                            <option value="live">Live</option>
-                            <option value="partial">Partial</option>
-                            <option value="unavailable">Down</option>
+                            <option value="auto">Авто</option>
+                            <option value="live">Работает</option>
+                            <option value="partial">Частично</option>
+                            <option value="unavailable">Недоступно</option>
                           </select>
                           <button
                             className={`btn btn-ghost btn-sm model-health-refresh${statusRefreshing.has(model.id) ? ' is-loading' : ''}`}
@@ -458,8 +458,8 @@ export function AdminModels() {
                             )
                           }
                         >
-                          <option value="active">Active</option>
-                          <option value="paused">Paused</option>
+                          <option value="active">Активна</option>
+                          <option value="paused">На паузе</option>
                         </select>
                         <button className="btn btn-secondary btn-sm" type="button" disabled={busy} onClick={() => {
                           setEditTarget(model)
@@ -499,7 +499,7 @@ export function AdminModels() {
       <Modal
         open={formOpen}
         onClose={() => { setCreateOpen(false); setEditTarget(null) }}
-        title={editTarget ? `Edit ${editTarget.name}` : 'Add model'}
+        title={editTarget ? `Изменить ${editTarget.name}` : 'Добавить модель'}
         wide
         footer={
           <>
@@ -520,7 +520,7 @@ export function AdminModels() {
         <div className="form-stack">
           {!editingFallback ? (
             <div className="field">
-              <label htmlFor="model-category">Public family</label>
+              <label htmlFor="model-category">Публичное семейство</label>
               <select
                 id="model-category"
                 className="select"
@@ -536,7 +536,7 @@ export function AdminModels() {
             </div>
           ) : null}
           <div className="field">
-            <label htmlFor="model-pick">Provider model</label>
+            <label htmlFor="model-pick">Модель провайдера</label>
             <select
               id="model-pick"
               className="select"
@@ -583,7 +583,7 @@ export function AdminModels() {
           </div>
           {!editingFallback ? <>
           <div className="field">
-            <label htmlFor="model-api-id">API model id</label>
+            <label htmlFor="model-api-id">ID модели в API</label>
             <input
               id="model-api-id"
               className="input"
@@ -595,7 +595,7 @@ export function AdminModels() {
             <span className="field-hint">Clients send this in `model`. Letters, numbers, `.` `_` `:` `/` `-` allowed.</span>
           </div>
           <div className="field">
-            <label htmlFor="model-name">Display name</label>
+            <label htmlFor="model-name">Отображаемое имя</label>
             <input
               id="model-name"
               className="input"
@@ -607,7 +607,7 @@ export function AdminModels() {
           {selected || editTarget ? (
             <>
               <div className="field">
-                <label htmlFor="model-context-window">Context window</label>
+                <label htmlFor="model-context-window">Контекстное окно</label>
                 <input
                   id="model-context-window"
                   className="input"
@@ -619,7 +619,7 @@ export function AdminModels() {
               </div>
               {category === 'Free' || apiId.trim().startsWith('free/') ? (
                 <div className="field">
-                  <label htmlFor="model-token-weight">Multiplier (Token Weight)</label>
+                  <label htmlFor="model-token-weight">Множитель (вес токена)</label>
                   <input
                     id="model-token-weight"
                     className="input"
@@ -704,7 +704,7 @@ export function AdminModels() {
         <div className="form-stack">
           {priceTarget?.provider === 'Free' ? (
             <div className="field">
-              <label htmlFor="model-token-weight-edit">Multiplier (Token Weight)</label>
+              <label htmlFor="model-token-weight-edit">Множитель (вес токена)</label>
               <input
                 id="model-token-weight-edit"
                 className="input"
@@ -720,7 +720,7 @@ export function AdminModels() {
           ) : (
             <>
               <div className="field">
-                <label htmlFor="model-input-price">Input ($ / 1M tokens)</label>
+                <label htmlFor="model-input-price">Ввод ($ / 1 млн токенов)</label>
                 <input
                   id="model-input-price"
                   className="input"
@@ -730,7 +730,7 @@ export function AdminModels() {
                 />
               </div>
               <div className="field">
-                <label htmlFor="model-output-price">Output ($ / 1M tokens)</label>
+                <label htmlFor="model-output-price">Вывод ($ / 1 млн токенов)</label>
                 <input
                   id="model-output-price"
                   className="input"

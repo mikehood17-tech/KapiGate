@@ -25,22 +25,22 @@ import { useAdminAuth } from './AdminAuth'
 import './AdminLayout.css'
 
 const sections = [
-  { to: '/admin', label: 'Dashboard', end: true, icon: IconGrid },
-  { to: '/admin/users', label: 'Users', end: false, icon: IconUsers },
-  { to: '/admin/api-keys', label: 'API Keys', end: false, icon: IconKey },
-  { to: '/admin/providers', label: 'Providers', end: false, icon: IconPlug },
-  { to: '/admin/models', label: 'Models', end: false, icon: IconCube },
-  { to: '/admin/pricing', label: 'Pricing', end: false, icon: IconTag },
-  { to: '/admin/balances', label: 'Balances', end: false, icon: IconWallet },
-  { to: '/admin/promos', label: 'Promo Codes', end: false, icon: IconTicket },
-  { to: '/admin/promo-event', label: 'Event', end: false, icon: IconEvent },
-  { to: '/admin/levels', label: 'Levels', end: false, icon: IconLevels },
-  { to: '/admin/settings', label: 'Settings', end: false, icon: IconSettings },
+  { to: '/admin', label: 'Дашборд', end: true, icon: IconGrid },
+  { to: '/admin/users', label: 'Пользователи', end: false, icon: IconUsers },
+  { to: '/admin/api-keys', label: 'API-ключи', end: false, icon: IconKey },
+  { to: '/admin/providers', label: 'Провайдеры', end: false, icon: IconPlug },
+  { to: '/admin/models', label: 'Модели', end: false, icon: IconCube },
+  { to: '/admin/pricing', label: 'Тарифы', end: false, icon: IconTag },
+  { to: '/admin/balances', label: 'Балансы', end: false, icon: IconWallet },
+  { to: '/admin/promos', label: 'Промокоды', end: false, icon: IconTicket },
+  { to: '/admin/promo-event', label: 'Акция', end: false, icon: IconEvent },
+  { to: '/admin/levels', label: 'Уровни', end: false, icon: IconLevels },
+  { to: '/admin/settings', label: 'Настройки', end: false, icon: IconSettings },
   { to: '/admin/rpm', label: 'RPM', end: false, icon: IconGauge },
-  { to: '/admin/subscriptions', label: 'Subscriptions', end: false, icon: IconRefresh },
-  { to: '/admin/usage', label: 'Usage', end: false, icon: IconPulse },
-  { to: '/admin/statistics', label: 'Statistics', end: false, icon: IconActivity },
-  { to: '/admin/audit-logs', label: 'Audit Logs', end: false, icon: IconShield },
+  { to: '/admin/subscriptions', label: 'Подписки', end: false, icon: IconRefresh },
+  { to: '/admin/usage', label: 'Использование', end: false, icon: IconPulse },
+  { to: '/admin/statistics', label: 'Статистика', end: false, icon: IconActivity },
+  { to: '/admin/audit-logs', label: 'Журнал аудита', end: false, icon: IconShield },
 ]
 
 export function AdminLayout() {
@@ -97,7 +97,7 @@ export function AdminLayout() {
           </div>
           <div>
             <strong><BrandName /></strong>
-            <small>Control plane</small>
+            <small>Панель управления</small>
           </div>
           <button
             className="admin-sidebar-close"
@@ -111,7 +111,7 @@ export function AdminLayout() {
           </button>
         </div>
 
-        <div className="admin-nav-label">Workspace</div>
+        <div className="admin-nav-label">Разделы</div>
         <nav className="admin-nav">
           {sections.map((item) => (
             <NavLink
@@ -167,7 +167,7 @@ export function AdminLayout() {
           <div className="admin-breadcrumb">
             <span><BrandName /></span>
             <b>/</b>
-            <strong>Admin console</strong>
+            <strong>Админ-консоль</strong>
           </div>
           <div className="admin-top-actions">
             <button
@@ -183,7 +183,7 @@ export function AdminLayout() {
           </div>
         </header>
         <main className="admin-content">
-          <Suspense fallback={<div className="admin-loading" style={{ minHeight: '40vh' }}>Loading…</div>}>
+          <Suspense fallback={<div className="admin-loading" style={{ minHeight: '40vh' }}>Загрузка…</div>}>
             <Outlet />
           </Suspense>
         </main>

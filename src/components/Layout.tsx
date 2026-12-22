@@ -31,16 +31,16 @@ type RewardsInfo = {
 }
 
 const navItems: Array<{ to: string; label: string; end: boolean; external?: boolean; icon: () => ReactNode }> = [
-  { to: '/overview', label: 'Overview', end: true, icon: IconOverview },
-  { to: '/keys', label: 'API Keys', end: false, icon: IconKey },
-  { to: '/setup', label: 'Setup', end: false, icon: IconSetup },
-  { to: '/usage', label: 'Usage', end: false, icon: IconUsage },
-  { to: '/models', label: 'Models', end: false, icon: IconModels },
-  { to: '/subscriptions', label: 'Subscriptions', end: false, icon: IconTokens },
-  { to: '/billing', label: 'Top up', end: false, icon: IconTopup },
+  { to: '/overview', label: 'Обзор', end: true, icon: IconOverview },
+  { to: '/keys', label: 'API-ключи', end: false, icon: IconKey },
+  { to: '/setup', label: 'Настройка', end: false, icon: IconSetup },
+  { to: '/usage', label: 'Использование', end: false, icon: IconUsage },
+  { to: '/models', label: 'Модели', end: false, icon: IconModels },
+  { to: '/subscriptions', label: 'Подписки', end: false, icon: IconTokens },
+  { to: '/billing', label: 'Пополнить', end: false, icon: IconTopup },
   { to: '/rpm', label: 'RPM', end: false, icon: IconRpm },
-  { to: '/playground', label: 'Playground', end: false, icon: IconChat },
-  { to: '/status', label: 'Status', end: false, icon: IconStatus },
+  { to: '/playground', label: 'Песочница', end: false, icon: IconChat },
+  { to: '/status', label: 'Статус', end: false, icon: IconStatus },
 ]
 
 export function Layout() {
@@ -58,9 +58,9 @@ export function Layout() {
   const brand = useBrand()
   const nav = [
     ...navItems,
-    { to: `${brand.siteUrl}/docs`, label: 'Docs', end: false, external: true, icon: IconDocs },
+    { to: `${brand.siteUrl}/docs`, label: 'Документация', end: false, external: true, icon: IconDocs },
     ...(links.telegramSupport
-      ? [{ to: links.telegramSupport, label: 'Support', end: false, external: true, icon: IconSupport }]
+      ? [{ to: links.telegramSupport, label: 'Поддержка', end: false, external: true, icon: IconSupport }]
       : []),
   ]
   const [referralInput, setReferralInput] = useState('')
@@ -157,7 +157,7 @@ export function Layout() {
     const raw = referralInput.trim()
     const code = sanitizeReferralInput(raw)
     if (!code) {
-      toast('Please enter a valid referral code or link', 'error')
+      toast('Введите корректный реферальный код или ссылку', 'error')
       return
     }
     setReferralBusy(true)
@@ -168,13 +168,13 @@ export function Layout() {
       setReferralInput('')
       if (result.referral.rewardGranted) {
         setReferralNotice('Bonuses were successfully credited to you and your referrer.')
-        toast('Referral bonuses credited')
+        toast('Реферальные бонусы начислены')
         void refresh().catch(() => undefined)
       } else {
         setReferralNotice(
           `Code activated (${code}). You will receive the reward after a purchase of $${result.referral.minPurchaseDollars}+.`,
         )
-        toast('Referral code linked')
+        toast('Реферальный код привязан')
       }
     } catch (reason) {
       const message = reason instanceof Error ? reason.message : 'Could not apply code'
@@ -379,7 +379,7 @@ export function Layout() {
               aria-label={`Balance ${formatUsdBalance(user.balanceTokens)}. Top up`}
             >
               <IconWallet size={15} />
-              <span className="sr-only">Balance:</span>
+              <span className="sr-only">Баланс:</span>
               <span className="topbar-balance-amount">{formatUsdBalance(user.balanceTokens)}</span>
             </NavLink>
             <button
@@ -429,7 +429,7 @@ export function Layout() {
           </>
         }
       >
-        <p className="confirm-copy">You will need to log in again to access your dashboard.</p>
+        <p className="confirm-copy">После выхода понадобится войти заново, чтобы открыть кабинет.</p>
       </Modal>
 
       <Modal
@@ -448,7 +448,7 @@ export function Layout() {
               onClick={() => setSettingsTab('account')}
             >
               <IconUser size={16} />
-              <span>Account</span>
+              <span>Аккаунт</span>
             </button>
             <button
               className={`settings-tab-btn ${settingsTab === 'referrals' ? 'is-active' : ''}`}
@@ -458,7 +458,7 @@ export function Layout() {
               onClick={() => setSettingsTab('referrals')}
             >
               <IconGift size={16} />
-              <span>Referrals</span>
+              <span>Рефералы</span>
             </button>
             <button
               className={`settings-tab-btn ${settingsTab === 'security' ? 'is-active' : ''}`}
@@ -468,7 +468,7 @@ export function Layout() {
               onClick={() => setSettingsTab('security')}
             >
               <IconShield size={16} />
-              <span>API & Security</span>
+              <span>API и безопасность</span>
             </button>
 
             <button
@@ -479,22 +479,22 @@ export function Layout() {
               onClick={() => setSettingsTab('billing')}
             >
               <IconWallet size={16} />
-              <span>Billing & Usage</span>
+              <span>Оплата и использование</span>
             </button>
           </nav>
 
           {settingsTab === 'account' && (
             <div className="settings-pane" role="tabpanel" aria-label="Account settings">
               <div className="settings-pane-header">
-                <h3>Account</h3>
-                <p>Manage your account profile and authentication details.</p>
+                <h3>Аккаунт</h3>
+                <p>Профиль аккаунта и параметры входа.</p>
               </div>
 
               <div className="settings-section">
                 <div className="settings-row">
                   <div className="settings-row-col">
-                    <span className="settings-row-label">Name</span>
-                    <span className="settings-row-sub">Profile display name</span>
+                    <span className="settings-row-label">Имя</span>
+                    <span className="settings-row-sub">Отображаемое имя профиля</span>
                   </div>
                   <span className="settings-row-value">
                     <strong>{user.name || 'User'}</strong>
@@ -512,8 +512,8 @@ export function Layout() {
 
                 <div className="settings-row">
                   <div className="settings-row-col">
-                    <span className="settings-row-label">Balance</span>
-                    <span className="settings-row-sub">Available usage balance</span>
+                    <span className="settings-row-label">Баланс</span>
+                    <span className="settings-row-sub">Доступный баланс для моделей</span>
                   </div>
                   <span className="settings-row-value">
                     <strong>{formatUsdBalance(user.balanceTokens)}</strong>
@@ -523,8 +523,8 @@ export function Layout() {
 
               <div className="settings-danger-box">
                 <div className="settings-danger-info">
-                  <strong>Sign out</strong>
-                  <p>Log out of your <BrandName /> session on this device.</p>
+                  <strong>Выйти</strong>
+                  <p>Завершить сеанс <BrandName /> на этом устройстве.</p>
                 </div>
                 <button
                   className="btn btn-danger"
@@ -536,7 +536,7 @@ export function Layout() {
                   }}
                 >
                   <IconLogout size={14} />
-                  <span>Sign out</span>
+                  <span>Выйти</span>
                 </button>
               </div>
             </div>
@@ -545,7 +545,7 @@ export function Layout() {
           {settingsTab === 'referrals' && (
             <div className="settings-pane" role="tabpanel" aria-label="Referral rewards">
               <div className="settings-pane-header">
-                <h3>Referrals</h3>
+                <h3>Рефералы</h3>
                 <p>
                   {rewards
                     ? `Share your referral link. After a referred user's first crypto top-up of $${rewards.minPurchaseDollars}+, you get ${formatUsdExact(rewards.referrerRewardUsd)}, and they get ${formatUsdExact(rewards.refereeRewardUsd)}.`
@@ -555,7 +555,7 @@ export function Layout() {
 
               <div className="settings-referrals-form">
                 <div className="settings-field">
-                  <span className="settings-field-label">Your referral link</span>
+                  <span className="settings-field-label">Ваша реферальная ссылка</span>
                   <div className="settings-field-row">
                     <input
                       className="input"
@@ -573,7 +573,7 @@ export function Layout() {
                         void navigator.clipboard?.writeText(link)
                         setCopiedLink(true)
                         setTimeout(() => setCopiedLink(false), 2000)
-                        toast('Referral link copied')
+                        toast('Реферальная ссылка скопирована')
                       }}
                     >
                       {copiedLink ? 'Copied!' : 'Copy link'}
@@ -610,7 +610,7 @@ export function Layout() {
                   </div>
                 ) : rewards?.enabled !== false ? (
                   <div className="settings-field">
-                    <span className="settings-field-label">Enter a friend's link or code</span>
+                    <span className="settings-field-label">Ссылка или код друга</span>
                     <div className="settings-field-row">
                       <input
                         className="input"
@@ -639,24 +639,24 @@ export function Layout() {
                 <div className="settings-metrics-grid">
                   <div className="settings-metric-card">
                     <div className="settings-metric-header">
-                      <span className="settings-metric-badge">Joined</span>
+                      <span className="settings-metric-badge">Регистрация</span>
                     </div>
                     <strong>{rewards?.invited ?? 0}</strong>
-                    <span>Invited</span>
+                    <span>Приглашено</span>
                   </div>
                   <div className="settings-metric-card">
                     <div className="settings-metric-header">
-                      <span className="settings-metric-badge">Qualified</span>
+                      <span className="settings-metric-badge">Квалифицировано</span>
                     </div>
                     <strong>{rewards?.rewarded ?? 0}</strong>
-                    <span>Rewarded</span>
+                    <span>Награждено</span>
                   </div>
                   <div className="settings-metric-card">
                     <div className="settings-metric-header">
-                      <span className="settings-metric-badge">Earnings</span>
+                      <span className="settings-metric-badge">Заработок</span>
                     </div>
                     <strong>{formatUsdExact(rewards?.earnedUsd ?? 0)}</strong>
-                    <span>Earned balance</span>
+                    <span>Начисленный баланс</span>
                   </div>
                 </div>
               </div>
@@ -666,8 +666,8 @@ export function Layout() {
           {settingsTab === 'security' && (
             <div className="settings-pane" role="tabpanel" aria-label="API and security settings">
               <div className="settings-pane-header">
-                <h3>API & Security</h3>
-                <p>Endpoints, authentication, and security parameters.</p>
+                <h3>API и безопасность</h3>
+                <p>Эндпоинты, аутентификация и параметры безопасности.</p>
               </div>
 
               <div className="settings-section">
@@ -680,7 +680,7 @@ export function Layout() {
                       type="button"
                       onClick={() => {
                         void navigator.clipboard?.writeText(brand.apiBaseUrl)
-                        toast('API Base URL copied')
+                        toast('API Base URL скопирован')
                       }}
                     >
                       Copy
@@ -690,8 +690,8 @@ export function Layout() {
 
                 <div className="settings-row" style={{ marginTop: 12 }}>
                   <div className="settings-row-col">
-                    <span className="settings-row-label">API Keys</span>
-                    <span className="settings-row-sub">Secret keys used to authenticate API requests</span>
+                    <span className="settings-row-label">API-ключи</span>
+                    <span className="settings-row-sub">Секретные ключи для запросов к API</span>
                   </div>
                   <button
                     className="btn btn-secondary btn-sm"
@@ -707,8 +707,8 @@ export function Layout() {
 
                 <div className="settings-row">
                   <div className="settings-row-col">
-                    <span className="settings-row-label">Default rate limit</span>
-                    <span className="settings-row-sub">Per account, shared by every active key</span>
+                    <span className="settings-row-label">Лимит запросов по умолчанию</span>
+                    <span className="settings-row-sub">На аккаунт, общий для всех активных ключей</span>
                   </div>
                   <span className="settings-row-value">
                     <strong>{accountRpm == null ? '…' : `${accountRpm} req/min`}</strong>
@@ -732,15 +732,15 @@ export function Layout() {
           {settingsTab === 'billing' && (
             <div className="settings-pane" role="tabpanel" aria-label="Billing settings">
               <div className="settings-pane-header">
-                <h3>Billing & Usage</h3>
-                <p>View your available balance and manage payment options.</p>
+                <h3>Оплата и использование</h3>
+                <p>Доступный баланс и способы оплаты.</p>
               </div>
 
               <div className="settings-section">
                 <div className="settings-row">
                   <div className="settings-row-col">
-                    <span className="settings-row-label">Available balance</span>
-                    <span className="settings-row-sub">Spendable balance for all models</span>
+                    <span className="settings-row-label">Доступный баланс</span>
+                    <span className="settings-row-sub">Баланс для оплаты всех моделей</span>
                   </div>
                   <span className="settings-row-value">
                     <strong>{formatUsdBalance(user.balanceTokens)}</strong>
@@ -749,8 +749,8 @@ export function Layout() {
 
                 <div className="settings-row">
                   <div className="settings-row-col">
-                    <span className="settings-row-label">Top up account</span>
-                    <span className="settings-row-sub">Deposit via Crypto</span>
+                    <span className="settings-row-label">Пополнить счёт</span>
+                    <span className="settings-row-sub">Пополнение криптовалютой</span>
                   </div>
                   <button
                     className="btn btn-primary btn-sm"
@@ -766,8 +766,8 @@ export function Layout() {
 
                 <div className="settings-row">
                   <div className="settings-row-col">
-                    <span className="settings-row-label">Subscriptions</span>
-                    <span className="settings-row-sub">Timed allowance for free models</span>
+                    <span className="settings-row-label">Подписки</span>
+                    <span className="settings-row-sub">Пул токенов для бесплатных моделей</span>
                   </div>
                   <button
                     className="btn btn-secondary btn-sm"
@@ -783,8 +783,8 @@ export function Layout() {
 
                 <div className="settings-row">
                   <div className="settings-row-col">
-                    <span className="settings-row-label">Models</span>
-                    <span className="settings-row-sub">Check live model pricing per 1M tokens</span>
+                    <span className="settings-row-label">Модели</span>
+                    <span className="settings-row-sub">Актуальные цены за 1 млн токенов</span>
                   </div>
                   <button
                     className="btn btn-secondary btn-sm"

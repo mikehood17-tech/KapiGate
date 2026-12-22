@@ -12,7 +12,6 @@
     "dev:full": "concurrently -k \"npm:dev:server\" \"npm:dev\"",
     "tunnel": "ngrok http 8787",
     "seed": "tsx server/seed.ts",
-
     "build": "tsc -b && tsc -p tsconfig.server.build.json && vite build",
     "start": "node dist-server/index.js",
     "lint": "oxlint",
@@ -44,5 +43,9 @@
     "tsx": "^4.23.1",
     "typescript": "~6.0.2",
     "vite": "^8.2.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.2": true,
+    "esbuild@0.28.1": true
   }
 }

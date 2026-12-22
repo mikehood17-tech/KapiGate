@@ -58,7 +58,7 @@ export function Models() {
         /* guest → public catalog */
         try {
           const res = await fetch('/api/public/models')
-          if (!res.ok) throw new Error('Could not load models')
+          if (!res.ok) throw new Error('Не удалось загрузить модели')
           const data = (await res.json()) as {
             models?: Array<{
               id: string
@@ -83,7 +83,7 @@ export function Models() {
           )
         } catch (reason) {
           if (!cancelled) {
-            toast(reason instanceof Error ? reason.message : 'Could not load models', 'error')
+            toast(reason instanceof Error ? reason.message : 'Не удалось загрузить модели', 'error')
           }
         }
       } finally {
@@ -113,17 +113,17 @@ export function Models() {
     <div className="page models-page">
       <div className="page-header models-page-header">
         <div>
-          <h1>Models & Pricing</h1>
+          <h1>Модели и тарифы</h1>
           <p>
             {loading && models.length === 0
-              ? 'Loading catalog…'
-              : `${models.length} active models across OpenAI, Anthropic, Gemini, DeepSeek & open weights`}
+              ? 'Загружаем каталог…'
+              : `Активных моделей: ${models.length} — OpenAI, Anthropic, Gemini, DeepSeek и открытые веса`}
           </p>
         </div>
       </div>
 
       <div className="models-toolbar">
-        <div className="models-provider-bar" role="tablist" aria-label="Filter models by provider">
+        <div className="models-provider-bar" role="tablist" aria-label="Фильтр моделей по провайдеру">
           {providers.map((item) => (
             <button
               key={item}
@@ -144,11 +144,11 @@ export function Models() {
         <table className="models-table">
           <thead>
             <tr>
-              <th className="th-name">Name</th>
-              <th className="th-ctx">Context</th>
-              <th className="th-price">Input / 1M</th>
-              <th className="th-price">Output / 1M</th>
-              <th className="th-uptime">Uptime</th>
+              <th className="th-name">Название</th>
+              <th className="th-ctx">Контекст</th>
+              <th className="th-price">Ввод / 1 млн</th>
+              <th className="th-price">Вывод / 1 млн</th>
+              <th className="th-uptime">Доступность</th>
               <th className="th-action" />
             </tr>
           </thead>
@@ -192,12 +192,12 @@ export function Models() {
                           <button
                             className={`model-cell-copy ${isCopied ? 'is-copied' : ''}`}
                             type="button"
-                            title="Copy model ID"
-                            aria-label={`Copy ${displayId}`}
+                            title="Скопировать ID модели"
+                            aria-label={`Скопировать ${displayId}`}
                             onClick={(event) => {
                               event.stopPropagation()
                               void navigator.clipboard?.writeText(displayId)
-                              toast(`Copied ${displayId}`)
+                              toast(`Скопировано: ${displayId}`)
                               setCopiedId(displayId)
                               setTimeout(() => setCopiedId(null), 1800)
                             }}
@@ -269,7 +269,7 @@ export function Models() {
                         })
                       }}
                     >
-                      <span>More</span>
+                      <span>Подробнее</span>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                         <path d="M5 12h14M12 5l7 7-7 7" />
                       </svg>
@@ -284,7 +284,7 @@ export function Models() {
 
       {!loading && filtered.length === 0 ? (
         <div className="empty-state card">
-          <p>{models.length === 0 ? 'No models available yet.' : 'No models match that filter.'}</p>
+          <p>{models.length === 0 ? 'Модели пока недоступны.' : 'Нет моделей под этот фильтр.'}</p>
           {models.length > 0 ? (
             <button
               className="btn btn-secondary btn-sm"
@@ -293,7 +293,7 @@ export function Models() {
                 setProvider('All')
               }}
             >
-              Reset filters
+              Сбросить фильтры
             </button>
           ) : null}
         </div>
@@ -304,7 +304,7 @@ export function Models() {
         onClose={() => setPreview(null)}
         onCopy={(text) => {
           void navigator.clipboard?.writeText(text)
-          toast(text.includes('\n') ? 'Copied' : `Copied ${text}`)
+          toast(text.includes('\n') ? 'Скопировано' : `Скопировано: ${text}`)
         }}
       />
     </div>

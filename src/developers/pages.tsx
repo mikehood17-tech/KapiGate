@@ -20,51 +20,51 @@ export function DevOverviewPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="API reference"
-        title="Ship against one endpoint"
-        lead={`A single secret covers every chat model on ${siteName()}. These pages list the live HTTP surface: paths, fields, and the shapes you get back. IDE wiring lives in the dashboard setup flow.`}
+        eyebrow="Справочник API"
+        title="Один эндпоинт для всего"
+        lead={`Один секретный ключ открывает все чат-модели на ${siteName()}. Здесь описано HTTP-поверхность API: пути, поля и формат ответов. Настройка IDE — в мастере в кабинете.`}
       />
 
-      <Section title="Where requests go">
+      <Section title="Куда отправлять запросы">
         <CodeBlock title="API root" code={API_BASE()} language="text" />
         <p>
-          Model calls share the <code className="ref-inline">/v1</code> prefix. There is no separate tools host and no wallet login.
+          Вызовы моделей идут с префиксом <code className="ref-inline">/v1</code>. Отдельного хоста инструментов и входа в кошелёк нет.
         </p>
       </Section>
 
-      <Section title="Where to start">
+      <Section title="С чего начать">
         <div className="ref-tiles">
           <Link className="ref-tile" to="/docs/models">
-            <em>Models</em>
-            <strong>Chat, Responses, Messages &amp; Decisions</strong>
-            <span>Drop-in routes for OpenAI clients, Codex, Claude Code, and Jev Group Decision models.</span>
+            <em>Модели</em>
+            <strong>Chat, Responses, Messages и Decisions</strong>
+            <span>Совместимые маршруты для клиентов OpenAI, Codex, Claude Code и моделей Jev Group.</span>
           </Link>
           <Link className="ref-tile" to="/docs/balance">
-            <em>Wallet</em>
+            <em>Кошелёк</em>
             <strong>GET /v1/balance</strong>
-            <span>Spendable USD balance, in-flight holds, and API key spend limits.</span>
+            <span>Доступный баланс в USD, удержания по запросам и лимиты расходов API-ключа.</span>
           </Link>
           <Link className="ref-tile" to="/docs/subscription">
-            <em>Quota</em>
+            <em>Квота</em>
             <strong>GET /v1/subscription</strong>
-            <span>Active subscription token pool or daily free-tier allowance for free/* models.</span>
+            <span>Активный пул токенов подписки или дневной бесплатный лимит для моделей free/*.</span>
           </Link>
           <Link className="ref-tile" to="/docs/rpm">
-            <em>Throughput</em>
+            <em>Пропускная способность</em>
             <strong>GET /v1/rpm</strong>
-            <span>Account requests-per-minute (RPM) limit, active tier, and rate-limit headers.</span>
+            <span>Лимит запросов в минуту (RPM) аккаунта, активный уровень и заголовки лимитов.</span>
           </Link>
         </div>
       </Section>
 
-      <Section title="First call">
+      <Section title="Первый запрос">
         <ol className="ref-steps">
           <li>
-            Mint a key under <a href="/keys">API Keys</a>. It looks like <code className="ref-inline">sk-…</code>.
+            Создайте ключ в разделе <a href="/keys">API-ключи</a>. Он выглядит как <code className="ref-inline">sk-…</code>.
           </li>
-          <li>Copy a model id from the catalog. Paid and zero-price ids use the same path.</li>
-          <li>POST JSON. Successful replies carry usage so you can reconcile spend.</li>
-          <li>Check wallet balance (<code className="ref-inline">/v1/balance</code>), subscription quota (<code className="ref-inline">/v1/subscription</code>), or RPM limit (<code className="ref-inline">/v1/rpm</code>) anytime.</li>
+          <li>Скопируйте id модели из каталога. Платные и бесплатные модели работают по одному пути.</li>
+          <li>Отправьте POST с JSON. Успешные ответы содержат usage для сверки расходов.</li>
+          <li>В любой момент проверяйте баланс (<code className="ref-inline">/v1/balance</code>), квоту подписки (<code className="ref-inline">/v1/subscription</code>) и лимит RPM (<code className="ref-inline">/v1/rpm</code>).</li>
         </ol>
         <CodeBlock
           title="Chat Completions"
@@ -77,25 +77,25 @@ export function DevOverviewPage() {
   }'`}
         />
         <CodeBlock
-          title="Balance, Subscription & RPM"
+          title="Баланс, подписка и RPM"
           code={`curl ${API_ORIGIN()}/v1/balance -H "${AUTH_HEADER}"
 curl ${API_ORIGIN()}/v1/subscription -H "${AUTH_HEADER}"
 curl ${API_ORIGIN()}/v1/rpm -H "${AUTH_HEADER}"`}
         />
       </Section>
 
-      <Section title="Three dedicated status endpoints">
+      <Section title="Три отдельных эндпоинта статуса">
         <p>
-          Your prepaid USD wallet covers paid catalog models at their published input and output rate per million tokens (<code className="ref-inline">GET /v1/balance</code>).
-          A separate subscription or daily free allowance covers zero-price (<code className="ref-inline">free/*</code>) models (<code className="ref-inline">GET /v1/subscription</code>).
-          Your account's requests-per-minute throughput ceiling is reported on <code className="ref-inline">GET /v1/rpm</code>.
+          Предоплатный USD-кошелёк оплачивает платные модели каталога по опубликованным ставкам за миллион токенов (<code className="ref-inline">GET /v1/balance</code>).
+          Отдельная подписка или дневной бесплатный лимит покрывают модели с нулевой ценой (<code className="ref-inline">free/*</code>) (<code className="ref-inline">GET /v1/subscription</code>).
+          Лимит запросов в минуту для аккаунта возвращает <code className="ref-inline">GET /v1/rpm</code>.
         </p>
       </Section>
 
-      <Callout title="This site vs the setup wizard" tone="info">
+      <Callout title="Сайт и мастер настройки" tone="info">
         <p>
-          <a href="/setup">Dashboard setup</a> fills Cursor, OpenCode, Hermes, Codex, and Claude with your real key.
-          The pages under <strong>/docs</strong> and <strong>/developers</strong> are the HTTP contract those clients speak.
+          <a href="/setup">Настройка в кабинете</a> подставляет ваш реальный ключ в Cursor, OpenCode, Hermes, Codex и Claude.
+          Страницы в разделах <strong>/docs</strong> и <strong>/developers</strong> описывают HTTP-контракт, с которым работают эти клиенты.
         </p>
       </Callout>
     </div>
@@ -106,49 +106,49 @@ export function DevAuthPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Start"
-        title="Authentication"
-        lead="Model routes accept only a dashboard API key. The secret starts with sk-. Email and Google sessions do not authorize /v1."
+        eyebrow="Начало"
+        title="Аутентификация"
+        lead="Маршруты моделей принимают только API-ключ из кабинета. Секрет начинается с sk-. Сессия по email или Google не даёт доступа к /v1."
       />
 
-      <Section title="Headers">
-        <p>OpenAI clients should send Bearer. Anthropic clients can send the same secret in x-api-key.</p>
+      <Section title="Заголовки">
+        <p>Клиенты OpenAI передают Bearer. Клиенты Anthropic могут передать тот же секрет в x-api-key.</p>
         <CodeBlock
-          title="Bearer (recommended)"
+          title="Bearer (рекомендуется)"
           language="http"
           code={`Authorization: Bearer sk-your_key_here
 Content-Type: application/json`}
         />
         <CodeBlock
-          title="x-api-key (also supported)"
+          title="x-api-key (тоже поддерживается)"
           language="http"
           code={`x-api-key: sk-your_key_here
 Content-Type: application/json`}
         />
       </Section>
 
-      <Section title="Where to get a key">
+      <Section title="Где взять ключ">
         <ol className="ref-steps">
           <li>
-            Sign in at <a href="/login">{SITE_HOST()}/login</a>
+            Войдите на <a href="/login">{SITE_HOST()}/login</a>
           </li>
           <li>
-            Open <a href="/keys">API Keys</a> and create a key
+            Откройте <a href="/keys">API-ключи</a> и создайте ключ
           </li>
-          <li>Copy the full secret once — it is not shown again</li>
+          <li>Скопируйте секрет целиком один раз — повторно он не показывается</li>
         </ol>
-        <Callout title="Never expose keys in browsers" tone="warn">
+        <Callout title="Не показывайте ключи в браузере" tone="warn">
           <p>
-            Call {siteName()} from your backend, CLI, or IDE config. Do not ship secrets in client-side frontend bundles.
+            Вызывайте {siteName()} из бэкенда, CLI или конфигурации IDE. Не встраивайте секреты в клиентский фронтенд.
           </p>
         </Callout>
       </Section>
 
-      <Section title="What the key can spend">
+      <Section title="Что может тратить ключ">
         <p>
-          A paid model holds an estimate of its cost before the request leaves for the provider, then settles to actual usage.
-          Two in-flight calls cannot draw the same dollars. Zero-price models skip the wallet and draw the subscription remainder instead.
-          Read both from <Link to="/docs/balance">Balance</Link>.
+          Платная модель резервирует оценку стоимости до отправки запроса провайдеру, затем списание идёт по фактическому usage.
+          Два одновременных запроса не могут потратить одни и те же деньги. Бесплатные модели не трогают кошелёк и списывают остаток подписки.
+          Оба значения доступны в <Link to="/docs/balance">Балансе</Link>.
         </p>
       </Section>
     </div>
@@ -159,7 +159,7 @@ export function DevBalancePage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Start"
+        eyebrow="Начало"
         title="Balance"
         lead="Retrieve your spendable prepaid USD wallet balance, active in-flight holds, and the calling API key's spend limits."
       />
@@ -239,7 +239,7 @@ export function DevSubscriptionPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Start"
+        eyebrow="Начало"
         title="Subscription"
         lead="Check the active subscription token pool or daily free-tier token allowance for zero-price (free/*) models."
       />
@@ -390,7 +390,7 @@ export function DevRpmPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Start"
+        eyebrow="Начало"
         title="RPM (Rate Limits)"
         lead="Inspect your account's active requests-per-minute (RPM) limit, plan tier, and response rate-limit headers."
       />
@@ -497,7 +497,7 @@ export function DevErrorsPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Start"
+        eyebrow="Начало"
         title="Errors"
         lead="Failures keep the envelope of the route family you called: OpenAI-shaped on chat, responses, and decisions, Anthropic-shaped on messages."
       />
@@ -1426,7 +1426,7 @@ export function DevModelsMessagesPage() {
       />
       <EndpointBadge method="POST" path="/v1/messages" />
 
-      <Section title="Headers">
+      <Section title="Заголовки">
         <CodeBlock
           language="http"
           code={`x-api-key: sk-…

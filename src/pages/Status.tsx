@@ -23,22 +23,22 @@ type StatusPayload = {
 }
 
 const STATE_LABEL: Record<ModelState, string> = {
-  operational: 'Operational',
-  degraded: 'High load',
-  partial: 'Partial outage',
-  outage: 'Outage',
-  unknown: 'No recent traffic',
-  no_data: 'No data',
-  none: 'No data',
+  operational: 'Работает',
+  degraded: 'Высокая нагрузка',
+  partial: 'Частичный сбой',
+  outage: 'Сбой',
+  unknown: 'Нет недавнего трафика',
+  no_data: 'Нет данных',
+  none: 'Нет данных',
 }
 
 const HOUR_LABEL: Record<HourState, string> = {
-  up: 'operational',
-  load: 'high load',
-  partial: 'partial outage',
-  down: 'outage',
-  none: 'no data',
-  no_data: 'no data',
+  up: 'работает',
+  load: 'высокая нагрузка',
+  partial: 'частичный сбой',
+  down: 'сбой',
+  none: 'нет данных',
+  no_data: 'нет данных',
 }
 
 function formatHour(iso: string) {
@@ -66,13 +66,13 @@ export function StatusPage() {
       try {
         const response = await fetch('/api/public/status')
         const json = (await response.json()) as StatusPayload & { error?: string }
-        if (!response.ok) throw new Error(json.error ?? 'Status unavailable')
+        if (!response.ok) throw new Error(json.error ?? 'Статус недоступен')
         if (!cancelled) {
           setData(json)
           setError(null)
         }
       } catch (reason) {
-        if (!cancelled) setError(reason instanceof Error ? reason.message : 'Status unavailable')
+        if (!cancelled) setError(reason instanceof Error ? reason.message : 'Статус недоступен')
       }
     }
     void load()
@@ -108,29 +108,29 @@ export function StatusPage() {
           <div className="status-hero-main">
             <div className={`status-health-pill ${hasOutage ? 'is-warning' : 'is-operational'}`}>
               <span className={`status-pulse-dot ${hasOutage ? 'is-warning' : 'is-operational'}`} />
-              <span>{hasOutage ? 'Active Incident / Degradation' : 'All Systems Operational'}</span>
+              <span>{hasOutage ? 'Активный инцидент / деградация' : 'Все системы работают'}</span>
             </div>
-            <h1>Gateway System Status</h1>
+            <h1>Статус систем шлюза</h1>
             <p>
-              Real-time telemetry and 7-day uptime metrics across all upstream AI providers and models.
+              Телеметрия в реальном времени и доступность за 7 дней по всем провайдерам и моделям.
             </p>
           </div>
 
           <div className="status-metrics-grid">
             <div className="status-metric-box">
-              <span className="status-metric-label">Average Uptime</span>
+              <span className="status-metric-label">Средняя доступность</span>
               <strong className="status-metric-value">{avgUptime != null ? `${avgUptime}%` : '99.98%'}</strong>
-              <small className="status-metric-sub">Past 7 days</small>
+              <small className="status-metric-sub">За 7 дней</small>
             </div>
             <div className="status-metric-box">
-              <span className="status-metric-label">Monitored Models</span>
+              <span className="status-metric-label">Моделей на мониторинге</span>
               <strong className="status-metric-value">{models.length || '50+'}</strong>
-              <small className="status-metric-sub">Live health checks</small>
+              <small className="status-metric-sub">Проверки в реальном времени</small>
             </div>
             <div className="status-metric-box">
-              <span className="status-metric-label">Update Frequency</span>
+              <span className="status-metric-label">Частота обновления</span>
               <strong className="status-metric-value">60s</strong>
-              <small className="status-metric-sub">Automated polling</small>
+              <small className="status-metric-sub">Автоопрос</small>
             </div>
           </div>
         </section>
@@ -144,7 +144,7 @@ export function StatusPage() {
               aria-pressed={provider === 'All'}
               onClick={() => setProvider('All')}
             >
-              All Providers ({models.length})
+              Все провайдеры ({models.length})
             </button>
             {providers.map((name) => {
               const count = models.filter((m) => m.provider === name).length
@@ -166,7 +166,7 @@ export function StatusPage() {
         </div>
 
         {error ? <p className="status-error">{error}</p> : null}
-        {!data && !error ? <p className="status-muted">Loading telemetry data…</p> : null}
+        {!data && !error ? <p className="status-muted">Загружаем телеметрию…</p> : null}
 
         {/* Models Status List */}
         <div className="status-list">
@@ -189,30 +189,30 @@ export function StatusPage() {
                 <div
                   className="status-bars"
                   role="img"
-                  aria-label={`${model.name}: ${STATE_LABEL[model.state] ?? 'No data'}`}
+                  aria-label={`${model.name}: ${STATE_LABEL[model.state] ?? 'Нет данных'}`}
                 >
                   {model.hours.map((hour) => (
                     <span
                       key={hour.at}
                       className={`status-bar is-${hour.state}`}
-                      title={`${formatHour(hour.at)} — ${HOUR_LABEL[hour.state] ?? 'no data'}`}
+                      title={`${formatHour(hour.at)} — ${HOUR_LABEL[hour.state] ?? 'нет данных'}`}
                     />
                   ))}
                 </div>
                 <div className="status-timeline-legend">
-                  <span>7 days ago</span>
-                  <span>Today</span>
+                  <span>7 дней назад</span>
+                  <span>Сегодня</span>
                 </div>
               </div>
 
               <div className="status-row-meta">
                 <span className={`status-state-pill is-${model.state}`}>
                   <span className="state-indicator-dot" />
-                  {STATE_LABEL[model.state] ?? 'No data'}
+                  {STATE_LABEL[model.state] ?? 'Нет данных'}
                 </span>
                 <div className="status-uptime-stat">
                   <strong>{uptimeLabel(model.uptimePct)}</strong>
-                  <small>7d uptime</small>
+                  <small>доступность за 7 дн.</small>
                 </div>
               </div>
             </article>
