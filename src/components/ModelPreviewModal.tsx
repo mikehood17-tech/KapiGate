@@ -261,7 +261,7 @@ function ChatBody({ model, onCopy }: { model: ChatModel; onCopy: (text: string) 
       <section className="mp-try" aria-label="Try via API">
         <div className="mp-sandbox-header">
           <div className="mp-sandbox-title">
-            <span>API Playground & Integration</span>
+            <span>Песочница API и интеграция</span>
           </div>
 
           <div className="mp-sandbox-controls">
@@ -304,7 +304,7 @@ function ChatBody({ model, onCopy }: { model: ChatModel; onCopy: (text: string) 
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.8">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
-                  <span style={{ color: '#34d399' }}>Copied!</span>
+                  <span style={{ color: '#34d399' }}>Скопировано!</span>
                 </>
               ) : (
                 <>
@@ -312,7 +312,7 @@ function ChatBody({ model, onCopy }: { model: ChatModel; onCopy: (text: string) 
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                   </svg>
-                  <span>Copy snippet</span>
+                  <span>Копировать пример</span>
                 </>
               )}
             </button>

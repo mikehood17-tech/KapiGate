@@ -78,11 +78,11 @@ export function DevelopersLayout() {
           <img src="/brand/mark.png" alt="" width={28} height={28} />
           <span>
             <strong><BrandName /></strong>
-            <small>Reference</small>
+            <small>Справочник</small>
           </span>
         </a>
         <div className="ref-nav-wrap">
-          <nav className="ref-nav" aria-label="Reference">
+          <nav className="ref-nav" aria-label="Справочник">
             {NAV.map((group) => (
               <div key={group.title}>
                 <div className="ref-nav-label">{group.title}</div>
@@ -102,15 +102,15 @@ export function DevelopersLayout() {
           </nav>
         </div>
         <div className="ref-origin">
-          <span>Base</span>
+          <span>Базовый</span>
           <code>{apiBase().replace(/^https?:\/\//, '')}</code>
         </div>
         <div className="ref-side-actions">
           <a className="btn btn-secondary btn-sm" href="/setup">
-            Setup
+            Настройка
           </a>
           <a className="btn btn-primary btn-sm" href="/register">
-            Get key
+            Получить ключ
           </a>
         </div>
       </aside>

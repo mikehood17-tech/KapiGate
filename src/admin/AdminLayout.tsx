@@ -135,7 +135,7 @@ export function AdminLayout() {
             disabled={loggingOut}
           >
             <IconLogout size={17} />
-            <span>{loggingOut ? 'Signing out…' : 'Sign out'}</span>
+            <span>{loggingOut ? 'Выходим…' : 'Выйти'}</span>
           </button>
         </div>
       </aside>
@@ -175,10 +175,10 @@ export function AdminLayout() {
               className="btn btn-secondary btn-sm"
               onClick={handleLogout}
               disabled={loggingOut}
-              title="Sign out of admin console"
+              title="Выйти из админ-консоли"
             >
               <IconLogout size={15} />
-              <span>{loggingOut ? 'Signing out…' : 'Logout'}</span>
+              <span>{loggingOut ? 'Выходим…' : 'Выход'}</span>
             </button>
           </div>
         </header>

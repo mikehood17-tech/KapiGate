@@ -120,10 +120,10 @@ export function AdminSettings() {
         <section className="admin-card admin-adjust-card">
           <div>
             <span className="eyebrow">Referral</span>
-            <h2>Invite rewards</h2>
+            <h2>Награды за приглашения</h2>
             <p>
-              USD balance is granted once when a referred user completes their first crypto top-up at or
-              above the minimum purchase. Signup itself does not credit rewards.
+              Баланс в USD начисляется один раз, когда приглашённый впервые пополнит счёт криптовалютой на сумму не ниже
+              минимальной покупки. Регистрация сама по себе награды не начисляет.
             </p>
           </div>
           <div className="admin-adjust-fields admin-referral-fields">
@@ -133,10 +133,10 @@ export function AdminSettings() {
                 checked={refEnabled}
                 onChange={(event) => setRefEnabled(event.target.checked)}
               />
-              Enabled
+              Включено
             </label>
             <label className="admin-field">
-              <span>Min purchase (USD)</span>
+              <span>Мин. покупка (USD)</span>
               <input
                 className="input"
                 inputMode="decimal"
@@ -145,7 +145,7 @@ export function AdminSettings() {
               />
             </label>
             <label className="admin-field">
-              <span>Referrer reward (USD)</span>
+              <span>Награда пригласившему (USD)</span>
               <input
                 className="input"
                 inputMode="decimal"
@@ -154,7 +154,7 @@ export function AdminSettings() {
               />
             </label>
             <label className="admin-field">
-              <span>Referee reward (USD)</span>
+              <span>Награда приглашённому (USD)</span>
               <input
                 className="input"
                 inputMode="decimal"
@@ -163,7 +163,7 @@ export function AdminSettings() {
               />
             </label>
             <button className="btn btn-secondary" type="button" disabled={busy} onClick={saveReferral}>
-              Save referral
+              Сохранить рефералы
             </button>
           </div>
         </section>
@@ -172,10 +172,10 @@ export function AdminSettings() {
       {tab === 'links' ? (
         <section className="admin-card admin-adjust-card">
           <div>
-            <span className="eyebrow">Public links</span>
-            <h2>Telegram, X, Support</h2>
+            <span className="eyebrow">Публичные ссылки</span>
+            <h2>Telegram, X, поддержка</h2>
             <p>
-              These replace the hardcoded community and support links across the site. Leave a field empty to hide that button. Telegram and support must be https://t.me/…, X must be https://x.com/… or https://twitter.com/….
+              Эти ссылки заменяют ссылки сообщества и поддержки на сайте. Пустое поле скрывает кнопку. Telegram и поддержка — https://t.me/…, X — https://x.com/… или https://twitter.com/….
             </p>
           </div>
           <div className="admin-adjust-fields admin-referral-fields">
@@ -198,7 +198,7 @@ export function AdminSettings() {
               />
             </label>
             <label className="admin-field">
-              <span>Telegram Support</span>
+              <span>Поддержка в Telegram</span>
               <input
                 className="input"
                 placeholder="https://t.me/…"
@@ -207,7 +207,7 @@ export function AdminSettings() {
               />
             </label>
             <button className="btn btn-secondary" type="button" disabled={busy} onClick={saveLinks}>
-              Save links
+              Сохранить ссылки
             </button>
           </div>
         </section>
@@ -216,10 +216,10 @@ export function AdminSettings() {
       {tab === 'billing' ? (
         <section className="admin-card admin-adjust-card">
           <div>
-            <span className="eyebrow">Top-up settings</span>
-            <h2>Minimum top-up amount</h2>
+            <span className="eyebrow">Настройки пополнения</span>
+            <h2>Минимальная сумма пополнения</h2>
             <p>
-              Customers cannot create invoices below this USD amount.
+              Клиенты не могут создать счёт меньше этой суммы в USD.
             </p>
           </div>
           <div className="admin-adjust-fields">
@@ -231,7 +231,7 @@ export function AdminSettings() {
               onChange={(event) => setMinTopupDollars(event.target.value)}
             />
             <button className="btn btn-secondary" type="button" disabled={busy} onClick={saveBilling}>
-              Save minimum
+              Сохранить минимум
             </button>
           </div>
         </section>

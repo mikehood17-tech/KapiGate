@@ -102,7 +102,7 @@ export function AdminApiKeys() {
                       disabled={busy || key.status === 'revoked'}
                       onClick={() => setTarget(key)}
                     >
-                      Revoke
+                      Отозвать
                     </button>
                   </td>
                 </tr>

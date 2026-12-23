@@ -124,9 +124,9 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
       setKeys((prev) => [createdKey, ...prev])
       setSelectedKeyId(createdKey.id)
       setNewKeyName('')
-      toast('API key created and selected!')
+      toast('API-ключ создан и выбран!')
     } catch (err) {
-      toast(err instanceof Error ? err.message : 'Could not create key', 'error')
+      toast(err instanceof Error ? err.message : 'Не удалось создать ключ', 'error')
     } finally {
       setCreatingKey(false)
     }
@@ -134,12 +134,12 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
 
   function copy(text: string, label = 'Copied') {
     if (!text.trim()) {
-      toast('Nothing to copy', 'error')
+      toast('Нечего копировать', 'error')
       return
     }
     void navigator.clipboard?.writeText(text).then(
       () => toast(label),
-      () => toast('Could not copy', 'error'),
+      () => toast('Не удалось скопировать', 'error'),
     )
   }
 
@@ -150,7 +150,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
       {embedded ? null : (
         <div className="page-header docs-header-cockpit">
           <div>
-            <h1>Setup &amp; Client Guides</h1>
+            <h1>Настройка и подключение клиентов</h1>
             <p>Connect your preferred editor or agent to {siteName()} in 3 simple steps.</p>
           </div>
           <div className="docs-header-actions">
@@ -173,7 +173,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
         >
           <span className="setup-step-bubble">1</span>
           <div className="setup-step-text">
-            <span className="setup-step-sub">Step 1</span>
+            <span className="setup-step-sub">Шаг 1</span>
             <span className="setup-step-main">
               {step > 1 ? selectedToolInfo?.label ?? 'Choose IDE' : 'Choose IDE'}
             </span>
@@ -189,7 +189,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
         >
           <span className="setup-step-bubble">2</span>
           <div className="setup-step-text">
-            <span className="setup-step-sub">Step 2</span>
+            <span className="setup-step-sub">Шаг 2</span>
             <span className="setup-step-main">
               {step > 2 ? (chosenKey ? chosenKey.name || 'API Key' : 'API Key') : 'Select Key'}
             </span>
@@ -205,7 +205,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
         >
           <span className="setup-step-bubble">3</span>
           <div className="setup-step-text">
-            <span className="setup-step-sub">Step 3</span>
+            <span className="setup-step-sub">Шаг 3</span>
             <span className="setup-step-main">
               {step > 3 ? (OS_OPTIONS.find((o) => o.id === os)?.label || 'OS') : 'Select OS'}
             </span>
@@ -221,8 +221,8 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
         >
           <span className="setup-step-bubble">4</span>
           <div className="setup-step-text">
-            <span className="setup-step-sub">Step 4</span>
-            <span className="setup-step-main">Configuration</span>
+            <span className="setup-step-sub">Шаг 4</span>
+            <span className="setup-step-main">Настройка</span>
           </div>
         </button>
       </nav>
@@ -233,8 +233,8 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
           <section className={`setup-view-step step-slide-${direction}`} aria-label="Step 1: Choose IDE">
             <div className="setup-step-header">
               <div>
-                <h2>Select your IDE or Agent</h2>
-                <p>Pick the client or coding assistant you want to connect.</p>
+                <h2>Выберите IDE или агента</h2>
+                <p>Выберите клиент или ассистента, которого хотите подключить.</p>
               </div>
             </div>
 
@@ -276,7 +276,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
                 className="btn btn-primary setup-next-btn"
                 onClick={() => goToStep(2)}
               >
-                <span>Continue to API Key</span>
+                <span>Далее к API-ключу</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -293,7 +293,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
               <form className="setup-create-key-card" onSubmit={handleCreateNewKey}>
                 <div className="setup-create-key-info">
                   <strong>Create a new key</strong>
-                  <p>Generate a dedicated key with full secret display.</p>
+                  <p>Создать отдельный ключ с полным показом секрета.</p>
                 </div>
                 <div className="setup-create-key-inputs">
                   <input
@@ -316,9 +316,9 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
 
               {/* List of existing keys */}
               <div className="setup-keys-list-container">
-                <span className="setup-keys-list-title">Existing Keys</span>
+                <span className="setup-keys-list-title">Существующие ключи</span>
                 {loadingKeys ? (
-                  <div className="setup-keys-empty">Loading active keys…</div>
+                  <div className="setup-keys-empty">Загружаем активные ключи…</div>
                 ) : keys.length === 0 ? (
                   <div className="setup-keys-empty">
                     No active keys found. Use the generator above to create one.
@@ -351,7 +351,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
                           </div>
 
                           <div className="setup-key-card-footer">
-                            <span className="setup-key-badge is-masked">Secret hidden (prefix only)</span>
+                            <span className="setup-key-badge is-masked">Секрет скрыт (только префикс)</span>
                             {k.lastUsedAt ? (
                               <small className="setup-key-lastused">
                                 Active {new Date(k.lastUsedAt).toLocaleDateString()}
@@ -379,13 +379,13 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
                 className="btn btn-primary setup-next-btn"
                 onClick={() => {
                   if (!chosenKey) {
-                    toast('Please create or choose an API key first', 'error')
+                    toast('Сначала создайте или выберите API-ключ', 'error')
                     return
                   }
                   goToStep(3)
                 }}
               >
-                <span>Continue to Operating System</span>
+                <span>Далее к выбору ОС</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -399,8 +399,8 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
           <section className={`setup-view-step step-slide-${direction}`} aria-label="Step 3: Operating System Selection">
             <div className="setup-step-header">
               <div>
-                <h2>Select your Operating System</h2>
-                <p>Choose your platform to customize commands, paths, and setup scripts.</p>
+                <h2>Выберите операционную систему</h2>
+                <p>Платформа определяет команды, пути и скрипты установки.</p>
               </div>
             </div>
 
@@ -459,7 +459,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
                 className="btn btn-primary setup-next-btn"
                 onClick={() => goToStep(4)}
               >
-                <span>Continue to Configuration</span>
+                <span>Далее к настройке</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -651,7 +651,7 @@ function CopyBlock({ title, value, onCopy }: { title?: string; value: string; on
           <span />
           <span />
         </div>
-        {title ? <span className="docs-copy-title">{title}</span> : <span className="docs-copy-title">Terminal / Config</span>}
+        {title ? <span className="docs-copy-title">{title}</span> : <span className="docs-copy-title">Терминал / конфиг</span>}
         <button
           className="docs-copy-btn"
           type="button"
@@ -780,7 +780,7 @@ capabilities = ["tool_use", "thinking"]`
           <CopyBlock title="config.toml" value={toml} onCopy={onCopy} />
         </li>
         <li>
-          Run <code className="mono">kimi doctor</code>. The model id inside the file is <code className="mono">free/kimi-k3</code>.
+          Запустите <code className="mono">kimi doctor</code>. ID модели в файле — <code className="mono">free/kimi-k3</code>.
         </li>
       </ol>
     </div>
@@ -806,16 +806,16 @@ function CursorManual({
           <code className="mono">Cmd/Ctrl + Shift + J</code>)
         </li>
         <li>
-          Enable <strong>Override OpenAI Base URL</strong> and paste:
+          Включите <strong>Override OpenAI Base URL</strong> и вставьте:
           <CopyBlock value={baseUrl} onCopy={onCopy} />
         </li>
         <li>
-          Paste into <strong>OpenAI API Key</strong>:
+          Вставьте в <strong>OpenAI API Key</strong>:
           <ApiKeyBlock apiKey={apiKey} onCopy={onCopy} />
         </li>
         <li>
           Add custom model ID(s), then click Verify:
-          <CopyBlock title="Recommended model (Free)" value={defaultModel} onCopy={onCopy} />
+          <CopyBlock title="Рекомендуемая модель (бесплатная)" value={defaultModel} onCopy={onCopy} />
           <p className="docs-substep-note" style={{ marginTop: '10px', marginBottom: '4px' }}>
             Popular models to add:
           </p>
@@ -829,13 +829,13 @@ function CursorManual({
                 title={`Click to copy ${m}`}
               >
                 <code>{m}</code>
-                <span className="docs-pill-copy">copy</span>
+                <span className="docs-pill-copy">копировать</span>
               </button>
             ))}
           </div>
         </li>
       </ol>
-      <p className="field-hint">Cursor connects directly via OpenAI Chat Completions on the base URL.</p>
+      <p className="field-hint">Cursor подключается напрямую через OpenAI Chat Completions по base URL.</p>
     </div>
   )
 }
@@ -901,7 +901,7 @@ ${modelsJson}
     return (
       <div className="docs-manual">
         <ol className="docs-steps">
-          <li>Close OpenCode if running</li>
+          <li>Закройте OpenCode, если он запущен</li>
           <li>
             Run one-line auto-configuration:
             {apiKey.trim() ? (
@@ -933,7 +933,7 @@ ${modelsJson}
           <CopyBlock value={openCodeJson} onCopy={onCopy} />
         </li>
         <li>
-          Alternatively, inside OpenCode run <code className="mono">/connect</code> → Other / OpenAI-compatible, then paste:
+          Или внутри OpenCode выполните <code className="mono">/connect</code> → Other / OpenAI-compatible и вставьте:
           <div className="docs-inline-copy">
             <div>
               <strong>Base URL:</strong> <code className="mono">{baseUrl}</code>
@@ -1121,12 +1121,12 @@ requires_openai_auth = true`
     return (
       <div className="docs-manual">
         <ol className="docs-steps">
-          <li>Fully quit Codex</li>
+          <li>Полностью закройте Codex</li>
           <li>
             Run:
             {apiKey.trim() ? <CopyBlock value={script} onCopy={onCopy} /> : <ApiKeyBlock apiKey={apiKey} onCopy={onCopy} />}
           </li>
-          <li>Reopen Codex and start a new task</li>
+          <li>Откройте Codex заново и создайте новую задачу</li>
         </ol>
       </div>
     )
@@ -1143,7 +1143,7 @@ requires_openai_auth = true`
           Create <code className="mono">{authPath}</code> with your full key:
           {apiKey.trim() ? <CopyBlock value={auth} onCopy={onCopy} /> : <ApiKeyBlock apiKey={apiKey} onCopy={onCopy} />}
         </li>
-        <li>Restart Codex</li>
+        <li>Перезапустите Codex</li>
       </ol>
     </div>
   )
@@ -1186,12 +1186,12 @@ function ClaudeGuide({
     return (
       <div className="docs-manual">
         <ol className="docs-steps">
-          <li>Fully quit Claude Code</li>
+          <li>Полностью закройте Claude Code</li>
           <li>
             Run:
             {apiKey.trim() ? <CopyBlock value={script} onCopy={onCopy} /> : <ApiKeyBlock apiKey={apiKey} onCopy={onCopy} />}
           </li>
-          <li>Reopen Claude Code — it will call {siteName()} <code className="mono">/v1/messages</code></li>
+          <li>Откройте Claude Code заново — он будет вызывать {siteName()} <code className="mono">/v1/messages</code></li>
         </ol>
       </div>
     )
@@ -1204,10 +1204,10 @@ function ClaudeGuide({
           Edit <code className="mono">{settingsPath}</code>:
           {apiKey.trim() ? <CopyBlock value={json} onCopy={onCopy} /> : <ApiKeyBlock apiKey={apiKey} onCopy={onCopy} />}
         </li>
-        <li>Restart Claude Code</li>
+        <li>Перезапустите Claude Code</li>
       </ol>
       <p className="field-hint">
-        Set <code className="mono">ANTHROPIC_BASE_URL</code> to{' '}
+        Укажите <code className="mono">ANTHROPIC_BASE_URL</code> равным{' '}
         <code className="mono">{anthropicBase}</code> (no <code className="mono">/v1</code>). Claude Code calls{' '}
         <code className="mono">{anthropicBase}/v1/messages</code>.
       </p>
@@ -1274,7 +1274,7 @@ print(r.choices[0].message.content)`
                 title={`Click to copy ${m}`}
               >
                 <code>{m}</code>
-                <span className="docs-pill-copy">copy</span>
+                <span className="docs-pill-copy">копировать</span>
               </button>
             ))}
           </div>

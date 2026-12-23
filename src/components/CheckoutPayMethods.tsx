@@ -58,13 +58,13 @@ export function CheckoutPayMethods({
           <p className="checkout-balance-hint">
             Not enough funds.{' '}
             <Link to="/billing" className="checkout-topup-link">
-              Top up
+              Пополнить
             </Link>{' '}
             to unlock this payment method.
           </p>
         )
       ) : showCryptoHint ? (
-        <p className="checkout-balance-hint">Pay with crypto. Unlocks automatically after confirmation.</p>
+        <p className="checkout-balance-hint">Оплата криптовалютой. Активируется автоматически после подтверждения.</p>
       ) : null}
     </>
   )

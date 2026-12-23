@@ -156,9 +156,9 @@ export function Dashboard() {
       <header className="ov-header">
         <div className="ov-header-main">
           <div className="ov-title-wrap">
-            <h1 className="ov-title">Workspace Overview</h1>
+            <h1 className="ov-title">Обзор кабинета</h1>
             <p className="ov-subtitle">
-              Universal OpenAI-compatible API gateway · One key for GPT, Claude, Gemini, DeepSeek, Grok & open weights.
+              Универсальный OpenAI-совместимый API-шлюз · один ключ для GPT, Claude, Gemini, DeepSeek, Grok и открытых моделей.
             </p>
           </div>
         </div>
@@ -204,7 +204,7 @@ export function Dashboard() {
               <path d="M4 6v12c0 1.1.9 2 2 2h14v-4" />
               <path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z" />
             </svg>
-            <span>Redeem Voucher</span>
+            <span>Активировать ваучер</span>
           </button>
 
           <Link to="/keys" className="btn btn-primary btn-sm">
@@ -212,7 +212,7 @@ export function Dashboard() {
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
-            <span>Create API Key</span>
+            <span>Создать API-ключ</span>
           </Link>
         </div>
       </header>
@@ -222,9 +222,9 @@ export function Dashboard() {
         <section className="ov-onboard-strip" aria-label="Setup guide">
           <div className="ov-onboard-strip-header">
             <div className="ov-onboard-strip-info">
-              <span className="ov-micro-tag">Activation Checklist</span>
+              <span className="ov-micro-tag">Чек-лист запуска</span>
               <div className="ov-onboard-strip-title-row">
-                <h3>Workspace Quick Start</h3>
+                <h3>Быстрый старт</h3>
                 <span className="ov-onboard-pill">{onboardingDone} of {onboardingSteps.length} complete</span>
               </div>
             </div>
@@ -302,7 +302,7 @@ export function Dashboard() {
             <div className="ov-cockpit-top">
               <div className="ov-cockpit-balance-block">
                 <div className="ov-cockpit-label-row">
-                  <span className="ov-micro-tag">Universal Account Balance</span>
+                  <span className="ov-micro-tag">Общий баланс аккаунта</span>
                 </div>
                 <div className="ov-cockpit-figure-row">
                   <strong className="ov-cockpit-balance-val">{formatUsdBalance(user.balanceTokens)}</strong>
@@ -311,10 +311,10 @@ export function Dashboard() {
                       <line x1="12" y1="5" x2="12" y2="19" />
                       <line x1="5" y1="12" x2="19" y2="12" />
                     </svg>
-                    <span>Top up</span>
+                    <span>Пополнить</span>
                   </Link>
                 </div>
-                <p className="ov-cockpit-sub">Single pay-as-you-go balance for all commercial models & routing.</p>
+                <p className="ov-cockpit-sub">Единый баланс с оплатой по факту для всех платных моделей и маршрутизации.</p>
               </div>
             </div>
 
@@ -338,7 +338,7 @@ export function Dashboard() {
 
               {freeTier?.unlimited ? (
                 <div className="ov-cockpit-unlimited">
-                  <span className="ov-cockpit-unlimited-title">Unlimited Free Access Active</span>
+                  <span className="ov-cockpit-unlimited-title">Безлимитный бесплатный доступ активен</span>
                   <span className="ov-cockpit-unlimited-meta">
                     {formatFullTokenCount(freeTier.used)} free tokens processed this cycle
                   </span>
@@ -353,7 +353,7 @@ export function Dashboard() {
                       </strong>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <small className="ov-meter-label">Consumption</small>
+                      <small className="ov-meter-label">Расход</small>
                       <span className="ov-meter-secondary">
                         {freeTier
                           ? `${formatFullTokenCount(freeTier.used)} / ${formatTokenCount(freeTier.limit ?? 0)}`
@@ -399,8 +399,8 @@ export function Dashboard() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="ov-terminal-heading">Quick Start Integration</h3>
-                  <p className="ov-terminal-sub">OpenAI SDK compatible drop-in endpoint</p>
+                  <h3 className="ov-terminal-heading">Быстрая интеграция</h3>
+                  <p className="ov-terminal-sub">Совместимый с OpenAI SDK эндпоинт</p>
                 </div>
               </div>
 
@@ -470,25 +470,25 @@ export function Dashboard() {
           <section className="ov-card ov-telemetry-card">
             <div className="ov-telemetry-header">
               <div className="ov-telemetry-title-block">
-                <span className="ov-micro-tag">Usage Dynamics</span>
-                <h3>7-Day Token Throughput</h3>
+                <span className="ov-micro-tag">Динамика расходов</span>
+                <h3>Токены за 7 дней</h3>
               </div>
               <Link to="/usage" className="ov-telemetry-link-btn">
-                Analytics →
+                Аналитика →
               </Link>
             </div>
 
             <div className="ov-telemetry-stat-pills">
               <div className="ov-telemetry-stat-pill">
-                <small>Billed this month</small>
+                <small>Списано за месяц</small>
                 <strong>{formatUsdFromTokens(stats?.spendMonthTokens ?? 0)}</strong>
               </div>
               <div className="ov-telemetry-stat-pill">
-                <small>Total requests</small>
+                <small>Всего запросов</small>
                 <strong>{(stats?.requestsTotal ?? 0).toLocaleString()}</strong>
               </div>
               <div className="ov-telemetry-stat-pill">
-                <small>Active keys</small>
+                <small>Активных ключей</small>
                 <strong>{stats?.activeKeys ?? 0}</strong>
               </div>
             </div>
@@ -512,8 +512,8 @@ export function Dashboard() {
                   </svg>
                 </div>
                 <div>
-                  <h3>Recent Requests</h3>
-                  <p>Latest completions through your keys</p>
+                  <h3>Последние запросы</h3>
+                  <p>Последние ответы через ваши ключи</p>
                 </div>
               </div>
               {hasRecent && (
@@ -563,8 +563,8 @@ export function Dashboard() {
                       <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
                   </div>
-                  <strong>No requests yet</strong>
-                  <p>Create an API key and send a request to see activity here.</p>
+                  <strong>Запросов пока нет</strong>
+                  <p>Создайте API-ключ и отправьте запрос, чтобы увидеть активность.</p>
                 </div>
               )}
             </div>
@@ -595,7 +595,7 @@ export function Dashboard() {
       >
         <div className="rewards-modal rewards-redeem-modal">
           <label className="rewards-link-field">
-            <span>Promo code</span>
+            <span>Промокод</span>
             <input
               className="input"
               value={promoCode}

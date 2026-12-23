@@ -78,7 +78,7 @@ export function UserAuth(props: UserAuthProps) {
     setUser(null)
   }
 
-  if (loading) return <div className="admin-loading">Checking session…</div>
+  if (loading) return <div className="admin-loading">Проверяем сессию…</div>
 
   if (props.variant === 'gate') {
     if (!user) return <Navigate to="/login" replace state={{ from: location }} />

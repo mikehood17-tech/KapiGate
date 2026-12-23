@@ -60,19 +60,19 @@ export function PublicDocs() {
     <article className="pub-legal">
       <header className="pub-legal-head">
         <span className="pub-legal-kicker">Setup</span>
-        <h1>Connect a client</h1>
-        <p>One origin, one secret. After sign-in the wizard writes the real key into the file for you.</p>
+        <h1>Подключить клиента</h1>
+        <p>Один origin, один секрет. После входа мастер сам запишет реальный ключ в файл.</p>
       </header>
 
       <section className="pub-legal-block">
         <span className="pub-legal-num">URL</span>
         <div>
-          <h2>Where requests go</h2>
+          <h2>Куда отправлять запросы</h2>
           <p>
             <code className="mono">{apiBase()}</code>
           </p>
           <p>
-            Header: <code className="mono">Authorization: Bearer sk-…</code>
+            Заголовок: <code className="mono">Authorization: Bearer sk-…</code>
           </p>
         </div>
       </section>
@@ -90,10 +90,10 @@ export function PublicDocs() {
       <section className="pub-legal-block">
         <span className="pub-legal-num">RPM</span>
         <div>
-          <h2>How fast you can call</h2>
+          <h2>Как быстро можно вызывать</h2>
           <p>
-            Default throughput is <strong>{limits.rpmFree} requests per minute</strong> per account. Extra keys do not multiply it.
-            You can raise your account limit on the <Link to="/rpm">RPM</Link> page
+            Базовая пропускная способность — <strong>{limits.rpmFree} requests per minute</strong> на аккаунт. Доп. ключи её не увеличивают.
+            Повысить лимит аккаунта можно на странице <Link to="/rpm">RPM</Link> page
             {limits.plans && limits.plans.length > 0 ? (
               <> (available plans: {limits.plans.map((p) => p.custom ? 'Custom' : `${p.rpm} RPM`).join(', ')})</>
             ) : null}
@@ -104,7 +104,7 @@ export function PublicDocs() {
               RPM Plans
             </Link>{' '}
             <Link className="btn btn-ghost btn-sm" to="/developers/errors">
-              Limit headers
+              Заголовки лимитов
             </Link>
           </p>
         </div>
@@ -113,9 +113,9 @@ export function PublicDocs() {
       <section className="pub-legal-block">
         <span className="pub-legal-num">→</span>
         <div>
-          <h2>Next</h2>
+          <h2>Далее</h2>
           <p>
-            Catalog: <Link to="/models">Models</Link>. HTTP contract: <Link to="/developers">Reference</Link>.
+            Каталог: <Link to="/models">Models</Link>. HTTP-контракт: <Link to="/developers">Reference</Link>.
           </p>
           <p>
             <Link className="btn btn-primary btn-sm" to="/register">

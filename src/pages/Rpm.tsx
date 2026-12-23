@@ -147,12 +147,12 @@ export function Rpm() {
         <div className="studio-hero-title-group">
           <h1>RPM</h1>
           <p>
-            Requests per minute for this account. One plan covers every API key. Pay cleanly with Card, Apple Pay, or Crypto.
+            Запросов в минуту для аккаунта. Один тариф действует на все API-ключи. Оплата картой, Apple Pay или криптовалютой.
           </p>
         </div>
         {data ? (
           <div className="rpm-current">
-            <span>Current</span>
+            <span>Текущий</span>
             <strong>{data.rpm} RPM</strong>
             {data.source !== 'free' && data.expiresAt ? (
               <small>until {formatUntil(data.expiresAt)} UTC</small>
@@ -204,7 +204,7 @@ export function Rpm() {
                       if (!data?.supportUrl) event.preventDefault()
                     }}
                   >
-                    Contact support
+                    Написать в поддержку
                   </a>
                 ) : plan.priceCents <= 0 ? (
                   <button className="btn btn-secondary rpm-btn" type="button" disabled>
@@ -265,11 +265,11 @@ export function Rpm() {
                       <rect x="2" y="5" width="20" height="14" rx="2" />
                       <line x1="2" y1="10" x2="22" y2="10" />
                     </svg>
-                    Card / Pay (Disabled)
+                    Карта / Pay (отключено)
                   </span>
                   <span className="rpm-method-price">${selectedTier.cardPrice}</span>
                 </div>
-                <span className="rpm-method-note">Payments disabled — configure your card gateway</span>
+                <span className="rpm-method-note">Оплата отключена — настройте карточный шлюз</span>
               </button>
 
               <button
@@ -287,11 +287,11 @@ export function Rpm() {
                       <path d="M8.5 6.5v11" />
                       <path d="M11 5v2m0 10v2m3-14v2m0 10v2" />
                     </svg>
-                    Crypto (Disabled)
+                    Криптовалюта (отключена)
                   </span>
                   <span className="rpm-method-price">${selectedTier.cryptoPrice}</span>
                 </div>
-                <span className="rpm-method-note">Crypto gateway disabled</span>
+                <span className="rpm-method-note">Криптошлюз отключён</span>
               </button>
             </div>
 
@@ -302,7 +302,7 @@ export function Rpm() {
                 type="button"
                 disabled
               >
-                Payments disabled (configure provider)
+                Оплата отключена (настройте провайдера)
               </button>
             </div>
           </div>

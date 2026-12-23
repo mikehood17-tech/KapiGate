@@ -71,8 +71,8 @@ export function PriceCompare({ models }: { models: PublicModelPrice[] }) {
             <th>Model</th>
             <th><BrandName /> input</th>
             <th><BrandName /> output</th>
-            <th>Official input</th>
-            <th>Official output</th>
+            <th>Официальный ввод</th>
+            <th>Официальный вывод</th>
           </tr>
         </thead>
         <tbody>
@@ -118,7 +118,7 @@ export function PricingCtas({ loggedIn }: { loggedIn: boolean }) {
         {loggedIn ? 'View subscriptions' : 'Create account'}
       </Link>
       <Link className="btn btn-secondary" to="/pricing" target="_blank" rel="noreferrer">
-        Full price list
+        Полный прайс
       </Link>
     </div>
   )

@@ -22,7 +22,7 @@ export function ApiKeys() {
       <div className="page-header">
         <div>
           <h1>API Keys</h1>
-          <p>Create and manage API keys for your applications, CLI tools, and agent workflows.</p>
+          <p>Создавайте и управляйте API-ключами для приложений, CLI и агентов.</p>
         </div>
       </div>
 
@@ -110,13 +110,13 @@ function KeysPanel() {
         </div>
       <button className="btn btn-primary btn-sm keys-create-btn" type="button" onClick={() => setCreateOpen(true)}>
           <PlusIcon />
-          <span>Create key</span>
+          <span>Создать ключ</span>
         </button>
       </div>
 
       <div className="keys-deck-container">
         {loading ? (
-          <div className="card keys-empty">Loading keys…</div>
+          <div className="card keys-empty">Загружаем ключи…</div>
         ) : keys.length === 0 ? (
           <div className="card keys-empty">
             <div className="keys-empty-icon" aria-hidden="true">
@@ -127,8 +127,8 @@ function KeysPanel() {
                 <path d="M18.5 3.5 20.5 5.5" />
               </svg>
             </div>
-            <strong>No API keys created yet</strong>
-            <p>Generate your first secret key to integrate with Cursor, CLI agents, and custom SDKs.</p>
+            <strong>API-ключей пока нет</strong>
+            <p>Создайте первый секретный ключ для Cursor, CLI-агентов и SDK.</p>
           </div>
         ) : (
           <div className="keys-strip-list" role="list" aria-label="API keys">
@@ -141,7 +141,7 @@ function KeysPanel() {
                   <div className="key-strip-info">
                     <div className="key-strip-name-row">
                       <strong>{key.name}</strong>
-                      <span className="key-status-chip">Active</span>
+                      <span className="key-status-chip">Активен</span>
                     </div>
                     <div className="key-prefix-wrap">
                       <code className="mono key-prefix-code">{key.prefix}</code>
@@ -151,11 +151,11 @@ function KeysPanel() {
 
                 <div className="key-strip-meta">
                   <div className="key-meta-col">
-                    <span className="key-meta-label">Created</span>
+                    <span className="key-meta-label">Создан</span>
                     <time dateTime={key.createdAt}>{formatDate(key.createdAt)}</time>
                   </div>
                   <div className="key-meta-col">
-                    <span className="key-meta-label">Last used</span>
+                    <span className="key-meta-label">Последнее использование</span>
                     <time>{key.lastUsedAt ? formatDate(key.lastUsedAt) : 'Never'}</time>
                   </div>
                 </div>
@@ -172,7 +172,7 @@ function KeysPanel() {
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <polyline points="20 6 9 17 4 12" />
                         </svg>
-                        <span>Copied</span>
+                        <span>Скопировано</span>
                       </>
                     ) : (
                       <>
@@ -180,7 +180,7 @@ function KeysPanel() {
                           <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                         </svg>
-                        <span>Copy</span>
+                        <span>Копировать</span>
                       </>
                     )}
                   </button>
@@ -191,7 +191,7 @@ function KeysPanel() {
                     onClick={() => setDeleteTarget(key)}
                     title="Delete key"
                   >
-                    Delete
+                    Удалить
                   </button>
                 </div>
               </article>
@@ -214,7 +214,7 @@ function KeysPanel() {
               disabled={busy}
               onClick={() => setCreateOpen(false)}
             >
-              Cancel
+              Отмена
             </button>
             <button className="btn btn-primary btn-sm key-modal-submit" type="button" disabled={busy} onClick={() => void createKey()}>
               {busy ? 'Creating…' : 'Create key'}
@@ -224,7 +224,7 @@ function KeysPanel() {
       >
         <div className="form-stack key-modal-form">
           <div className="field">
-            <label htmlFor="key-name">Key Name</label>
+            <label htmlFor="key-name">Название ключа</label>
             <input
               id="key-name"
               className="input key-modal-input"
@@ -233,7 +233,7 @@ function KeysPanel() {
               onChange={(e) => setName(e.target.value)}
               autoFocus
             />
-            <span className="field-hint">You will be able to copy the secret immediately after creation.</span>
+            <span className="field-hint">Секрет можно будет скопировать сразу после создания.</span>
           </div>
         </div>
       </Modal>
@@ -254,7 +254,7 @@ function KeysPanel() {
               disabled={busy}
               onClick={() => setDeleteTarget(null)}
             >
-              Cancel
+              Отмена
             </button>
             <button className="btn btn-danger btn-sm key-modal-delete" type="button" disabled={busy} onClick={() => void deleteKey()}>
               {busy ? 'Deleting…' : 'Delete key'}
@@ -270,7 +270,7 @@ function KeysPanel() {
               <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
             <p>
-              Applications and tools using this key will immediately receive <code className="mono">401 Unauthorized</code> errors. This action cannot be undone.
+              Приложения и инструменты с этим ключом сразу начнут получать <code className="mono">401 Unauthorized</code> ошибки. Действие необратимо.
             </p>
           </div>
         </div>

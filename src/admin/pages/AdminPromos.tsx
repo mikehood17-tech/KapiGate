@@ -257,7 +257,7 @@ export function AdminPromos() {
           <>
             <SearchField value={query} onChange={setQuery} placeholder="Search promos…" />
             <button className="btn btn-primary" type="button" onClick={openCreate}>
-              Create promo
+              Создать промокод
             </button>
           </>
         }
@@ -317,7 +317,7 @@ export function AdminPromos() {
                       </span>
                     ) : row.type === 'free_reset' ? (
                       <span className="admin-badge admin-badge-green" title="Resets daily free tokens used today to 0">
-                        Free Limit Reset
+                        Сброс бесплатного лимита
                       </span>
                     ) : row.type === 'subscription_custom' ? (
                       <span
@@ -335,7 +335,7 @@ export function AdminPromos() {
                   </td>
                   <td>
                     {row.status === 'redeemed' || row.used_count >= row.max_uses ? (
-                      <span className="admin-badge admin-badge-purple">Redeemed</span>
+                      <span className="admin-badge admin-badge-purple">Активирован</span>
                     ) : (
                       <StatusBadge value={row.status === 'disabled' ? 'disabled' : 'active'} />
                     )}
@@ -403,12 +403,12 @@ export function AdminPromos() {
               value={type}
               onChange={(event) => setType(event.target.value as PromoType)}
             >
-              <option value="balance">Balance (USD)</option>
-              <option value="free_reset">Daily Free Limit Reset</option>
-              <option value="topup_bonus">Top Up / Sub Bonus (+%)</option>
-              <option value="subscription_offer">Subscription Discount (% or $ off)</option>
-              <option value="subscription_custom">Subscription (Custom Days & Tokens)</option>
-              <option value="subscription">Subscription (Preset Plan)</option>
+              <option value="balance">Баланс (USD)</option>
+              <option value="free_reset">Сброс дневного бесплатного лимита</option>
+              <option value="topup_bonus">Бонус к пополнению / подписке (+%)</option>
+              <option value="subscription_offer">Скидка на подписку (% или $)</option>
+              <option value="subscription_custom">Подписка (свои дни и токены)</option>
+              <option value="subscription">Подписка (готовый тариф)</option>
             </select>
           </label>
 
@@ -437,12 +437,12 @@ export function AdminPromos() {
           {type === 'free_reset' ? (
             <div className="admin-field" style={{ gridColumn: '1 / -1' }}>
               <div className="admin-callout admin-callout-info" style={{ padding: '10px 12px', borderRadius: 8, background: 'rgba(74, 222, 128, 0.1)', border: '1px solid rgba(74, 222, 128, 0.25)', color: 'var(--text-primary)' }}>
-                <strong>Daily Free Limit Reset:</strong> Resets the customer&apos;s daily free tokens used today to 0. Free-tier RPM and free models remain completely unchanged (no subscription is granted).
+                <strong>Daily Free Limit Reset:</strong> Сбрасывает использованные сегодня дневные бесплатные токены клиента до 0. RPM и бесплатные модели не меняются, подписка не выдаётся.
               </div>
             </div>
           ) : type === 'balance' ? (
             <label className="admin-field">
-              <span>Reward (USD)</span>
+              <span>Награда (USD)</span>
               <input
                 className="input"
                 inputMode="decimal"
@@ -453,7 +453,7 @@ export function AdminPromos() {
           ) : type === 'topup_bonus' ? (
             <>
               <label className="admin-field">
-                <span>Applies to</span>
+                <span>Применяется к</span>
                 <select
                   className="input"
                   value={bonusTarget}
@@ -461,14 +461,14 @@ export function AdminPromos() {
                     setBonusTarget(event.target.value as 'both' | 'subscription' | 'topup')
                   }
                 >
-                  <option value="both">Both (Top up & Subscription)</option>
-                  <option value="subscription">Only Subscription</option>
-                  <option value="topup">Only Top Up</option>
+                  <option value="both">Оба (пополнение и подписка)</option>
+                  <option value="subscription">Только подписка</option>
+                  <option value="topup">Только пополнение</option>
                 </select>
-                <span className="field-hint">Choose where the +% bonus gets added.</span>
+                <span className="field-hint">Куда добавлять бонус +%.</span>
               </label>
               <label className="admin-field">
-                <span>Bonus percent (+%)</span>
+                <span>Бонус в процентах (+%)</span>
                 <div className="admin-inline-row">
                   <input
                     className="input"
@@ -482,7 +482,7 @@ export function AdminPromos() {
                   <span style={{ fontSize: 14, fontWeight: 700, paddingRight: 4 }}>%</span>
                 </div>
                 <span className="field-hint">
-                  e.g. 20 adds +20% balance on top up and/or +20% tokens on subscription.
+                  Например, 20 добавляет +20% к пополнению и/или +20% токенов к подписке.
                 </span>
               </label>
               <label className="admin-field">
@@ -495,8 +495,8 @@ export function AdminPromos() {
                       setBonusDurationUnit(event.target.value as 'minutes' | 'hours')
                     }
                   >
-                    <option value="hours">Hours</option>
-                    <option value="minutes">Minutes</option>
+                    <option value="hours">Часы</option>
+                    <option value="minutes">Минуты</option>
                   </select>
                   <input
                     className="input"
@@ -508,13 +508,13 @@ export function AdminPromos() {
                     placeholder="2"
                   />
                 </div>
-                <span className="field-hint">Bonus active period starts when the customer redeems the code.</span>
+                <span className="field-hint">Период бонуса начинается, когда клиент активирует код.</span>
               </label>
             </>
           ) : type === 'subscription_custom' ? (
             <>
             <label className="admin-field">
-              <span>Duration (days)</span>
+              <span>Срок (дней)</span>
               <input
                 className="input"
                 inputMode="numeric"
@@ -524,7 +524,7 @@ export function AdminPromos() {
               />
             </label>
             <label className="admin-field">
-              <span>Subscription tokens</span>
+              <span>Токены подписки</span>
               <input
                 className="input"
                 value={customTokenLimit}
@@ -541,19 +541,19 @@ export function AdminPromos() {
           ) : type === 'subscription_offer' ? (
             <>
               <label className="admin-field">
-                <span>Discount mode</span>
+                <span>Режим скидки</span>
                 <select
                   className="input"
                   value={discountMode}
                   onChange={(event) => setDiscountMode(event.target.value as 'percent' | 'usd')}
                 >
-                  <option value="percent">Percent (% off)</option>
-                  <option value="usd">Fixed USD ($ off)</option>
+                  <option value="percent">Процент (%)</option>
+                  <option value="usd">Фиксированная сумма ($)</option>
                 </select>
               </label>
               {discountMode === 'percent' ? (
                 <label className="admin-field">
-                  <span>Discount (%)</span>
+                  <span>Скидка (%)</span>
                   <div className="admin-inline-row">
                     <input
                       className="input"
@@ -569,7 +569,7 @@ export function AdminPromos() {
                 </label>
               ) : (
                 <label className="admin-field">
-                  <span>Discount (USD)</span>
+                  <span>Скидка (USD)</span>
                   <input
                     className="input"
                     inputMode="decimal"
@@ -580,14 +580,14 @@ export function AdminPromos() {
                 </label>
               )}
               <label className="admin-field">
-                <span>Offer duration</span>
+                <span>Срок акции</span>
                 <div className="admin-inline-row">
                   <select
                     className="input"
                     value={offerUnit}
                     onChange={(event) => setOfferUnit(event.target.value as 'hours' | 'days')}
                   >
-                    <option value="hours">Hours</option>
+                    <option value="hours">Часы</option>
                     <option value="days">Days</option>
                   </select>
                   <input
@@ -604,7 +604,7 @@ export function AdminPromos() {
             </>
           ) : (
             <label className="admin-field">
-              <span>Subscription Plan</span>
+              <span>Тариф подписки</span>
               <select
                 className="input"
                 value={planKey}
@@ -620,7 +620,7 @@ export function AdminPromos() {
           )}
 
           <label className="admin-field">
-            <span>Max uses</span>
+            <span>Макс. использований</span>
             <input
               className="input"
               inputMode="numeric"
@@ -637,7 +637,7 @@ export function AdminPromos() {
               onChange={(event) => setStatus(event.target.value === 'disabled' ? 'disabled' : 'active')}
             >
               <option value="active">Active</option>
-              <option value="disabled">Disabled</option>
+              <option value="disabled">Отключён</option>
             </select>
           </label>
 
@@ -647,11 +647,11 @@ export function AdminPromos() {
               checked={expiresEnabled}
               onChange={(event) => setExpiresEnabled(event.target.checked)}
             />
-            Expiration
+            Срок действия
           </label>
           {expiresEnabled ? (
             <label className="admin-field">
-              <span>Expires at</span>
+              <span>Действует до</span>
               <input
                 className="input"
                 type="datetime-local"

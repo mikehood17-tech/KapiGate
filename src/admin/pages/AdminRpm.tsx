@@ -103,11 +103,11 @@ export function AdminRpm() {
         title="RPM"
         description="Four plans shown on the customer RPM page. Prices and request ceilings apply immediately."
       />
-      {loading ? <p className="admin-hint">Loading plans…</p> : null}
+      {loading ? <p className="admin-hint">Загружаем тарифы…</p> : null}
       <section className="admin-card" style={{ padding: 22 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16 }}>
           <div>
-            <span className="eyebrow">Catalog</span>
+            <span className="eyebrow">Каталог</span>
             <h2 style={{ margin: '4px 0 0' }}>Plans</h2>
           </div>
           <button className="btn btn-primary" type="button" disabled={busy || loading} onClick={save}>
@@ -119,7 +119,7 @@ export function AdminRpm() {
             <article key={row.key} className="admin-rpm-card">
               <strong>{row.key === 'custom' ? 'Custom' : row.key === 'free' ? 'Free · always on' : row.title}</strong>
               {row.key === 'custom' ? (
-                <p>No price. The customer button opens the Telegram Support link from Settings → Links. Grant a number below if you agree a custom ceiling.</p>
+                <p>Без цены. Кнопка у клиента открывает ссылку на поддержку в Telegram из Настройки → Ссылки. Назначьте лимит ниже, если согласовали индивидуальный потолок.</p>
               ) : (
                 <>
                   <label className="admin-field">
@@ -127,10 +127,10 @@ export function AdminRpm() {
                     <input className="input" inputMode="numeric" value={row.rpm} onChange={(event) => update(row.key, { rpm: event.target.value })} />
                   </label>
                   {row.key === 'free' ? (
-                    <p>Price stays FREE. Every account starts here.</p>
+                    <p>Цена остаётся FREE. С этого начинается каждый аккаунт.</p>
                   ) : (
                     <label className="admin-field">
-                      Price, USD
+                      Цена, USD
                       <input className="input" inputMode="decimal" value={row.price} onChange={(event) => update(row.key, { price: event.target.value })} />
                     </label>
                   )}
@@ -142,9 +142,9 @@ export function AdminRpm() {
       </section>
 
       <section className="admin-card" style={{ padding: 22, marginTop: 16 }}>
-        <span className="eyebrow">Support deals</span>
-        <h2 style={{ margin: '4px 0 8px' }}>Grant a custom RPM</h2>
-        <p className="admin-hint">Overrides the purchased plan for one account. Clear it to fall back to the plan they bought, or Free.</p>
+        <span className="eyebrow">Договорённости с поддержкой</span>
+        <h2 style={{ margin: '4px 0 8px' }}>Назначить индивидуальный RPM</h2>
+        <p className="admin-hint">Переопределяет купленный тариф для одного аккаунта. Очистите, чтобы вернуться к купленному тарифу или Free.</p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
           <input className="input" placeholder="email or user id" value={recipient} onChange={(event) => setRecipient(event.target.value)} />
           <input className="input" inputMode="numeric" placeholder="RPM" value={grantRpm} onChange={(event) => setGrantRpm(event.target.value)} style={{ maxWidth: 120 }} />
@@ -152,7 +152,7 @@ export function AdminRpm() {
             Grant
           </button>
           <button className="btn btn-secondary" type="button" disabled={busy} onClick={() => grant(true)}>
-            Clear
+            Очистить
           </button>
         </div>
       </section>

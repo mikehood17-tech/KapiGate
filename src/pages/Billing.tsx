@@ -156,7 +156,7 @@ export function Billing() {
       {banner ? (
         <div className="billing-banner" role="status">
           <span className="billing-banner-dot" />
-          <strong>Payment status</strong>
+          <strong>Статус платежа</strong>
           <span>{banner}</span>
         </div>
       ) : null}
@@ -167,7 +167,7 @@ export function Billing() {
           <div className="topup-wallet-bar">
             <div className="topup-wallet-meta">
               <span className="topup-wallet-tag">
-                <span className="live-pulse-dot" /> Current Balance
+                <span className="live-pulse-dot" /> Текущий баланс
               </span>
               <div className="topup-wallet-amount">
                 <strong>{formatUsdBalance(user.balanceTokens)}</strong>
@@ -178,7 +178,7 @@ export function Billing() {
           {/* Amount Selection */}
           <div className="topup-card-section">
             <div className="section-block-header">
-              <h2>Amount (USD)</h2>
+              <h2>Сумма (USD)</h2>
             </div>
 
             <div className="amount-input-group">
@@ -225,7 +225,7 @@ export function Billing() {
               <div className="promo-topup-bonus" role="status">
                 <div className="promo-bonus-copy">
                   <span>
-                    <strong>Promo bonus active</strong>: +{promoBonusPct}% extra balance added automatically.
+                    <strong>Промо-бонус активен</strong>: +{promoBonusPct}% extra balance added automatically.
                     <em>+{formatUsdExact(bonusUsd)} bonus = {formatUsdExact(totalUsdToCredit)} total</em>
                   </span>
                 </div>
@@ -240,7 +240,7 @@ export function Billing() {
 
           {/* Payment Method */}
           <div className="topup-card-section">
-            <h2>Payment Method</h2>
+            <h2>Способ оплаты</h2>
             <div className="method-grid">
               <button
                 type="button"
@@ -257,9 +257,9 @@ export function Billing() {
                       <path d="M8.5 6.5v11" />
                       <path d="M11 5v2m0 10v2m3-14v2m0 10v2" />
                     </svg>
-                    Crypto Gateway (Disabled)
+                    Криптошлюз (отключён)
                   </span>
-                  <small>Payments disabled — configure your crypto gateway</small>
+                  <small>Оплата отключена — настройте криптошлюз</small>
                 </div>
               </button>
               <button
@@ -275,16 +275,16 @@ export function Billing() {
                       <rect x="2" y="5" width="20" height="14" rx="2" />
                       <line x1="2" y1="10" x2="22" y2="10" />
                     </svg>
-                    Card / Pay (Disabled)
+                    Карта / Pay (отключено)
                   </span>
-                  <small>Payments disabled — configure your card gateway</small>
+                  <small>Оплата отключена — настройте карточный шлюз</small>
                 </div>
               </button>
             </div>
           </div>
 
           <button className="btn btn-primary btn-lg pay-btn" type="button" disabled>
-            Payments disabled (configure provider)
+            Оплата отключена (настройте провайдера)
           </button>
         </section>
       </div>

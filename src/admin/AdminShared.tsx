@@ -16,7 +16,7 @@ export function AdminPageHeader({
   return (
     <div className="admin-page-header">
       <div>
-        <span className="eyebrow">Control plane</span>
+        <span className="eyebrow">Панель управления</span>
         <h1>{title}</h1>
         {description ? <p>{description}</p> : null}
       </div>

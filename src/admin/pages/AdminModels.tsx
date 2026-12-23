@@ -236,7 +236,7 @@ export function AdminModels() {
               }
             >
               <IconRefresh size={15} />
-              Import all APInex models
+              Импортировать все модели APInex
             </button>
             <button
               className="btn btn-primary"
@@ -300,7 +300,7 @@ export function AdminModels() {
                         )
                       }
                     >
-                      Import all APInex models
+                      Импортировать все модели APInex
                     </button>
                     <button className="btn btn-secondary btn-sm" type="button" onClick={() => setCreateOpen(true)}>
                       Add model
@@ -512,7 +512,7 @@ export function AdminModels() {
               disabled={busy || (!selected && !editTarget) || !apiId.trim() || catalogLoading}
               onClick={() => void saveModel()}
             >
-              Save model
+              Сохранить модель
             </button>
           </>
         }
@@ -592,7 +592,7 @@ export function AdminModels() {
               disabled={!selected && !editTarget}
               placeholder="gpt-5.6-sol"
             />
-            <span className="field-hint">Clients send this in `model`. Letters, numbers, `.` `_` `:` `/` `-` allowed.</span>
+            <span className="field-hint">Клиенты передают это в `model`. Разрешены буквы, цифры, `.` `_` `:` `/` `-`.</span>
           </div>
           <div className="field">
             <label htmlFor="model-name">Отображаемое имя</label>
@@ -615,7 +615,7 @@ export function AdminModels() {
                   onChange={(event) => setContextWindow(event.target.value)}
                   placeholder="1M, 128K, 200K…"
                 />
-                <span className="field-hint">Display context limit shown in UI and docs (e.g. 1M, 128K, 200K).</span>
+                <span className="field-hint">Контекстное окно, показываемое в UI и документации (например, 1M, 128K, 200K).</span>
               </div>
               {category === 'Free' || apiId.trim().startsWith('free/') ? (
                 <div className="field">
@@ -630,7 +630,7 @@ export function AdminModels() {
                     onChange={(event) => setPriceWeight(event.target.value)}
                     placeholder="1"
                   />
-                  <span className="field-hint">Multiplier deducted from the daily free token allowance (e.g. 1x, 2x, 3x).</span>
+                  <span className="field-hint">Множитель, вычитаемый из дневного лимита бесплатных токенов (например, 1x, 2x, 3x).</span>
                 </div>
               ) : null}
             </>

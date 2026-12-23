@@ -163,7 +163,7 @@ export function AdminEvent() {
           Event
         </button>
         <button className={`btn ${tab === 'access' ? 'btn-primary' : 'btn-secondary'}`} type="button" onClick={() => setTab('access')}>
-          Grant access
+          Выдать доступ
         </button>
       </div>
 
@@ -171,8 +171,8 @@ export function AdminEvent() {
         <section className="admin-card event-admin">
           <div className="admin-card-header">
             <div>
-              <h2>Grant discount access</h2>
-              <p>The user can call discounted models. Their balance does not change.</p>
+              <h2>Выдать доступ со скидкой</h2>
+              <p>Пользователь может вызывать модели со скидкой. Баланс не меняется.</p>
             </div>
           </div>
           <form
@@ -193,7 +193,7 @@ export function AdminEvent() {
             }}
           >
             <label className="admin-field">
-              User email
+              Email пользователя
               <input
                 className="input"
                 type="email"
@@ -213,27 +213,27 @@ export function AdminEvent() {
       <section className="admin-card event-admin">
         <div className="admin-card-header">
           <div>
-            <h2>Schedule and pool</h2>
-            <p>The banner uses the short token preview. Uneven amounts stay fully written.</p>
+            <h2>Расписание и пул</h2>
+            <p>Баннер показывает краткий формат объёма токенов. Неровные суммы пишутся полностью.</p>
           </div>
           <span className={`event-phase event-phase-${phase}`}>{loading ? 'Loading' : PHASE_LABEL[phase] || phase}</span>
         </div>
 
         <div className="event-stats">
           <div>
-            <span>Remaining</span>
+            <span>Осталось</span>
             <strong>{formatEventTokenLabel(remaining)}</strong>
             <small>{formatFullTokenCount(remaining)} tokens</small>
           </div>
           <div>
-            <span>Pool</span>
+            <span>Пул</span>
             <strong>{limitPreview}</strong>
             <small>{usedPreview} used</small>
           </div>
           <div>
-            <span>Unlock</span>
+            <span>Разблокировать</span>
             <strong>${Number(minTopup || 0).toFixed(2)}+</strong>
-            <small>balance top-up</small>
+            <small>пополнение баланса</small>
           </div>
         </div>
 
@@ -249,7 +249,7 @@ export function AdminEvent() {
             <small className="admin-hint">UTC</small>
           </label>
           <label className="admin-field">
-            Token pool
+            Пул токенов
             <input
               className="input"
               inputMode="numeric"
@@ -259,7 +259,7 @@ export function AdminEvent() {
             <small className="admin-hint">Shows as {limitPreview}</small>
           </label>
           <label className="admin-field">
-            Already used
+            Уже использовано
             <input
               className="input"
               inputMode="numeric"
@@ -275,9 +275,9 @@ export function AdminEvent() {
             </small>
           </label>
           <label className="admin-field">
-            Minimum top-up
+            Минимальное пополнение
             <input className="input" inputMode="decimal" value={minTopup} onChange={(event) => setMinTopup(event.target.value)} />
-            <small className="admin-hint">USD on the balance, during the window</small>
+            <small className="admin-hint">USD на балансе в период акции</small>
           </label>
         </div>
       </section>
@@ -285,15 +285,15 @@ export function AdminEvent() {
       <section className="admin-card event-admin">
         <div className="admin-card-header">
           <div>
-            <h2>Discounted models</h2>
-            <p>100% shows as FREE. Other rates strike the old price and charge the new one.</p>
+            <h2>Модели со скидкой</h2>
+            <p>100% показывается как FREE. Остальные ставки зачёркивают старую цену и списывают новую.</p>
           </div>
           <button
             className="btn btn-secondary"
             type="button"
             onClick={() => setModels((current) => [...current, { modelId: '', discountPct: '90' }])}
           >
-            Add model
+            Добавить модель
           </button>
         </div>
 
@@ -312,7 +312,7 @@ export function AdminEvent() {
                       setModels((current) => current.map((item, i) => (i === index ? { ...item, modelId: event.target.value } : item)))
                     }
                   >
-                    <option value="">Choose a model</option>
+                    <option value="">Выберите модель</option>
                     {groups.map(([provider, items]) => (
                       <optgroup key={provider} label={provider}>
                         {items.map((model) => (
@@ -325,7 +325,7 @@ export function AdminEvent() {
                   </select>
                 </label>
                 <label className="admin-field event-discount">
-                  Discount
+                  Скидка
                   <span className="event-discount-input">
                     <input
                       className="input"
@@ -348,7 +348,7 @@ export function AdminEvent() {
                   disabled={models.length === 1}
                   onClick={() => setModels((current) => current.filter((_, i) => i !== index))}
                 >
-                  Remove
+                  Удалить
                 </button>
               </div>
             )

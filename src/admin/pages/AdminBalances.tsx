@@ -59,9 +59,9 @@ export function AdminBalances() {
 
       <section className="admin-card admin-adjust-card">
         <div>
-          <span className="eyebrow">Manual adjustment</span>
-          <h2>Credit or debit a user balance</h2>
-          <p>Enter the customer email and USD amount (positive or negative, min $0.01). Every adjustment creates a transaction and an audit log entry.</p>
+          <span className="eyebrow">Ручная корректировка</span>
+          <h2>Пополнить или списать баланс пользователя</h2>
+          <p>Укажите email клиента и сумму в USD (плюс или минус, минимум $0.01). Каждая корректировка создаёт транзакцию и запись в журнале аудита.</p>
         </div>
         <div className="admin-adjust-fields">
           <input
@@ -107,8 +107,8 @@ export function AdminBalances() {
               <tr>
                 <th>Email</th>
                 <th>Type</th>
-                <th>Amount</th>
-                <th>Note</th>
+                <th>Сумма</th>
+                <th>Комментарий</th>
                 <th>Status</th>
                 <th>Created</th>
               </tr>

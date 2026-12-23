@@ -79,7 +79,7 @@ export function AdminUsage() {
             aria-selected={activeTab === 'all'}
             onClick={() => setActiveTab('all')}
           >
-            All usage
+            Всё использование
           </button>
           <button
             className={activeTab === 'user' ? 'is-active' : ''}
@@ -88,7 +88,7 @@ export function AdminUsage() {
             aria-selected={activeTab === 'user'}
             onClick={() => setActiveTab('user')}
           >
-            User usage
+            Использование пользователя
           </button>
         </div>
       </div>
@@ -117,7 +117,7 @@ export function AdminUsage() {
           </form>
           {userNotFound ? (
             <p className="admin-hint" style={{ color: '#ef4444', marginTop: 8, marginBottom: 0 }}>
-              User not found. Check the email or user ID.
+              Пользователь не найден. Проверьте email или ID.
             </p>
           ) : userSearched && !userLoading ? (
             <p className="admin-hint" style={{ marginTop: 8, marginBottom: 0 }}>
@@ -133,10 +133,10 @@ export function AdminUsage() {
             All
           </button>
           <button className={status === 'ok' ? 'is-active' : ''} type="button" onClick={() => setStatus('ok')}>
-            Successful
+            Успешные
           </button>
           <button className={status === 'error' ? 'is-active' : ''} type="button" onClick={() => setStatus('error')}>
-            Errors
+            Ошибки
           </button>
         </div>
         <span className="admin-result-count">

@@ -580,7 +580,7 @@ export function Layout() {
                     </button>
                   </div>
                   <small className="settings-ref-hint">
-                    Anyone who visits your referral link has your code activated automatically.
+                    Все, кто перейдёт по вашей реферальной ссылке, получат код автоматически.
                   </small>
                 </div>
 
@@ -595,10 +595,10 @@ export function Layout() {
                       </div>
                       <div className="settings-ref-linked-meta">
                         <span className="settings-ref-linked-title">
-                          Activated Referral code: <strong>{rewards.referredByCode}</strong>
+                          Активированный реферальный код: <strong>{rewards.referredByCode}</strong>
                         </span>
                         <span className="settings-ref-linked-sub">
-                          Permanent connection • Cannot be modified
+                          Постоянная привязка • Изменить нельзя
                         </span>
                       </div>
                     </div>
@@ -630,7 +630,7 @@ export function Layout() {
                       </button>
                     </div>
                     <small className="settings-ref-hint">
-                      Once activated, your referral connection is permanent and cannot be changed.
+                      После активации реферальная привязка постоянна и не меняется.
                     </small>
                     {referralNotice ? <small className="rewards-referral-hint">{referralNotice}</small> : null}
                   </div>
@@ -701,7 +701,7 @@ export function Layout() {
                       navigate('/keys')
                     }}
                   >
-                    Manage keys ↗
+                    Управлять ключами ↗
                   </button>
                 </div>
 
@@ -720,7 +720,7 @@ export function Layout() {
                         navigate('/rpm')
                       }}
                     >
-                      Increase
+                      Увеличить
                     </button>
                   </span>
                 </div>
@@ -760,7 +760,7 @@ export function Layout() {
                       navigate('/billing')
                     }}
                   >
-                    Top up ↗
+                    Пополнить ↗
                   </button>
                 </div>
 
@@ -777,7 +777,7 @@ export function Layout() {
                       navigate('/subscriptions')
                     }}
                   >
-                    Subscriptions ↗
+                    Подписки ↗
                   </button>
                 </div>
 
@@ -794,7 +794,7 @@ export function Layout() {
                       navigate('/models')
                     }}
                   >
-                    View models ↗
+                    Каталог моделей ↗
                   </button>
                 </div>
               </div>
