@@ -12,12 +12,12 @@
   color: var(--text);
   box-sizing: border-box;
   background:
-    radial-gradient(1100px 480px at 50% 0%, rgba(47, 107, 255, 0.09), transparent 70%),
-    radial-gradient(900px 400px at 90% 15%, rgba(47, 107, 255, 0.07), transparent 60%),
-    radial-gradient(800px 350px at 10% 85%, rgba(47, 107, 255, 0.04), transparent 60%),
+    radial-gradient(1100px 480px at 50% 0%, rgba(0, 0, 0, 0.09), transparent 70%),
+    radial-gradient(900px 400px at 90% 15%, rgba(0, 0, 0, 0.07), transparent 60%),
+    radial-gradient(800px 350px at 10% 85%, rgba(0, 0, 0, 0.04), transparent 60%),
     linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
   border-radius: 20px;
-  border: 1px solid rgba(47, 107, 255, 0.14);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   padding: 14px 24px 14px;
   box-shadow: 0 16px 44px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   max-width: 1460px;
@@ -76,10 +76,10 @@
   color: #ffffff}
 
 .playground-new-btn {
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
   color: #111827;
   border: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(47, 107, 255, 0.28)}
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.28)}
 
 .playground-new-btn:hover {
   filter: brightness(1.1);
@@ -124,10 +124,10 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, rgba(47, 107, 255, 0.18), rgba(47, 107, 255, 0.14));
-  border: 1px solid rgba(47, 107, 255, 0.3);
-  color: #2f6bff;
-  box-shadow: 0 0 24px rgba(47, 107, 255, 0.2);
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.14));
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  color: #1f1f1f;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
   margin-bottom: 2px}
 
 .playground-welcome h2 {
@@ -170,10 +170,10 @@
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.053)}
 
 .playground-suggest-card:hover {
-  background: rgba(47, 107, 255, 0.08);
-  border-color: rgba(47, 107, 255, 0.35);
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.35);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.105), 0 0 16px rgba(47, 107, 255, 0.1)}
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.105), 0 0 16px rgba(0, 0, 0, 0.1)}
 
 .suggest-card-top {
   display: flex;
@@ -186,7 +186,7 @@
   font-weight: 750;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .suggest-arrow {
   color: #6b7280;
@@ -194,7 +194,7 @@
   transition: transform 0.2s ease, color 0.2s ease}
 
 .playground-suggest-card:hover .suggest-arrow {
-  color: #2f6bff;
+  color: #1f1f1f;
   transform: translateX(3px)}
 
 .suggest-title {
@@ -300,13 +300,13 @@
 
 .playground-msg-user {
   margin-left: auto;
-  background: linear-gradient(145deg, rgba(47, 107, 255, 0.14), #ffffff);
-  border-color: rgba(47, 107, 255, 0.28);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.088), 0 0 16px rgba(47, 107, 255, 0.06);
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.14), #ffffff);
+  border-color: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.088), 0 0 16px rgba(0, 0, 0, 0.06);
   color: #111827}
 
 .playground-msg-user header {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .playground-msg pre {
   white-space: pre-wrap;
@@ -383,8 +383,8 @@
   transition: border-color 0.18s ease, box-shadow 0.18s ease}
 
 .playground-box:focus-within {
-  border-color: rgba(47, 107, 255, 0.4);
-  box-shadow: 0 14px 44px rgba(15, 23, 42, 0.175), 0 0 0 2px rgba(47, 107, 255, 0.12)}
+  border-color: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, 0.175), 0 0 0 2px rgba(0, 0, 0, 0.12)}
 
 .playground-box textarea {
   width: 100%;
@@ -452,7 +452,7 @@
 
 .playground-model-btn:hover {
   background: rgba(15, 23, 42, 0.044);
-  border-color: rgba(47, 107, 255, 0.35)}
+  border-color: rgba(0, 0, 0, 0.35)}
 
 .playground-model-btn-icon {
   display: grid;
@@ -477,8 +477,8 @@
 .playground-model-badge {
   font-size: 10px;
   font-weight: 700;
-  color: #2f6bff;
-  background: rgba(47, 107, 255, 0.1);
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
   padding: 2px 6px;
   flex-shrink: 0}
@@ -548,8 +548,8 @@
   background: rgba(15, 23, 42, 0.028)}
 
 .playground-menu-item.is-active {
-  background: rgba(47, 107, 255, 0.12);
-  border-color: rgba(47, 107, 255, 0.28)}
+  background: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.28)}
 
 .menu-item-lead {
   display: flex;
@@ -622,18 +622,18 @@
   padding: 0 16px;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
   color: #111827;
   font-weight: 700;
   font-size: 12.5px;
   cursor: pointer;
   transition: all 0.18s ease;
-  box-shadow: 0 2px 12px rgba(47, 107, 255, 0.35)}
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35)}
 
 .playground-send:hover:not(:disabled) {
   filter: brightness(1.1);
   transform: translateY(-1px);
-  box-shadow: 0 4px 18px rgba(47, 107, 255, 0.5)}
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5)}
 
 .playground-send:disabled {
   opacity: 0.45;
@@ -695,8 +695,8 @@
   box-sizing: border-box}
 
 .playground-history-item:hover {
-  background: rgba(47, 107, 255, 0.08);
-  border-color: rgba(47, 107, 255, 0.25);
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.25);
   transform: translateY(-1px)}
 
 .playground-history-main {
@@ -712,8 +712,8 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(47, 107, 255, 0.08);
-  color: #2f6bff;
+  background: rgba(0, 0, 0, 0.08);
+  color: #1f1f1f;
   flex-shrink: 0}
 
 .playground-history-text {
@@ -740,8 +740,8 @@
 .history-model-tag {
   font-family: var(--mono, monospace);
   font-size: 10px;
-  color: #2f6bff;
-  background: rgba(47, 107, 255, 0.08);
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.08);
   padding: 1px 5px;
   border-radius: 4px}
 
@@ -752,7 +752,7 @@
   flex-shrink: 0}
 
 .playground-history-item:hover .playground-history-arrow {
-  color: #2f6bff;
+  color: #1f1f1f;
   transform: translateX(2px)}
 
 /* Attached Files & Image Thumbnails (Fixed Compact Sizing) */

@@ -32,9 +32,9 @@
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #2f6bff;
-  background: rgba(47, 107, 255, 0.12);
-  border: 1px solid rgba(47, 107, 255, 0.28);
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   padding: 2px 8px;
   border-radius: 6px}
 
@@ -117,17 +117,17 @@
   color: #374151}
 
 .setup-wizard-step-btn.is-active {
-  background: rgba(47, 107, 255, 0.08);
+  background: rgba(0, 0, 0, 0.08);
   color: #111827}
 
 .setup-wizard-step-btn.is-active .setup-step-bubble {
-  background: #2f6bff;
-  border-color: #2f6bff;
+  background: #1f1f1f;
+  border-color: #1f1f1f;
   color: #ffffff;
-  box-shadow: 0 0 12px rgba(47, 107, 255, 0.45)}
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.45)}
 
 .setup-wizard-step-btn.is-active .setup-step-sub {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .setup-wizard-step-btn.is-active .setup-step-main {
   color: #ffffff}
@@ -278,20 +278,20 @@
   transition: all 0.2s ease}
 
 .setup-ide-card.is-selected {
-  background: linear-gradient(145deg, rgba(47, 107, 255, 0.12), #ffffff);
-  border-color: rgba(47, 107, 255, 0.45);
-  box-shadow: 0 0 24px rgba(47, 107, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15)}
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.12), #ffffff);
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15)}
 
 .setup-ide-card.is-selected .setup-ide-icon-wrap {
-  background: rgba(47, 107, 255, 0.18);
-  border-color: rgba(47, 107, 255, 0.5);
-  box-shadow: 0 0 14px rgba(47, 107, 255, 0.3)}
+  background: rgba(0, 0, 0, 0.18);
+  border-color: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.3)}
 
 .setup-ide-card.is-selected .setup-ide-check {
-  background: #2f6bff;
-  border-color: #2f6bff;
+  background: #1f1f1f;
+  border-color: #1f1f1f;
   color: #111827;
-  box-shadow: 0 0 10px rgba(47, 107, 255, 0.5)}
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5)}
 
 /* Navigation Footer in Steps */
 .setup-nav-footer {
@@ -308,7 +308,7 @@
   color: #5b6472}
 
 .setup-nav-selection-hint strong {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .setup-next-btn {
   display: inline-flex;
@@ -318,13 +318,13 @@
   font-size: 13.5px;
   font-weight: 650;
   border-radius: 9999px;
-  box-shadow: 0 4px 16px rgba(47, 107, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transition: all 0.18s ease}
 
 .setup-next-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(47, 107, 255, 0.45)}
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45)}
 
 /* STEP 2: Key Selection */
 .setup-keys-stage {
@@ -338,8 +338,8 @@
   justify-content: space-between;
   gap: 20px;
   padding: 16px 20px;
-  background: rgba(47, 107, 255, 0.06);
-  border: 1px solid rgba(47, 107, 255, 0.22);
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.22);
   border-radius: 14px;
   flex-wrap: wrap}
 
@@ -406,9 +406,9 @@
   transform: translateY(-1px)}
 
 .setup-key-card.is-selected {
-  background: linear-gradient(145deg, rgba(47, 107, 255, 0.1), #ffffff);
-  border-color: rgba(47, 107, 255, 0.45);
-  box-shadow: 0 0 20px rgba(47, 107, 255, 0.15)}
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.1), #ffffff);
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15)}
 
 .setup-key-card-head {
   display: flex;
@@ -425,7 +425,7 @@
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.028);
   border: 1px solid rgba(15, 23, 42, 0.08);
-  color: #2f6bff;
+  color: #1f1f1f;
   flex-shrink: 0}
 
 .setup-key-card-meta {
@@ -467,11 +467,11 @@
   transition: all 0.2s ease}
 
 .setup-key-card.is-selected .setup-key-radio {
-  border-color: #2f6bff;
-  box-shadow: 0 0 8px rgba(47, 107, 255, 0.4)}
+  border-color: #1f1f1f;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4)}
 
 .setup-key-card.is-selected .setup-key-radio-inner {
-  background: #2f6bff}
+  background: #1f1f1f}
 
 .setup-key-card-footer {
   display: flex;
@@ -591,21 +591,21 @@
   transition: all 0.2s ease}
 
 .setup-os-card.is-selected {
-  background: linear-gradient(145deg, rgba(47, 107, 255, 0.12), #ffffff);
-  border-color: rgba(47, 107, 255, 0.45);
-  box-shadow: 0 0 24px rgba(47, 107, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15)}
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.12), #ffffff);
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15)}
 
 .setup-os-card.is-selected .setup-os-card-icon {
-  background: rgba(47, 107, 255, 0.18);
-  border-color: rgba(47, 107, 255, 0.5);
-  color: #2f6bff;
-  box-shadow: 0 0 14px rgba(47, 107, 255, 0.3)}
+  background: rgba(0, 0, 0, 0.18);
+  border-color: rgba(0, 0, 0, 0.5);
+  color: #1f1f1f;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.3)}
 
 .setup-os-card.is-selected .setup-os-check {
-  background: #2f6bff;
-  border-color: #2f6bff;
+  background: #1f1f1f;
+  border-color: #1f1f1f;
   color: #111827;
-  box-shadow: 0 0 10px rgba(47, 107, 255, 0.5)}
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5)}
 
 @media (max-width: 768px) {
   .setup-os-cards-grid {
@@ -700,11 +700,11 @@
   transition: all 0.16s ease}
 
 .docs-pill-btn:hover {
-  background: rgba(47, 107, 255, 0.12);
-  border-color: rgba(47, 107, 255, 0.45);
-  color: #2f6bff;
+  background: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.45);
+  color: #1f1f1f;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(47, 107, 255, 0.15)}
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)}
 
 .docs-pill-btn code {
   color: inherit;
@@ -721,8 +721,8 @@
   color: #5b6472}
 
 .docs-pill-btn:hover .docs-pill-copy {
-  background: rgba(47, 107, 255, 0.25);
-  color: #2f6bff}
+  background: rgba(0, 0, 0, 0.25);
+  color: #1f1f1f}
 
 @media (max-width: 640px) {
   .setup-wizard-steps {
@@ -798,9 +798,9 @@
   box-shadow: 0 4px 16px rgba(20, 184, 166, 0.2)}
 
 .setup-tool-tab.setup-tool-cursor.is-active {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(47, 107, 255, 0.18));
-  border-color: rgba(59, 130, 246, 0.65);
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2)}
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.18));
+  border-color: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2)}
 
 .setup-tool-tab.setup-tool-cline.is-active {
   background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(14, 165, 233, 0.18));
@@ -818,7 +818,7 @@
   box-shadow: 0 4px 16px rgba(132, 204, 22, 0.2)}
 
 .setup-tool-tab.setup-tool-api.is-active {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(47, 107, 255, 0.18));
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(0, 0, 0, 0.18));
   border-color: rgba(139, 92, 246, 0.65);
   box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2)}
 
@@ -872,7 +872,7 @@
 .docs-section-switch > button.is-active {
   border-color: transparent;
   color: #ffffff;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45)}
 
 .docs-section-switch > button.is-active small {
@@ -897,7 +897,7 @@
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .docs-empty-key-inline {
   display: flex;
@@ -933,9 +933,9 @@
 
 .docs-main {
   background:
-    radial-gradient(120% 140% at 100% 0%, rgba(47, 107, 255, 0.07), transparent 60%),
+    radial-gradient(120% 140% at 100% 0%, rgba(0, 0, 0, 0.07), transparent 60%),
     #ffffff;
-  border: 1px solid rgba(47, 107, 255, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.22);
   border-radius: 18px;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.105)}
 
@@ -975,7 +975,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent-hover, #5b8cff);
+  color: var(--accent-hover, #3a3a3a);
   font: inherit;
   text-decoration: underline;
   cursor: pointer}
@@ -1009,7 +1009,7 @@
 .docs-endpoint-card span {
   font-size: 12px;
   font-weight: 600;
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .docs-endpoint-card small {
   color: var(--text-secondary);
@@ -1020,12 +1020,12 @@
   border-color: rgba(15, 23, 42, 0.16)}
 
 .docs-endpoint-card.is-active {
-  border-color: rgba(47, 107, 255, 0.4);
-  background: rgba(47, 107, 255, 0.08)}
+  border-color: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.08)}
 
 .docs-endpoint-card.is-research.is-active {
-  border-color: rgba(47, 107, 255, 0.45);
-  background: rgba(47, 107, 255, 0.1)}
+  border-color: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.1)}
 
 .docs-endpoint-head {
   display: flex;
@@ -1049,9 +1049,9 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  color: #1f56e0;
-  background: rgba(47, 107, 255, 0.12);
-  border: 1px solid rgba(47, 107, 255, 0.24)}
+  color: #000000;
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.24)}
 
 .docs-fields-line {
   margin: 0 0 12px;
@@ -1095,9 +1095,9 @@
   line-height: 1.5}
 
 .docs-research-main {
-  border-color: rgba(47, 107, 255, 0.24);
+  border-color: rgba(0, 0, 0, 0.24);
   background:
-    radial-gradient(100% 120% at 100% 0%, rgba(47, 107, 255, 0.1), transparent 50%),
+    radial-gradient(100% 120% at 100% 0%, rgba(0, 0, 0, 0.1), transparent 50%),
     var(--card)}
 
 .docs-more {
@@ -1134,8 +1134,8 @@
   flex-shrink: 0;
   width: 8px;
   height: 8px;
-  border-right: 2px solid var(--accent-hover, #5b8cff);
-  border-bottom: 2px solid var(--accent-hover, #5b8cff);
+  border-right: 2px solid var(--accent-hover, #3a3a3a);
+  border-bottom: 2px solid var(--accent-hover, #3a3a3a);
   transform: rotate(45deg);
   transition: transform 0.18s var(--ease, ease);
   margin-top: -3px}
@@ -1192,8 +1192,8 @@
   font-size: 14px;
   font-weight: 700;
   color: var(--accent-hover);
-  background: rgba(47, 107, 255, 0.12);
-  border: 1px solid rgba(47, 107, 255, 0.22)}
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.22)}
 
 .docs-step-body h2 {
   margin: 4px 0 14px;
@@ -1316,18 +1316,18 @@
 
 .docs-choice-cursor {
   background:
-    linear-gradient(145deg, rgba(47, 107, 255, 0.14), rgba(47, 107, 255, 0.03) 55%, var(--surface));
-  border-color: rgba(47, 107, 255, 0.22)}
+    linear-gradient(145deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.03) 55%, var(--surface));
+  border-color: rgba(0, 0, 0, 0.22)}
 .docs-choice-cursor::before {
   background: var(--accent)}
 .docs-choice-cursor::after {
-  background: radial-gradient(circle, rgba(47, 107, 255, 0.3), transparent 68%)}
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.3), transparent 68%)}
 .docs-choice-cursor:hover,
 .docs-choice-cursor.is-active {
-  border-color: rgba(47, 107, 255, 0.45);
-  box-shadow: 0 10px 28px rgba(47, 107, 255, 0.1)}
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1)}
 .docs-choice-cursor.is-active strong {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .docs-choice-opencode {
   background:
@@ -1346,33 +1346,33 @@
 
 .docs-choice-cline {
   background:
-    linear-gradient(145deg, rgba(47, 107, 255, 0.14), rgba(47, 107, 255, 0.04) 55%, var(--surface));
-  border-color: rgba(47, 107, 255, 0.22)}
+    linear-gradient(145deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.04) 55%, var(--surface));
+  border-color: rgba(0, 0, 0, 0.22)}
 .docs-choice-cline::before {
-  background: linear-gradient(to bottom, #2f6bff, #2f6bff)}
+  background: linear-gradient(to bottom, #1f1f1f, #1f1f1f)}
 .docs-choice-cline::after {
-  background: radial-gradient(circle, rgba(47, 107, 255, 0.32), transparent 68%)}
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.32), transparent 68%)}
 .docs-choice-cline:hover,
 .docs-choice-cline.is-active {
-  border-color: rgba(47, 107, 255, 0.48);
-  box-shadow: 0 10px 28px rgba(47, 107, 255, 0.12)}
+  border-color: rgba(0, 0, 0, 0.48);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12)}
 .docs-choice-cline.is-active strong {
-  color: #1d4ed8}
+  color: #1f1f1f}
 
 .docs-choice-codex {
   background:
-    linear-gradient(145deg, rgba(74, 123, 245, 0.14), rgba(74, 123, 245, 0.03) 55%, var(--surface));
-  border-color: rgba(74, 123, 245, 0.22)}
+    linear-gradient(145deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.03) 55%, var(--surface));
+  border-color: rgba(0, 0, 0, 0.22)}
 .docs-choice-codex::before {
   background: var(--prov-openai)}
 .docs-choice-codex::after {
-  background: radial-gradient(circle, rgba(74, 123, 245, 0.32), transparent 68%)}
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.32), transparent 68%)}
 .docs-choice-codex:hover,
 .docs-choice-codex.is-active {
-  border-color: rgba(74, 123, 245, 0.45);
-  box-shadow: 0 10px 28px rgba(74, 123, 245, 0.1)}
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1)}
 .docs-choice-codex.is-active strong {
-  color: #2563eb}
+  color: #1f1f1f}
 
 .docs-choice-claude {
   background:
@@ -1427,7 +1427,7 @@
 
 .docs-os .pill.is-active {
   color: #ffffff;
-  background: rgba(47, 107, 255, 0.28);
+  background: rgba(0, 0, 0, 0.28);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.122)}
 
 .docs-instructions-head {
@@ -1463,25 +1463,25 @@
 
 .docs-tabs button.is-active {
   color: #ffffff;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45)}
 
 .docs-tone-cursor {
   background:
-    linear-gradient(160deg, rgba(47, 107, 255, 0.1), transparent 52%),
+    linear-gradient(160deg, rgba(0, 0, 0, 0.1), transparent 52%),
     var(--surface);
-  border-color: rgba(47, 107, 255, 0.16)}
+  border-color: rgba(0, 0, 0, 0.16)}
 .docs-tone-cursor .docs-step-num {
-  color: #5b8cff;
-  background: rgba(47, 107, 255, 0.12);
-  border-color: rgba(47, 107, 255, 0.28)}
+  color: #3a3a3a;
+  background: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.28)}
 .docs-tone-cursor .docs-tabs button.is-active {
-  color: #5b8cff;
-  background: rgba(47, 107, 255, 0.14);
-  border-color: rgba(47, 107, 255, 0.32)}
+  color: #3a3a3a;
+  background: rgba(0, 0, 0, 0.14);
+  border-color: rgba(0, 0, 0, 0.32)}
 .docs-tone-cursor .docs-inline-copy code,
 .docs-tone-cursor .docs-steps a {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .docs-tone-opencode {
   background:
@@ -1553,16 +1553,16 @@
 
 .docs-tone-api {
   background:
-    linear-gradient(160deg, rgba(139, 92, 246, 0.12), rgba(47, 107, 255, 0.04) 52%),
+    linear-gradient(160deg, rgba(139, 92, 246, 0.12), rgba(0, 0, 0, 0.04) 52%),
     var(--surface);
   border-color: rgba(139, 92, 246, 0.22)}
 .docs-tone-api .docs-step-num {
-  color: #4b7bf5;
+  color: #3a3a3a;
   background: rgba(139, 92, 246, 0.14);
   border-color: rgba(139, 92, 246, 0.32)}
 .docs-tone-api .docs-inline-copy code,
 .docs-tone-api .docs-steps a {
-  color: #4b7bf5}
+  color: #3a3a3a}
 
 .docs-tone-hermes {
   background:
@@ -1642,9 +1642,9 @@
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background: rgba(47, 107, 255, 0.14);
-  border: 1px solid rgba(47, 107, 255, 0.32);
-  color: #2f6bff;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(0, 0, 0, 0.32);
+  color: #1f1f1f;
   font-size: 12px;
   font-weight: 800;
   display: grid;
@@ -1654,7 +1654,7 @@
   color: #111827}
 
 .docs-steps a {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .docs-copy-block {
   margin: 10px 0 6px;
@@ -1712,8 +1712,8 @@
 
 @media (hover: hover) {
   .docs-copy-btn:hover {
-    background: rgba(47, 107, 255, 0.2);
-    border-color: rgba(47, 107, 255, 0.4);
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(0, 0, 0, 0.4);
     color: #111827}
 }
 
@@ -1725,7 +1725,7 @@
   padding: 12px 14px;
   border: none;
   background: transparent;
-  color: #1f56e0;
+  color: #000000;
   font-family: var(--mono);
   font-size: 12.5px;
   line-height: 1.55;
@@ -1791,8 +1791,8 @@
   flex-shrink: 0;
   width: 7px;
   height: 7px;
-  border-right: 2px solid var(--accent-hover, #5b8cff);
-  border-bottom: 2px solid var(--accent-hover, #5b8cff);
+  border-right: 2px solid var(--accent-hover, #3a3a3a);
+  border-bottom: 2px solid var(--accent-hover, #3a3a3a);
   transform: rotate(45deg);
   transition: transform 0.18s var(--ease, ease);
   margin-top: -2px}
@@ -1864,7 +1864,7 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease}
 
 .docs-screenshot-frame.is-open {
-  border-color: rgba(47, 107, 255, 0.35);
+  border-color: rgba(0, 0, 0, 0.35);
   box-shadow: 0 8px 30px rgba(15, 23, 42, 0.122)}
 
 .docs-screenshot-trigger {
@@ -1896,7 +1896,7 @@
 
 .docs-screenshot-icon {
   flex-shrink: 0;
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .docs-screenshot-title {
   white-space: nowrap;
@@ -1912,9 +1912,9 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
-  color: #5b8cff;
-  background: rgba(47, 107, 255, 0.14);
-  border: 1px solid rgba(47, 107, 255, 0.25)}
+  color: #3a3a3a;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(0, 0, 0, 0.25)}
 
 .docs-screenshot-arrow {
   transition: transform 0.2s ease}

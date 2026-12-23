@@ -6,8 +6,8 @@
   margin-bottom: 14px;
   padding: 12px 14px;
   border-radius: var(--radius);
-  border: 1px solid rgba(74, 123, 245, 0.28);
-  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  background: rgba(0, 0, 0, 0.12);
   color: var(--text-secondary)}
 
 .mono-sm {
@@ -15,7 +15,7 @@
   font-size: 12px}
 
 .billing-banner strong {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .billing-page {
   padding-bottom: 40px}
@@ -33,11 +33,11 @@
   padding: 28px 30px;
   border-radius: 20px;
   background:
-    radial-gradient(540px 240px at 0% 0%, rgba(47, 107, 255, 0.16), transparent 60%),
-    radial-gradient(420px 200px at 100% 0%, rgba(47, 107, 255, 0.12), transparent 60%),
+    radial-gradient(540px 240px at 0% 0%, rgba(0, 0, 0, 0.16), transparent 60%),
+    radial-gradient(420px 200px at 100% 0%, rgba(0, 0, 0, 0.12), transparent 60%),
     linear-gradient(150deg, #ffffff, #ffffff);
-  border: 1px solid rgba(47, 107, 255, 0.22);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.158), 0 0 35px rgba(47, 107, 255, 0.06)}
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.158), 0 0 35px rgba(0, 0, 0, 0.06)}
 
 /* Wallet bar */
 .topup-wallet-bar {
@@ -64,7 +64,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .live-pulse-dot {
   width: 6px;
@@ -82,7 +82,7 @@
   font-weight: 850;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  background: linear-gradient(120deg, #2f6bff, #86efac);
+  background: linear-gradient(120deg, #1f1f1f, #86efac);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -112,8 +112,8 @@
   margin-top: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(47, 107, 255, 0.1);
-  border: 1px solid rgba(47, 107, 255, 0.28);
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   font-size: 13px;
   color: #1f2937}
 
@@ -122,7 +122,7 @@
   display: block;
   margin-top: 4px;
   font-style: normal;
-  color: #0369a1}
+  color: #1f1f1f}
 
 .promo-boost-banner small {
   opacity: 0.85;
@@ -141,8 +141,8 @@
   gap: 14px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(47, 107, 255, 0.07);
-  border: 1px solid rgba(47, 107, 255, 0.35);
+  background: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.35);
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07)}
 
 .method-active-dot {
@@ -150,15 +150,15 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2f6bff;
-  box-shadow: 0 0 10px #2f6bff}
+  background: #1f1f1f;
+  box-shadow: 0 0 10px #1f1f1f}
 
 .billing-banner-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4b7bf5;
-  box-shadow: 0 0 8px #4b7bf5}
+  background: #3a3a3a;
+  box-shadow: 0 0 8px #3a3a3a}
 
 .billing-history-card .billing-payments {
   list-style: none;
@@ -199,9 +199,9 @@
   color: var(--text-secondary)}
 
 .budget-level.is-done {
-  color: #5b8cff;
-  border-color: rgba(47, 107, 255, 0.32);
-  background: rgba(47, 107, 255, 0.12)}
+  color: #3a3a3a;
+  border-color: rgba(0, 0, 0, 0.32);
+  background: rgba(0, 0, 0, 0.12)}
 
 .billing-history-card .pay-row {
   display: grid;
@@ -238,7 +238,7 @@
 
 .billing-history-card .pay-row.is-pending .pay-status,
 .billing-history-card .pay-row.is-confirming .pay-status {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .billing-history-card .pay-row.is-failed .pay-status,
 .billing-history-card .pay-row.is-expired .pay-status {
@@ -288,8 +288,8 @@
 .amount-chip.is-active {
   border: 0;
   color: #ffffff;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(47, 107, 255, 0.28)}
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.28)}
 
 .section-block-header {
   display: flex;
@@ -314,8 +314,8 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease}
 
 .amount-input-group:focus-within {
-  border-color: rgba(47, 107, 255, 0.55);
-  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.12);
+  border-color: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
   background: #ffffff}
 
 .amount-currency-symbol {
@@ -399,10 +399,10 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, rgba(74, 123, 245, 0.16), rgba(47, 107, 255, 0.1));
-  border: 1px solid rgba(74, 123, 245, 0.18);
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.1));
+  border: 1px solid rgba(0, 0, 0, 0.18);
   font-size: 16px;
-  color: #2563eb}
+  color: #1f1f1f}
 
 .method-card strong {
   display: block;

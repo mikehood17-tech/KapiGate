@@ -7,6 +7,7 @@ import { registerSecurityHeaders } from './securityHeaders.js'
 import { startReservationExpiryJob } from './tokenReservations.js'
 import { startOpsMonitor } from './opsMonitor.js'
 import { startModelStatusPoller } from './modelStatusPoller.js'
+import { startTelegramBot } from './telegramAuth.js'
 
 import { startProviderBalanceSyncJob } from './providerKeys.js'
 import { startPaymentInvoiceExpiryJob } from './paymentExpiry.js'
@@ -272,6 +273,7 @@ startReservationExpiryJob()
 startOpsMonitor()
 startModelStatusPoller()
 startProviderBalanceSyncJob()
+startTelegramBot()
 
 startPaymentInvoiceExpiryJob()
 

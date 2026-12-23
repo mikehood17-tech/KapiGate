@@ -61,9 +61,9 @@
 
 .admin-chart-full > .admin-card {
   background:
-    linear-gradient(180deg, rgba(74, 123, 245, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 42%),
     var(--surface);
-  border-color: rgba(74, 123, 245, 0.14)}
+  border-color: rgba(0, 0, 0, 0.14)}
 
 .admin-stat-card {
   position: relative;
@@ -86,20 +86,20 @@
   opacity: 0.9}
 
 .admin-stat-grid > .admin-stat-card:nth-child(1) {
-  background: linear-gradient(160deg, rgba(47, 107, 255, 0.14), transparent 58%), var(--surface);
-  border-color: rgba(47, 107, 255, 0.18)}
+  background: linear-gradient(160deg, rgba(0, 0, 0, 0.14), transparent 58%), var(--surface);
+  border-color: rgba(0, 0, 0, 0.18)}
 .admin-stat-grid > .admin-stat-card:nth-child(1)::after {
-  background: radial-gradient(circle, rgba(47, 107, 255, 0.28), transparent 68%)}
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.28), transparent 68%)}
 .admin-stat-grid > .admin-stat-card:nth-child(1) strong {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .admin-stat-grid > .admin-stat-card:nth-child(2) {
-  background: linear-gradient(160deg, rgba(74, 123, 245, 0.14), transparent 58%), var(--surface);
-  border-color: rgba(74, 123, 245, 0.18)}
+  background: linear-gradient(160deg, rgba(0, 0, 0, 0.14), transparent 58%), var(--surface);
+  border-color: rgba(0, 0, 0, 0.18)}
 .admin-stat-grid > .admin-stat-card:nth-child(2)::after {
-  background: radial-gradient(circle, rgba(74, 123, 245, 0.28), transparent 68%)}
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.28), transparent 68%)}
 .admin-stat-grid > .admin-stat-card:nth-child(2) strong {
-  color: #2563eb}
+  color: #1f1f1f}
 
 .admin-stat-grid > .admin-stat-card:nth-child(3) {
   background: linear-gradient(160deg, rgba(251, 146, 60, 0.14), transparent 58%), var(--surface);
@@ -140,10 +140,10 @@
 
 .admin-stat-card.accent {
   background:
-    radial-gradient(420px 220px at 10% 0%, rgba(47, 107, 255, 0.18), transparent 60%),
-    radial-gradient(320px 180px at 90% 10%, rgba(74, 123, 245, 0.14), transparent 58%),
-    linear-gradient(160deg, rgba(47, 107, 255, 0.1), var(--surface) 70%);
-  border-color: rgba(47, 107, 255, 0.22)}
+    radial-gradient(420px 220px at 10% 0%, rgba(0, 0, 0, 0.18), transparent 60%),
+    radial-gradient(320px 180px at 90% 10%, rgba(0, 0, 0, 0.14), transparent 58%),
+    linear-gradient(160deg, rgba(0, 0, 0, 0.1), var(--surface) 70%);
+  border-color: rgba(0, 0, 0, 0.22)}
 
 .admin-stat-list {
   display: grid;
@@ -168,7 +168,7 @@
   font-variant-numeric: tabular-nums}
 
 .admin-stat-card.accent strong {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .provider-balance {
   font-size: 26px !important;
@@ -198,9 +198,9 @@
 
 .admin-two-col > .admin-card:first-child {
   background:
-    linear-gradient(180deg, rgba(74, 123, 245, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 42%),
     var(--surface);
-  border-color: rgba(74, 123, 245, 0.14)}
+  border-color: rgba(0, 0, 0, 0.14)}
 
 .admin-two-col > .admin-card:last-child {
   background:
@@ -293,7 +293,7 @@
   border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent-hover);
-  border: 1px solid rgba(47, 107, 255, 0.18)}
+  border: 1px solid rgba(0, 0, 0, 0.18)}
 
 .admin-toolbar {
   display: flex;
@@ -326,9 +326,9 @@
   color: var(--text)}
 
 .admin-tabs button.is-active {
-  background: linear-gradient(135deg, rgba(47, 107, 255, 0.18), rgba(74, 123, 245, 0.1));
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.1));
   color: var(--accent-hover);
-  box-shadow: 0 0 0 1px rgba(47, 107, 255, 0.18)}
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18)}
 
 .admin-subs-page {
   display: flex;
@@ -427,9 +427,9 @@
 
 .admin-table-wrap {
   overflow: auto;
-  border-color: rgba(74, 123, 245, 0.1);
+  border-color: rgba(0, 0, 0, 0.1);
   background:
-    linear-gradient(180deg, rgba(74, 123, 245, 0.05), transparent 24%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.05), transparent 24%),
     var(--surface)}
 
 .admin-table {
@@ -646,7 +646,7 @@
   border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent-hover);
-  border: 1px solid rgba(47, 107, 255, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.18);
   overflow: hidden;
   padding: 0}
 
@@ -657,11 +657,11 @@
 
 .provider-logo.provider-free {
   background: #06121a;
-  border-color: rgba(47, 107, 255, 0.28)}
+  border-color: rgba(0, 0, 0, 0.28)}
 
 .provider-logo.provider-openai {
   background: #0b0b0b;
-  border-color: rgba(74, 123, 245, 0.22)}
+  border-color: rgba(0, 0, 0, 0.22)}
 
 .provider-logo.provider-anthropic {
   background: #000;
@@ -677,11 +677,11 @@
 
 .provider-logo.provider-deepseek {
   background: #041018;
-  border-color: rgba(47, 107, 255, 0.22)}
+  border-color: rgba(0, 0, 0, 0.22)}
 
 .provider-logo.provider-zhipu {
   background: #0c0818;
-  border-color: rgba(74, 123, 245, 0.22)}
+  border-color: rgba(0, 0, 0, 0.22)}
 
 .provider-logo.provider-xai,
 .provider-logo.provider-grok {
@@ -1154,12 +1154,12 @@
   max-width: 148px;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 1px solid rgba(74, 123, 245, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.18);
   background: rgba(15, 23, 42, 0.048)}
 
 .admin-ip-frame:hover {
-  border-color: rgba(47, 107, 255, 0.35);
-  background: rgba(47, 107, 255, 0.08)}
+  border-color: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.08)}
 
 .admin-ip-fallback {
   display: inline-flex;
@@ -1307,7 +1307,7 @@
 .admin-extra-rate-col {
   font-variant-numeric: tabular-nums;
   font-size: 15px;
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .admin-extra-preview {
   display: grid;
@@ -1328,8 +1328,8 @@
   gap: 6px;
   padding: 16px 18px;
   border-radius: 14px;
-  border: 1px solid rgba(47, 107, 255, 0.22);
-  background: rgba(47, 107, 255, 0.06)}
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.06)}
 
 .admin-extra-preview-grid span,
 .admin-extra-preview-grid small {
@@ -1608,8 +1608,8 @@
 
 .soft-chart-period-bar button:hover,
 .soft-chart-period-bar button.is-active {
-  background: rgba(47, 107, 255, 0.14);
-  color: #5b8cff}
+  background: rgba(0, 0, 0, 0.14);
+  color: #3a3a3a}
 
 .soft-chart-custom-range {
   display: flex;
@@ -1643,7 +1643,7 @@
   border: 1px solid rgba(15, 23, 42, 0.07);
   border-radius: 18px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(47, 107, 255, 0.05), transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(0, 0, 0, 0.05), transparent 40%),
     linear-gradient(160deg, #ffffff, #ffffff);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.098)}
 
@@ -1703,7 +1703,7 @@
   stroke-linejoin: round}
 
 .soft-chart-seg.is-up {
-  filter: drop-shadow(0 0 6px rgba(47, 107, 255, 0.22))}
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.22))}
 
 .soft-chart-seg.is-down {
   filter: drop-shadow(0 0 6px rgba(232, 121, 121, 0.18))}
@@ -1855,10 +1855,10 @@
   border-left-color: #59b0ff}
 
 .model-usage-card--paid {
-  border-left-color: #2f6bff}
+  border-left-color: #1f1f1f}
 
 .model-usage-card--tool {
-  border-left-color: #5b8cff}
+  border-left-color: #3a3a3a}
 
 .model-usage-card .admin-stat-label {
   display: flex;
@@ -1916,13 +1916,13 @@
   background: currentColor}
 
 .model-usage-legend .is-free {
-  color: #0369a1}
+  color: #1f1f1f}
 
 .model-usage-legend .is-paid {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .model-usage-legend .is-tool {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .model-usage-bars {
   display: flex;
@@ -1963,10 +1963,10 @@
   background: #59b0ff}
 
 .model-usage-bar-seg.is-paid {
-  background: #2f6bff}
+  background: #1f1f1f}
 
 .model-usage-bar-seg.is-tool {
-  background: #5b8cff}
+  background: #3a3a3a}
 
 .model-usage-bar em {
   font-style: normal;
@@ -2014,15 +2014,15 @@
 
 .model-usage-kind--free {
   background: rgba(89, 176, 255, 0.16);
-  color: #0369a1}
+  color: #1f1f1f}
 
 .model-usage-kind--paid {
-  background: rgba(47, 107, 255, 0.16);
-  color: #5b8cff}
+  background: rgba(0, 0, 0, 0.16);
+  color: #3a3a3a}
 
 .model-usage-kind--tool {
   background: rgba(199, 155, 255, 0.16);
-  color: #1d4ed8}
+  color: #1f1f1f}
 
 .model-usage-requests {
   display: grid;

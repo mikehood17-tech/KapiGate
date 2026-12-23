@@ -17,8 +17,8 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(1100px 620px at 10% -12%, rgba(47, 107, 255, 0.09), transparent 60%),
-    radial-gradient(800px 520px at 88% 6%, rgba(74, 123, 245, 0.06), transparent 55%),
+    radial-gradient(1100px 620px at 10% -12%, rgba(0, 0, 0, 0.09), transparent 60%),
+    radial-gradient(800px 520px at 88% 6%, rgba(0, 0, 0, 0.06), transparent 55%),
     linear-gradient(180deg, #f4f6f9 0%, #eef1f5 100%)}
 
 .lp-orb {
@@ -32,7 +32,7 @@
   height: 480px;
   top: -80px;
   left: -80px;
-  background: rgba(47, 107, 255, 0.3);
+  background: rgba(0, 0, 0, 0.3);
   animation: lp-float 14s ease-in-out infinite}
 
 .lp-orb-b {
@@ -40,7 +40,7 @@
   height: 420px;
   top: 10%;
   right: -80px;
-  background: rgba(59, 130, 246, 0.25);
+  background: rgba(0, 0, 0, 0.25);
   animation: lp-float 18s ease-in-out infinite reverse}
 
 .lp-grid {
@@ -139,7 +139,7 @@
 .lp-social-tg:hover {
   border-color: rgba(56, 178, 234, 0.45);
   background: rgba(56, 178, 234, 0.12);
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .lp-social-x:hover {
   border-color: rgba(15, 23, 42, 0.16);
@@ -157,17 +157,17 @@
 .lp-hero-cta .btn-primary {
   border: 0;
   color: #ffffff;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 8px 22px rgba(47, 107, 255, 0.32)}
+    0 8px 22px rgba(0, 0, 0, 0.32)}
 
 .lp-header-actions .btn-primary:hover,
 .lp-hero-cta .btn-primary:hover {
-  background: linear-gradient(180deg, #e8efff 0%, #5b8cff 55%, #4b7bf5 100%);
+  background: linear-gradient(180deg, #f2f2f2 0%, #3a3a3a 55%, #3a3a3a 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 12px 28px rgba(47, 107, 255, 0.4)}
+    0 12px 28px rgba(0, 0, 0, 0.4)}
 
 .lp-hero-cta .btn-secondary {
   background: rgba(15, 23, 42, 0.02);
@@ -215,8 +215,8 @@
   inset: -10% 20% auto -10%;
   height: 600px;
   background:
-    radial-gradient(circle at 35% 35%, rgba(47, 107, 255, 0.08), transparent 60%),
-    radial-gradient(circle at 75% 55%, rgba(47, 107, 255, 0.05), transparent 55%);
+    radial-gradient(circle at 35% 35%, rgba(0, 0, 0, 0.08), transparent 60%),
+    radial-gradient(circle at 75% 55%, rgba(0, 0, 0, 0.05), transparent 55%);
   filter: blur(40px);
   pointer-events: none}
 
@@ -229,7 +229,7 @@
   color: #111827}
 
 .lp-hero-gradient-text {
-  background: linear-gradient(120deg, #2f6bff 20%, #4b7bf5 100%);
+  background: linear-gradient(120deg, #1f1f1f 20%, #3a3a3a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent}
@@ -256,8 +256,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2f6bff;
-  box-shadow: 0 0 8px #2f6bff}
+  background: #1f1f1f;
+  box-shadow: 0 0 8px #1f1f1f}
 
 .lp-metric-label {
   font-size: 12px;
@@ -267,7 +267,7 @@
 .lp-metric-num {
   font-size: 16px;
   font-weight: 800;
-  color: #2f6bff;
+  color: #1f1f1f;
   font-variant-numeric: tabular-nums}
 
 .lp-metric-unit {
@@ -281,7 +281,7 @@
   flex-wrap: wrap}
 
 .lp-hero-btn-main {
-  box-shadow: 0 4px 20px rgba(47, 107, 255, 0.35)}
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35)}
 
 /* ==========================================================================
    AI Gateway Control Deck (Hero Visual Studio)
@@ -353,9 +353,9 @@
   background: rgba(15, 23, 42, 0.028)}
 
 .lp-console-tab.is-active {
-  color: #2f6bff;
-  background: rgba(47, 107, 255, 0.12);
-  border-color: rgba(47, 107, 255, 0.3)}
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.3)}
 
 .lp-console-body {
   padding: 20px;
@@ -426,7 +426,7 @@
 
 .lp-model-btn:hover {
   background: rgba(15, 23, 42, 0.028);
-  border-color: rgba(47, 107, 255, 0.4)}
+  border-color: rgba(0, 0, 0, 0.4)}
 
 .lp-model-btn-lead {
   display: flex;
@@ -450,8 +450,8 @@
 .lp-model-price-badge {
   font-size: 11px;
   font-weight: 700;
-  color: #2f6bff;
-  background: rgba(47, 107, 255, 0.12);
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.12);
   border-radius: 5px;
   padding: 2px 7px;
   font-variant-numeric: tabular-nums}
@@ -471,8 +471,8 @@
   max-height: min(280px, 44vh);
   border-radius: 14px;
   background: #f6f7f9 !important;
-  border: 1px solid rgba(47, 107, 255, 0.45);
-  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.332), 0 0 24px rgba(47, 107, 255, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.332), 0 0 24px rgba(0, 0, 0, 0.18);
   z-index: 300 !important;
   overflow: hidden;
   display: flex;
@@ -492,7 +492,7 @@
 
 .lp-model-count {
   font-size: 10.5px;
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .lp-model-search-wrap {
   padding: 8px 10px;
@@ -513,7 +513,7 @@
   box-sizing: border-box}
 
 .lp-model-search-input:focus {
-  border-color: rgba(47, 107, 255, 0.5);
+  border-color: rgba(0, 0, 0, 0.5);
   background: #ffffff}
 
 .lp-model-list {
@@ -534,11 +534,11 @@
   border-radius: 999px}
 
 .lp-model-list::-webkit-scrollbar-thumb {
-  background: rgba(47, 107, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
   border-radius: 999px}
 
 .lp-model-list::-webkit-scrollbar-thumb:hover {
-  background: rgba(47, 107, 255, 0.6)}
+  background: rgba(0, 0, 0, 0.6)}
 
 .lp-model-item {
   display: flex;
@@ -560,8 +560,8 @@
   background: rgba(15, 23, 42, 0.033)}
 
 .lp-model-item.is-active {
-  background: rgba(47, 107, 255, 0.14);
-  border-color: rgba(47, 107, 255, 0.35)}
+  background: rgba(0, 0, 0, 0.14);
+  border-color: rgba(0, 0, 0, 0.35)}
 
 .lp-model-item-lead {
   display: flex;
@@ -621,7 +621,7 @@
 
 .lp-deck-vol-label strong {
   font-size: 14px;
-  color: #2f6bff;
+  color: #1f1f1f;
   font-variant-numeric: tabular-nums}
 
 .lp-deck-slider {
@@ -641,8 +641,8 @@
   height: 18px;
   border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #2f6bff;
-  box-shadow: 0 0 10px rgba(47, 107, 255, 0.8);
+  border: 2px solid #1f1f1f;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
   cursor: grab}
 
 .lp-deck-preset-pills {
@@ -668,9 +668,9 @@
   color: var(--text)}
 
 .lp-deck-pill.is-active {
-  color: #2f6bff;
-  background: rgba(47, 107, 255, 0.15);
-  border-color: rgba(47, 107, 255, 0.35)}
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.15);
+  border-color: rgba(0, 0, 0, 0.35)}
 
 /* Duel comparison cards */
 .lp-comparison-duel {
@@ -694,9 +694,9 @@
 }
 
 .lp-duel-card.lp-duel-ours {
-  background: rgba(47, 107, 255, 0.06);
-  border-color: rgba(47, 107, 255, 0.3);
-  box-shadow: 0 0 20px rgba(47, 107, 255, 0.08)}
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08)}
 
 .lp-duel-header {
   display: flex;
@@ -708,7 +708,7 @@
   text-transform: uppercase}
 
 .lp-duel-tag.is-ours {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .lp-savings-badge {
   padding: 2px 7px;
@@ -760,7 +760,7 @@
   gap: 8px}
 
 .lp-duel-amount.is-ours strong {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .lp-percent-badge {
   font-size: 12px;
@@ -838,7 +838,7 @@
 .lp-code-lang {
   font-size: 11.5px;
   font-family: var(--font-mono, monospace);
-  color: #2f6bff;
+  color: #1f1f1f;
   font-weight: 650}
 
 .lp-copy-btn {
@@ -917,7 +917,7 @@
   transition: all 0.15s ease}
 
 .lp-deck-chip:hover {
-  border-color: rgba(47, 107, 255, 0.35);
+  border-color: rgba(0, 0, 0, 0.35);
   color: #111827}
 
 .lp-quote-pending {
@@ -1015,7 +1015,7 @@
   justify-self: end;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(47, 107, 255, 0.14);
+  background: rgba(0, 0, 0, 0.14);
   color: var(--accent-hover);
   font-size: 12px;
   font-style: normal;
@@ -1106,9 +1106,9 @@
   gap: 8px;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(47, 107, 255, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.3);
   background:
-    radial-gradient(180px 80px at 10% 0%, rgba(47, 107, 255, 0.22), transparent 70%),
+    radial-gradient(180px 80px at 10% 0%, rgba(0, 0, 0, 0.22), transparent 70%),
     rgba(15, 23, 42, 0.062)}
 
 .lp-hero-price-main span {
@@ -1130,8 +1130,8 @@
 .lp-hero-price-badge {
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(47, 107, 255, 0.12);
-  border: 1px solid rgba(47, 107, 255, 0.28);
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   color: var(--accent-hover);
   font-size: 12px;
   font-weight: 650}
@@ -1151,13 +1151,13 @@
   content: "";
   position: absolute;
   inset: 12% -8% -8% 18%;
-  background: radial-gradient(circle at 70% 40%, rgba(47, 107, 255, 0.10), transparent 60%);
+  background: radial-gradient(circle at 70% 40%, rgba(0, 0, 0, 0.10), transparent 60%);
   filter: blur(24px);
   z-index: -1;
 }
 
 .lp-terminal {
-  border: 1px solid rgba(47, 107, 255, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.22);
   border-radius: 18px;
   background:
     linear-gradient(165deg, #ffffff, #ffffff),
@@ -1165,7 +1165,7 @@
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.03) inset,
     0 24px 64px rgba(15, 23, 42, 0.158),
-    0 0 48px rgba(47, 107, 255, 0.08);
+    0 0 48px rgba(0, 0, 0, 0.08);
   overflow: hidden}
 
 .lp-terminal-bar {
@@ -1208,7 +1208,7 @@
 .lp-code-muted {
   color: #6b7280}
 .lp-code-key {
-  color: #5b8cff}
+  color: #3a3a3a}
 .lp-code-body {
   color: #047857}
 
@@ -1217,8 +1217,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  border-top: 1px solid rgba(47, 107, 255, 0.18);
-  background: linear-gradient(90deg, rgba(47, 107, 255, 0.1), rgba(74, 123, 245, 0.06));
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.06));
   color: var(--text-secondary);
   font-family: var(--mono);
   font-size: 11px}
@@ -1230,7 +1230,7 @@
 .lp-marquee {
   overflow: hidden;
   border-block: 1px solid rgba(15, 23, 42, 0.07);
-  background: linear-gradient(90deg, rgba(47, 107, 255, 0.06), rgba(15, 23, 42, 0.062), rgba(74, 123, 245, 0.06));
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.06), rgba(15, 23, 42, 0.062), rgba(0, 0, 0, 0.06));
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)}
 
 .lp-marquee-track {
@@ -1365,11 +1365,11 @@
 .lp-model-price-free:hover {
   box-shadow:
     0 14px 34px rgba(15, 23, 42, 0.105),
-    0 0 28px rgba(47, 107, 255, 0.14)}
+    0 0 28px rgba(0, 0, 0, 0.14)}
 .lp-model-price-openai:hover {
   box-shadow:
     0 14px 34px rgba(15, 23, 42, 0.105),
-    0 0 28px rgba(74, 123, 245, 0.12)}
+    0 0 28px rgba(0, 0, 0, 0.12)}
 .lp-model-price-anthropic:hover {
   box-shadow:
     0 14px 34px rgba(15, 23, 42, 0.105),
@@ -1385,11 +1385,11 @@
 .lp-model-price-deepseek:hover {
   box-shadow:
     0 14px 34px rgba(15, 23, 42, 0.105),
-    0 0 28px rgba(47, 107, 255, 0.12)}
+    0 0 28px rgba(0, 0, 0, 0.12)}
 .lp-model-price-zhipu:hover {
   box-shadow:
     0 14px 34px rgba(15, 23, 42, 0.105),
-    0 0 28px rgba(74, 123, 245, 0.12)}
+    0 0 28px rgba(0, 0, 0, 0.12)}
 .lp-model-price-xai:hover,
 .lp-model-price-grok:hover {
   box-shadow:
@@ -1401,10 +1401,10 @@
 
 .lp-model-price-free {
   border-left-color: var(--prov-free);
-  background: linear-gradient(90deg, rgba(47, 107, 255, 0.1), rgba(15, 23, 42, 0.04))}
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(15, 23, 42, 0.04))}
 .lp-model-price-openai {
   border-left-color: var(--prov-openai);
-  background: linear-gradient(90deg, rgba(74, 123, 245, 0.08), rgba(15, 23, 42, 0.04))}
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.08), rgba(15, 23, 42, 0.04))}
 .lp-model-price-anthropic {
   border-left-color: var(--prov-anthropic);
   background: linear-gradient(90deg, rgba(251, 146, 60, 0.08), rgba(15, 23, 42, 0.04))}
@@ -1416,10 +1416,10 @@
   background: linear-gradient(90deg, rgba(197, 201, 209, 0.08), rgba(15, 23, 42, 0.04))}
 .lp-model-price-deepseek {
   border-left-color: var(--prov-deepseek);
-  background: linear-gradient(90deg, rgba(47, 107, 255, 0.1), rgba(15, 23, 42, 0.04))}
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(15, 23, 42, 0.04))}
 .lp-model-price-zhipu {
   border-left-color: var(--prov-zhipu);
-  background: linear-gradient(90deg, rgba(74, 123, 245, 0.1), rgba(15, 23, 42, 0.04))}
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(15, 23, 42, 0.04))}
 .lp-model-price-xai,
 .lp-model-price-grok {
   border-left-color: var(--prov-grok);
@@ -1689,14 +1689,14 @@
   line-height: 1.4}
 
 .lp-provider-free {
-  border-color: rgba(47, 107, 255, 0.32);
+  border-color: rgba(0, 0, 0, 0.32);
   background:
-    radial-gradient(180px 120px at 0% 0%, rgba(47, 107, 255, 0.18), transparent 70%),
+    radial-gradient(180px 120px at 0% 0%, rgba(0, 0, 0, 0.18), transparent 70%),
     rgba(15, 23, 42, 0.04)}
 .lp-provider-openai {
   border-color: rgba(126, 182, 246, 0.32);
   background:
-    radial-gradient(180px 120px at 0% 0%, rgba(74, 123, 245, 0.18), transparent 70%),
+    radial-gradient(180px 120px at 0% 0%, rgba(0, 0, 0, 0.18), transparent 70%),
     rgba(15, 23, 42, 0.04)}
 .lp-provider-anthropic {
   border-color: rgba(232, 163, 106, 0.32);
@@ -1716,12 +1716,12 @@
 .lp-provider-deepseek {
   border-color: rgba(110, 200, 255, 0.32);
   background:
-    radial-gradient(180px 120px at 0% 0%, rgba(47, 107, 255, 0.16), transparent 70%),
+    radial-gradient(180px 120px at 0% 0%, rgba(0, 0, 0, 0.16), transparent 70%),
     rgba(15, 23, 42, 0.04)}
 .lp-provider-zhipu {
   border-color: rgba(183, 166, 255, 0.32);
   background:
-    radial-gradient(180px 120px at 0% 0%, rgba(74, 123, 245, 0.16), transparent 70%),
+    radial-gradient(180px 120px at 0% 0%, rgba(0, 0, 0, 0.16), transparent 70%),
     rgba(15, 23, 42, 0.04)}
 .lp-provider-xai,
 .lp-provider-grok {
@@ -1773,12 +1773,12 @@
   justify-content: center;
   padding: 36px 28px;
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(47, 107, 255, 0.32);
+  border: 1px solid rgba(0, 0, 0, 0.32);
   background:
-    radial-gradient(420px 240px at 20% 0%, rgba(47, 107, 255, 0.24), transparent 65%),
-    radial-gradient(280px 180px at 100% 100%, rgba(74, 123, 245, 0.1), transparent 60%),
+    radial-gradient(420px 240px at 20% 0%, rgba(0, 0, 0, 0.24), transparent 65%),
+    radial-gradient(280px 180px at 100% 100%, rgba(0, 0, 0, 0.1), transparent 60%),
     rgba(15, 23, 42, 0.062);
-  box-shadow: 0 0 40px rgba(47, 107, 255, 0.08)}
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.08)}
 
 .lp-price-label {
   color: var(--text-muted);
@@ -1889,7 +1889,7 @@
   border-radius: 999px;
   border: 1px solid rgba(29, 155, 240, 0.28);
   background: rgba(29, 155, 240, 0.08);
-  color: #5b8cff;
+  color: #3a3a3a;
   font-size: 12.5px;
   font-weight: 600}
 
@@ -1909,7 +1909,7 @@
 
 .lp-faq-item:hover,
 .lp-faq-item.is-open {
-  border-color: rgba(47, 107, 255, 0.35);
+  border-color: rgba(0, 0, 0, 0.35);
   background: rgba(15, 23, 42, 0.07)}
 
 .lp-faq-summary {
@@ -1959,10 +1959,10 @@
   padding: 56px 28px;
   text-align: center;
   border-radius: 24px;
-  border: 1px solid rgba(47, 107, 255, 0.28);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   background:
-    radial-gradient(520px 240px at 50% 0%, rgba(47, 107, 255, 0.22), transparent 65%),
-    radial-gradient(420px 220px at 90% 100%, rgba(74, 123, 245, 0.12), transparent 60%),
+    radial-gradient(520px 240px at 50% 0%, rgba(0, 0, 0, 0.22), transparent 65%),
+    radial-gradient(420px 220px at 90% 100%, rgba(0, 0, 0, 0.12), transparent 60%),
     rgba(15, 23, 42, 0.062)}
 
 .lp-finale h2 {
@@ -2007,7 +2007,7 @@
 .lp-footer-brand img {
   width: 24px;
   height: 24px;
-  filter: drop-shadow(0 2px 8px rgba(47, 107, 255, 0.35))}
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35))}
 
 .lp-footer-tagline {
   margin: 0;
@@ -2022,8 +2022,8 @@
   gap: 8px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(47, 107, 255, 0.08);
-  border: 1px solid rgba(47, 107, 255, 0.24);
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.24);
   color: var(--accent);
   font-size: 12px;
   font-weight: 500;
@@ -2320,17 +2320,17 @@
 }
 
 .lp-orb-a {
-  background: rgba(47, 107, 255, 0.12);
+  background: rgba(0, 0, 0, 0.12);
 }
 
 .lp-orb-b {
-  background: rgba(74, 123, 245, 0.09);
+  background: rgba(0, 0, 0, 0.09);
 }
 
 .lp-atmosphere {
   background:
-    radial-gradient(1100px 620px at 10% -12%, rgba(47, 107, 255, 0.06), transparent 60%),
-    radial-gradient(800px 520px at 88% 6%, rgba(74, 123, 245, 0.04), transparent 55%),
+    radial-gradient(1100px 620px at 10% -12%, rgba(0, 0, 0, 0.06), transparent 60%),
+    radial-gradient(800px 520px at 88% 6%, rgba(0, 0, 0, 0.04), transparent 55%),
     linear-gradient(180deg, #f4f6f9 0%, #eef1f5 100%) !important;
 }
 

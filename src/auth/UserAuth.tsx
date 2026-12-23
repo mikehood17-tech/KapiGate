@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { captureReferralFromUrl, getStoredReferralCode } from './referral'
 import { userApi, type CustomerUser } from './userApi'
@@ -30,6 +30,14 @@ function GoogleIcon() {
   )
 }
 
+function TelegramIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M21.94 4.3 18.6 20.05c-.25 1.12-.91 1.4-1.84.87l-5.1-3.76-2.46 2.37c-.27.27-.5.5-1.03.5l.37-5.2 9.45-8.54c.41-.37-.09-.57-.64-.2L6.67 13.1l-5.03-1.57C.55 11.22.52 10.4 1.73 9.86L20.53 2.6c.92-.34 1.72.22 1.41 1.7z" />
+    </svg>
+  )
+}
+
 function publicAuthError(raw: string) {
   return raw
 }
@@ -38,10 +46,22 @@ export function UserAuth(props: UserAuthProps) {
   const location = useLocation()
   const [user, setUser] = useState<CustomerUser | null>(null)
   const [loading, setLoading] = useState(true)
-  const [googleEnabled, setGoogleEnabled] = useState(true)
+  const [googleEnabled, setGoogleEnabled] = useState(false)
+  const [magicEnabled, setMagicEnabled] = useState(true)
+  const [telegramEnabled, setTelegramEnabled] = useState(false)
 
   const [error, setError] = useState('')
   const [activeReferralCode, setActiveReferralCode] = useState<string | null>(() => getStoredReferralCode())
+
+  const [magicEmail, setMagicEmail] = useState('')
+  const [magicBusy, setMagicBusy] = useState(false)
+  const [magicNotice, setMagicNotice] = useState('')
+  const [devLink, setDevLink] = useState('')
+
+  const [tgBusy, setTgBusy] = useState(false)
+  const [tgCode, setTgCode] = useState('')
+  const [tgUrl, setTgUrl] = useState('')
+  const [tgNotice, setTgNotice] = useState('')
 
   async function refresh() {
     const data = await userApi.me()
@@ -53,9 +73,18 @@ export function UserAuth(props: UserAuthProps) {
   }, [])
 
   useEffect(() => {
-    userApi.authChallenge().then((data) => setGoogleEnabled(Boolean(data.googleEnabled))).catch(() => setGoogleEnabled(false))
+    userApi
+      .authChallenge()
+      .then((data) => {
+        setGoogleEnabled(Boolean(data.googleEnabled))
+        setMagicEnabled(Boolean(data.magicLinkEnabled ?? data.emailConfigured ?? true))
+        setTelegramEnabled(Boolean(data.telegramEnabled))
+      })
+      .catch(() => {
+        setGoogleEnabled(false)
+        setTelegramEnabled(false)
+      })
   }, [])
-
 
   useEffect(() => {
     const code = captureReferralFromUrl() || getStoredReferralCode()
@@ -69,6 +98,35 @@ export function UserAuth(props: UserAuthProps) {
     window.history.replaceState({}, '', next)
   }, [])
 
+  useEffect(() => {
+    if (!tgCode) return
+    let cancelled = false
+    const timer = window.setInterval(async () => {
+      try {
+        const result = await userApi.telegramLoginStatus(tgCode)
+        if (cancelled) return
+        if (result.status === 'confirmed') {
+          cancelled = true
+          window.clearInterval(timer)
+          setTgNotice('Вход выполнен, открываем кабинет…')
+          window.location.href = result.isNew ? '/overview?signed_up=1' : '/overview'
+        } else if (result.status === 'expired' || result.status === 'invalid' || result.status === 'suspended') {
+          cancelled = true
+          window.clearInterval(timer)
+          setTgCode('')
+          setTgUrl('')
+          setTgNotice(result.error || 'Ссылка для входа в Telegram устарела. Попробуйте ещё раз.')
+        }
+      } catch {
+        // Transient network errors: keep polling.
+      }
+    }, 2000)
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
+    }
+  }, [tgCode])
+
   async function logout() {
     try {
       await userApi.logout()
@@ -76,6 +134,46 @@ export function UserAuth(props: UserAuthProps) {
       // Clear local state even if the network request fails.
     }
     setUser(null)
+  }
+
+  async function submitMagic(event: FormEvent) {
+    event.preventDefault()
+    if (magicBusy) return
+    setError('')
+    setMagicNotice('')
+    setDevLink('')
+    const email = magicEmail.trim().toLowerCase()
+    if (!email) {
+      setError('Укажите email')
+      return
+    }
+    setMagicBusy(true)
+    try {
+      const result = await userApi.magicRequest(email)
+      setMagicNotice(result.message || 'Ссылка для входа отправлена на email.')
+      if (result.devLink) setDevLink(result.devLink)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось отправить ссылку')
+    } finally {
+      setMagicBusy(false)
+    }
+  }
+
+  async function startTelegram() {
+    if (tgBusy) return
+    setError('')
+    setTgNotice('')
+    setTgBusy(true)
+    try {
+      const result = await userApi.telegramLoginStart()
+      setTgCode(result.code)
+      setTgUrl(result.botUrl)
+      window.open(result.botUrl, '_blank', 'noopener,noreferrer')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось начать вход через Telegram')
+    } finally {
+      setTgBusy(false)
+    }
   }
 
   if (loading) return <div className="admin-loading">Проверяем сессию…</div>
@@ -91,6 +189,7 @@ export function UserAuth(props: UserAuthProps) {
   }
 
   const registering = props.initialMode === 'register'
+  const hasAnyMethod = googleEnabled || magicEnabled || telegramEnabled
 
   return (
     <main className="auth-shell">
@@ -117,9 +216,9 @@ export function UserAuth(props: UserAuthProps) {
           </Link>
 
           <p className="auth-kicker">{registering ? 'Создание аккаунта' : 'Вход'}</p>
-          <h1>{registering ? 'Начните с Google' : 'С возвращением'}</h1>
+          <h1>{registering ? 'Создайте аккаунт' : 'Вход в кабинет'}</h1>
           <p className="auth-lead">
-            Кнопка одна для обоих случаев. Существующий аккаунт Google войдёт, новый — будет создан.
+            Выберите удобный способ. Если аккаунта ещё нет, он будет создан автоматически.
           </p>
 
           {error ? <p className="auth-error" role="alert">{error}</p> : null}
@@ -130,18 +229,71 @@ export function UserAuth(props: UserAuthProps) {
             </div>
           ) : null}
 
-          {googleEnabled ? (
-            <a
-              className="auth-google"
-              href="/api/user/auth/google"
-            >
-              <GoogleIcon />
-              Продолжить с Google
-            </a>
-          ) : (
-            <p className="auth-error">Вход через Google временно недоступен.</p>
-          )}
+          <div className="auth-methods">
+            {magicEnabled ? (
+              <form className="auth-magic-form" onSubmit={submitMagic}>
+                <label className="auth-field-label" htmlFor="auth-magic-email">Вход по email</label>
+                <div className="auth-magic-row">
+                  <input
+                    id="auth-magic-email"
+                    className="input"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    value={magicEmail}
+                    onChange={(event) => setMagicEmail(event.target.value)}
+                    disabled={magicBusy}
+                  />
+                  <button className="btn btn-primary" type="submit" disabled={magicBusy}>
+                    {magicBusy ? 'Отправляем…' : 'Получить ссылку'}
+                  </button>
+                </div>
+                {magicNotice ? (
+                  <p className="auth-magic-note" role="status">
+                    {magicNotice}
+                    {devLink ? (
+                      <>
+                        {' '}
+                        <a href={devLink}>Открыть ссылку для входа</a>
+                      </>
+                    ) : null}
+                  </p>
+                ) : (
+                  <p className="auth-magic-note">Пришлём ссылку для входа — она действует 15 минут.</p>
+                )}
+              </form>
+            ) : null}
 
+            {magicEnabled && (telegramEnabled || googleEnabled) ? (
+              <div className="auth-divider"><span>или</span></div>
+            ) : null}
+
+            {telegramEnabled ? (
+              <button className="auth-telegram" type="button" onClick={startTelegram} disabled={tgBusy}>
+                <TelegramIcon />
+                {tgBusy ? 'Готовим ссылку…' : 'Войти через Telegram'}
+              </button>
+            ) : null}
+
+            {tgCode && tgUrl ? (
+              <p className="auth-magic-note" role="status">
+                Откройте бота и нажмите Start —{' '}
+                <a href={tgUrl} target="_blank" rel="noreferrer">открыть Telegram</a>. Вход завершится автоматически.
+              </p>
+            ) : null}
+            {tgNotice ? <p className="auth-magic-note" role="status">{tgNotice}</p> : null}
+
+            {googleEnabled ? (
+              <a className="auth-google" href="/api/user/auth/google">
+                <GoogleIcon />
+                Продолжить с Google
+              </a>
+            ) : null}
+
+            {!hasAnyMethod ? (
+              <p className="auth-error">Способы входа временно недоступны.</p>
+            ) : null}
+          </div>
 
           <p className="auth-switch">
             {registering ? 'Уже есть аккаунт?' : 'Впервые здесь?'}

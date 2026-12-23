@@ -68,7 +68,10 @@ export type AuthChallenge = {
   enabled: boolean
   siteKey: string | null
   emailConfigured?: boolean
+  magicLinkEnabled?: boolean
   googleEnabled?: boolean
+  telegramEnabled?: boolean
+  telegramBotUsername?: string
 }
 
 export type AuthSuccess = {
@@ -83,6 +86,20 @@ export const userApi = {
   publicLevels: () => request<{ levels: PublicLevel[]; totalToMaxUsd: number }>('/api/public/levels'),
 
   authChallenge: () => request<AuthChallenge>('/api/user/auth/challenge'),
+  magicRequest: (email: string) =>
+    request<{ ok: boolean; message?: string; devLink?: string }>('/api/user/auth/magic/request', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+  telegramLoginStart: () =>
+    request<{ ok: boolean; code: string; botUrl: string; expiresInSec: number }>('/api/user/auth/telegram/start', {
+      method: 'POST',
+      body: '{}',
+    }),
+  telegramLoginStatus: (code: string) =>
+    request<{ status: 'pending' | 'confirmed' | 'expired' | 'invalid' | 'suspended'; isNew?: boolean; error?: string }>(
+      `/api/user/auth/telegram/status?code=${encodeURIComponent(code)}`,
+    ),
 
   logout: async () => {
     try {
