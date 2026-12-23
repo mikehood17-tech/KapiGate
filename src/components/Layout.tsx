@@ -107,7 +107,7 @@ export function Layout() {
     const params = new URLSearchParams(location.search)
     let dirty = false
     if (params.get('bridged') === 'google') {
-      toast(`Google linked — you can sign in on ${brand.siteUrl.replace(/^https?:\/\//, '')}`)
+      toast(`Google привязан — вход доступен на ${brand.siteUrl.replace(/^https?:\/\//, '')}`)
       void refresh()
       params.delete('bridged')
       dirty = true
@@ -119,7 +119,7 @@ export function Layout() {
     const authError = params.get('auth_error')
     if (authError) {
       const shown = /\bip\b|ip network|only 1 account|one account per|signup network/i.test(authError)
-        ? "We can't register you right now."
+        ? 'Сейчас нельзя завершить регистрацию.'
         : authError
       toast(shown, 'error')
       params.delete('auth_error')
@@ -167,17 +167,17 @@ export function Layout() {
       setRewards(result.referral)
       setReferralInput('')
       if (result.referral.rewardGranted) {
-        setReferralNotice('Bonuses were successfully credited to you and your referrer.')
+        setReferralNotice('Бонусы успешно начислены вам и вашему рефереру.')
         toast('Реферальные бонусы начислены')
         void refresh().catch(() => undefined)
       } else {
         setReferralNotice(
-          `Code activated (${code}). You will receive the reward after a purchase of $${result.referral.minPurchaseDollars}+.`,
+          `Код активирован (${code}). Награда будет начислена после покупки от $${result.referral.minPurchaseDollars}.`,
         )
         toast('Реферальный код привязан')
       }
     } catch (reason) {
-      const message = reason instanceof Error ? reason.message : 'Could not apply code'
+      const message = reason instanceof Error ? reason.message : 'Не удалось применить код'
       setReferralNotice(message)
       toast(message, 'error')
     } finally {
@@ -207,7 +207,7 @@ export function Layout() {
       <button
         className="nav-backdrop"
         type="button"
-        aria-label="Close menu"
+        aria-label="Закрыть меню"
         tabIndex={menuOpen ? 0 : -1}
         onClick={() => setMenuOpen(false)}
       />
@@ -306,7 +306,7 @@ export function Layout() {
                 <span className={`sidebar-status-dot-ping ${systemHealthy === false ? 'is-warning' : ''}`} />
                 <span className={`sidebar-status-dot ${systemHealthy === false ? 'is-warning' : ''}`} />
               </span>
-              <span>{systemHealthy === false ? 'Degraded performance' : 'All systems normal'}</span>
+              <span>{systemHealthy === false ? 'Есть проблемы с сервисом' : 'Все системы работают'}</span>
             </NavLink>
           </div>
         </div>
@@ -319,7 +319,7 @@ export function Layout() {
           <button
             className="burger-btn"
             type="button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={menuOpen}
             aria-controls="app-sidebar"
             onClick={() => setMenuOpen((open) => !open)}
@@ -375,8 +375,8 @@ export function Layout() {
             <NavLink
               to="/billing"
               className="topbar-balance"
-              title="Top up"
-              aria-label={`Balance ${formatUsdBalance(user.balanceTokens)}. Top up`}
+              title="Пополнить"
+              aria-label={`Баланс ${formatUsdBalance(user.balanceTokens)}. Пополнить`}
             >
               <IconWallet size={15} />
               <span className="sr-only">Баланс:</span>
@@ -386,8 +386,8 @@ export function Layout() {
               className="user-chip user-chip-button topbar-account"
               type="button"
               onClick={() => openAccountMenu()}
-              title="Settings"
-              aria-label="Account settings"
+              title="Настройки"
+              aria-label="Настройки аккаунта"
             >
               <span className="avatar" aria-hidden>
                 <IconUser size={15} />
@@ -411,8 +411,8 @@ export function Layout() {
         onClose={() => {
           if (!loggingOut) setLogoutOpen(false)
         }}
-        title="Sign out?"
-        description="This will revoke your current session cookie."
+        title="Выйти из аккаунта?"
+        description="Текущий сеанс будет завершён."
         footer={
           <>
             <button
@@ -421,10 +421,10 @@ export function Layout() {
               disabled={loggingOut}
               onClick={() => setLogoutOpen(false)}
             >
-              Cancel
+              Отмена
             </button>
             <button className="btn btn-danger" type="button" disabled={loggingOut} onClick={() => void confirmLogout()}>
-              {loggingOut ? 'Signing out…' : 'Sign out'}
+              {loggingOut ? 'Выход…' : 'Выйти'}
             </button>
           </>
         }
@@ -435,7 +435,7 @@ export function Layout() {
       <Modal
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
-        title="Settings"
+        title="Настройки"
         panelClassName="modal-settings"
       >
         <div className="settings-layout">

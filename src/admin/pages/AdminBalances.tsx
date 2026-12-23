@@ -52,16 +52,16 @@ export function AdminBalances() {
   return (
     <div className="admin-page">
       <AdminPageHeader
-        title="Balances"
-        description="Ledger of real top-ups, debits and manual adjustments. Billing & Telegram live under Settings."
-        actions={<SearchField value={query} onChange={setQuery} placeholder="Search transactions…" />}
+        title="Балансы"
+        description="Журнал пополнений, списаний и ручных корректировок."
+        actions={<SearchField value={query} onChange={setQuery} placeholder="Поиск транзакций…" />}
       />
 
       <section className="admin-card admin-adjust-card">
         <div>
-          <span className="eyebrow">Manual adjustment</span>
-          <h2>Credit or debit a user balance</h2>
-          <p>Enter the customer email and USD amount (positive or negative, min $0.01). Every adjustment creates a transaction and an audit log entry.</p>
+          <span className="eyebrow">Ручная корректировка</span>
+          <h2>Пополнить или списать баланс пользователя</h2>
+          <p>Введите email клиента и сумму в USD (положительную или отрицательную, минимум $0.01). Каждая корректировка сохраняется в журнале.</p>
         </div>
         <div className="admin-adjust-fields">
           <input
@@ -74,13 +74,13 @@ export function AdminBalances() {
           <input
             className="input"
             inputMode="decimal"
-            placeholder="USD, e.g. 5.00 or -1.25"
+            placeholder="USD, например 5.00 или -1.25"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
           />
           <input
             className="input"
-            placeholder="Reason"
+            placeholder="Причина"
             value={note}
             onChange={(event) => setNote(event.target.value)}
           />
@@ -90,7 +90,7 @@ export function AdminBalances() {
             disabled={busy || !email.trim() || !amount || !note.trim() || Math.abs(Number(amount) || 0) < 0.01}
             onClick={adjust}
           >
-            Apply
+            Применить
           </button>
         </div>
       </section>
@@ -98,19 +98,19 @@ export function AdminBalances() {
       <div className="admin-card admin-table-wrap admin-balances-table-wrap">
         {filtered.length === 0 ? (
           <EmptyState
-            title="No transactions yet"
-            description="Top-ups and adjustments will appear here as soon as they happen."
+            title="Транзакций пока нет"
+            description="Пополнения и корректировки появятся здесь после проведения."
           />
         ) : (
           <table className="admin-table admin-table-fixed-rows">
             <thead>
               <tr>
                 <th>Email</th>
-                <th>Type</th>
-                <th>Amount</th>
-                <th>Note</th>
-                <th>Status</th>
-                <th>Created</th>
+                <th>Тип</th>
+                <th>Сумма</th>
+                <th>Комментарий</th>
+                <th>Статус</th>
+                <th>Создано</th>
               </tr>
             </thead>
             <tbody>

@@ -16,7 +16,7 @@ export function AdminPageHeader({
   return (
     <div className="admin-page-header">
       <div>
-        <span className="eyebrow">Control plane</span>
+        <span className="eyebrow">Панель управления</span>
         <h1>{title}</h1>
         {description ? <p>{description}</p> : null}
       </div>
@@ -88,7 +88,7 @@ export function useAdminMutation(onRefresh: () => void) {
       onRefresh()
       return true
     } catch (error) {
-      toast(error instanceof Error ? error.message : 'Action failed', 'error')
+      toast(error instanceof Error ? error.message : 'Действие не выполнено', 'error')
       return false
     } finally {
       setBusy(false)
@@ -251,7 +251,7 @@ export function ConfirmModal({
         </>
       }
     >
-      <p className="confirm-copy">This cannot be undone from the UI.</p>
+      <p className="confirm-copy">Это действие нельзя отменить из интерфейса.</p>
     </Modal>
   )
 }

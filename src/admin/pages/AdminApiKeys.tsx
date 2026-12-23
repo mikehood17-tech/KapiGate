@@ -36,27 +36,27 @@ export function AdminApiKeys() {
   return (
     <div className="admin-page">
       <AdminPageHeader
-        title="API Keys"
-        description="Review and revoke active customer keys. Full secrets are never shown here."
-        actions={<SearchField value={query} onChange={setQuery} placeholder="Search keys…" />}
+        title="API-ключи"
+        description="Просмотр и отзыв активных ключей клиентов. Полные секреты здесь не отображаются."
+        actions={<SearchField value={query} onChange={setQuery} placeholder="Поиск ключей…" />}
       />
 
       <div className="admin-card admin-table-wrap">
         {filtered.length === 0 ? (
           <EmptyState
-            title="No API keys yet"
-            description="Keys will appear after customers create them in the user dashboard."
+            title="API-ключей пока нет"
+            description="Ключи появятся после создания пользователями в личном кабинете."
           />
         ) : (
           <table className="admin-table">
             <thead>
               <tr>
-                <th>Key</th>
-                <th>Owner</th>
-                <th>Spend</th>
-                <th>Created</th>
-                <th>Last used</th>
-                <th>Status</th>
+                <th>Ключ</th>
+                <th>Владелец</th>
+                <th>Расход</th>
+                <th>Создан</th>
+                <th>Последнее использование</th>
+                <th>Статус</th>
                 <th />
               </tr>
             </thead>
@@ -85,8 +85,8 @@ export function AdminApiKeys() {
                       <strong>{(key.spent_tokens ?? 0).toLocaleString()} tok</strong>
                       <small>
                         {key.spend_limit_tokens == null
-                          ? 'No limit'
-                          : `of ${(key.spend_limit_tokens).toLocaleString()} tok`}
+                          ? 'Без лимита'
+                          : `из ${(key.spend_limit_tokens).toLocaleString()} токенов`}
                       </small>
                     </div>
                   </td>
@@ -102,7 +102,7 @@ export function AdminApiKeys() {
                       disabled={busy || key.status === 'revoked'}
                       onClick={() => setTarget(key)}
                     >
-                      Revoke
+                      Отозвать
                     </button>
                   </td>
                 </tr>
@@ -114,13 +114,13 @@ export function AdminApiKeys() {
 
       {target ? (
         <ConfirmModal
-          title="Revoke API key?"
-          description={`${target.name} · ${target.prefix} will stop working immediately.`}
+          title="Отозвать API-ключ?"
+          description={`${target.name} · ${target.prefix} перестанет работать сразу.`}
           onClose={() => setTarget(null)}
           onConfirm={() => {
             const key = target
             setTarget(null)
-            void run(() => adminApi.updateKey(key.id, { status: 'revoked' }), 'API key revoked')
+            void run(() => adminApi.updateKey(key.id, { status: 'revoked' }), 'API-ключ отозван')
           }}
         />
       ) : null}

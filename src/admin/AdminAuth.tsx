@@ -85,7 +85,7 @@ export function AdminAuth({ children }: AdminAuthProps) {
           <form className="admin-login-form" onSubmit={login}>
             <PasswordField
               id="admin-password"
-              label="Password"
+              label="Пароль"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               autoComplete="current-password"

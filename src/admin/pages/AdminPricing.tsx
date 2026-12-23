@@ -18,7 +18,7 @@ export function AdminPricing() {
   return (
     <div className="admin-page">
       <AdminPageHeader
-        title="Pricing"
+        title="Тарифы"
         description={`${models.length} models · paid models have separate input and output $ / 1M · free models are FREE at x1`}
         actions={<span className="admin-chip admin-chip-green">$ / 1M</span>}
       />
@@ -26,11 +26,11 @@ export function AdminPricing() {
       {models.length === 0 ? (
         <div className="admin-card">
           <EmptyState
-            title="No models yet"
-            description="Add models first, then set prices here."
+            title="Моделей пока нет"
+            description="Сначала добавьте модели, затем настройте цены."
             action={
               <Link className="btn btn-primary btn-sm" to="/admin/models">
-                Go to models
+                Перейти к моделям
               </Link>
             }
           />
@@ -54,7 +54,7 @@ export function AdminPricing() {
                             outputDollarsPer1M: value.outputDollarsPer1M ?? 0,
                           },
                     ),
-                  'Saved',
+                  'Сохранено',
                 )
               }
             />
@@ -110,7 +110,7 @@ function PricingCard({
       <div className="pricing-fields">
         {isFree ? (
           <div className="field">
-            <label htmlFor={`weight-${model.id}`}>FREE Multiplier (Token Weight)</label>
+            <label htmlFor={`weight-${model.id}`}>Множитель FREE (вес токена)</label>
             <input
               id={`weight-${model.id}`}
               className="input"
@@ -120,12 +120,12 @@ function PricingCard({
               value={tokenWeight}
               onChange={(event) => setTokenWeight(event.target.value)}
             />
-            <p className="field-hint">Multiplier deducted from the daily free token allowance (e.g. 1x, 2x, 3x).</p>
+            <p className="field-hint">Множитель списания суточного лимита FREE (например 1x, 2x, 3x).</p>
           </div>
         ) : (
           <>
             <div className="field">
-              <label htmlFor={`input-${model.id}`}>Input ($ / 1M)</label>
+              <label htmlFor={`input-${model.id}`}>Ввод ($ / 1 млн)</label>
               <input
                 id={`input-${model.id}`}
                 className="input"
@@ -135,7 +135,7 @@ function PricingCard({
               />
             </div>
             <div className="field">
-              <label htmlFor={`output-${model.id}`}>Output ($ / 1M)</label>
+              <label htmlFor={`output-${model.id}`}>Вывод ($ / 1 млн)</label>
               <input
                 id={`output-${model.id}`}
                 className="input"

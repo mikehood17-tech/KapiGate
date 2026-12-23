@@ -26,26 +26,26 @@ export function AdminAuditLogs() {
   return (
     <div className="admin-page">
       <AdminPageHeader
-        title="Audit Logs"
-        description="Every privileged admin action is recorded with actor, target and timestamp."
-        actions={<SearchField value={query} onChange={setQuery} placeholder="Search audit logs…" />}
+        title="Журнал аудита"
+        description="Каждое привилегированное действие администратор записывает с инициатором, объектом и временем."
+        actions={<SearchField value={query} onChange={setQuery} placeholder="Поиск в журнале…" />}
       />
 
       <div className="admin-card admin-table-wrap">
         {filtered.length === 0 ? (
           <EmptyState
-            title="No audit events yet"
-            description="Login, logout, user changes, pricing updates and balance adjustments will appear here."
+            title="Событий аудита пока нет"
+            description="Входы, выходы, изменения пользователей, тарифов и балансов появятся здесь."
           />
         ) : (
           <table className="admin-table">
             <thead>
               <tr>
-                <th>Action</th>
-                <th>Actor</th>
-                <th>Target</th>
-                <th>Metadata</th>
-                <th>Created</th>
+                <th>Действие</th>
+                <th>Инициатор</th>
+                <th>Объект</th>
+                <th>Метаданные</th>
+                <th>Создано</th>
               </tr>
             </thead>
             <tbody>
