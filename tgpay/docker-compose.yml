@@ -1,0 +1,14 @@
+services:
+  payment-gateway:
+    build: .
+    container_name: unified_payment_gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp

@@ -75,6 +75,7 @@ import {
   userRpmState,
 } from './rpmPlans.js'
 import { logUserActivity } from './userActivityLog.js'
+import { createTgpayOrder, listTgpayOrders, syncTgpayOrder } from './tgpay.js'
 
 import {
   tokensFromUsdCents,
@@ -3685,6 +3686,42 @@ export async function registerRoutes(app: FastifyInstance) {
   app.get('/api/admin/audit-logs', async (request, reply) => {
     if (!requireAuth(request, reply)) return
     return { logs: db.prepare('SELECT * FROM audit_logs ORDER BY datetime(created_at) DESC').all() }
+  })
+
+  // TG-PAY: оплата в RUB (BANKA СБП), кошелёк/подписка/RPM. Статус сверяем опросом шлюза.
+  app.post('/api/user/tgpay/orders', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    try {
+      const body = (request.body ?? {}) as { purpose?: string; productCode?: string; amountUsdCents?: number }
+      const order = await createTgpayOrder({
+        userId: user.id,
+        purpose: String(body.purpose ?? ''),
+        productCode: body.productCode != null ? String(body.productCode) : undefined,
+        amountUsdCents: body.amountUsdCents != null ? Number(body.amountUsdCents) : undefined,
+      })
+      return { ok: true, order }
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Не удалось создать платёж' })
+    }
+  })
+
+  app.get('/api/user/tgpay/orders', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    return { orders: listTgpayOrders(user.id) }
+  })
+
+  app.get('/api/user/tgpay/orders/:orderId', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    const { orderId } = request.params as { orderId: string }
+    try {
+      const order = await syncTgpayOrder(orderId, user.id)
+      return { ok: true, order }
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Не удалось проверить платёж' })
+    }
   })
 
   await registerGatewayRoutes(app)

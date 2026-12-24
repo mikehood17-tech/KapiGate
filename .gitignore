@@ -52,3 +52,10 @@ data/activity-logs/
 *.njsproj
 *.sln
 *.sw?
+
+# TG-PAY local runtime
+tgpay/.venv/
+tgpay/data/
+tgpay/run-tgpay.cmd
+tgpay/__pycache__/
+tgpay/.env
