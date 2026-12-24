@@ -29,7 +29,7 @@
 }
 
 :root {
-  --bg: #ffffff;
+  --bg: #f3f3f4;
   --bg-elevated: #f7f7f8;
   --surface: #ffffff;
   --surface-hover: #f4f4f5;
@@ -77,8 +77,8 @@
   --radius-xl: 16px;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.10);
-  --font: "YS Text", "Helvetica Neue", Arial, Helvetica, sans-serif;
-  --mono: "YS Text", "Helvetica Neue", Arial, Helvetica, sans-serif;
+  --font: "Inter", "YS Text", "Helvetica Neue", Arial, Helvetica, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --nav-width: 228px;
   --header-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1)}
@@ -154,7 +154,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: #ffffff;
+  background: #f3f3f4;
 }
 
 a {
