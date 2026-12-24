@@ -46,7 +46,10 @@ export function Rpm() {
   const [banner, setBanner] = useState<string | null>(null)
   const [watchId, setWatchId] = useState<string | null>(null)
   const [checkoutPlan, setCheckoutPlan] = useState<RpmCatalogPlan | null>(null)
+  const [tgpayBusy, setTgpayBusy] = useState(false)
+  const [tgpayOrderId, setTgpayOrderId] = useState<string | null>(null)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const TGPAY_STORAGE_KEY = 'tgpay_pending_rpm'
 
   const load = useCallback(async () => {
     const next = await userApi.rpm()
@@ -127,6 +130,65 @@ export function Rpm() {
       unlock()
     }
   }, [checkoutPlan])
+
+  useEffect(() => {
+    const pending = window.localStorage.getItem(TGPAY_STORAGE_KEY)
+    if (!pending) return
+    setBanner('Проверяем оплату через СБП…')
+    setTgpayOrderId(pending)
+  }, [])
+
+  useEffect(() => {
+    if (!tgpayOrderId) return
+    let stopped = false
+    const finish = () => {
+      window.localStorage.removeItem(TGPAY_STORAGE_KEY)
+      setTgpayOrderId(null)
+    }
+    const tick = async () => {
+      try {
+        const { order } = await userApi.tgpayOrder(tgpayOrderId)
+        if (stopped) return
+        if (order.credited_at) {
+          finish()
+          setCheckoutPlan(null)
+          setBanner('Оплата получена — RPM-план активирован')
+          toast('RPM-план активирован')
+          void load()
+        } else if (['refunded', 'failed', 'canceled', 'expired'].includes(order.payment_status)) {
+          finish()
+          setBanner(`Платёж не завершён: ${order.payment_status}`)
+        }
+      } catch {
+        // keep polling
+      }
+    }
+    void tick()
+    const timer = window.setInterval(() => void tick(), 3000)
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+    }
+  }, [tgpayOrderId, load, toast])
+
+  const handleTgpayRpm = async () => {
+    if (!checkoutPlan || tgpayBusy) return
+    setTgpayBusy(true)
+    try {
+      const { order } = await userApi.tgpayCreateOrder({ purpose: 'rpm', productCode: checkoutPlan.key })
+      window.localStorage.setItem(TGPAY_STORAGE_KEY, order.orderId)
+      if (order.paymentUrl) {
+        window.location.href = order.paymentUrl
+        return
+      }
+      setBanner(`Счёт создан на ${(order.amountMinor / 100).toFixed(0)} ₽ — ссылка на оплату не получена`)
+      setTgpayOrderId(order.orderId)
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Не удалось создать платёж', 'error')
+    } finally {
+      setTgpayBusy(false)
+    }
+  }
 
 
 
@@ -255,6 +317,19 @@ export function Rpm() {
               <button
                 type="button"
                 className="rpm-method-btn"
+                disabled={tgpayBusy}
+                onClick={() => void handleTgpayRpm()}
+              >
+                <div className="rpm-method-top">
+                  <span className="rpm-method-title">СБП / карта РФ — оплата в ₽</span>
+                  <span className="rpm-method-price">${formatPrice(checkoutPlan.priceCents)} × 2</span>
+                </div>
+                <span className="rpm-method-note">Итог в рублях = цена × 2 × курс шлюза, комиссия включена</span>
+              </button>
+
+              <button
+                type="button"
+                className="rpm-method-btn"
                 disabled
                 title="Card payments are currently disabled"
                 style={{ opacity: 0.5, cursor: 'not-allowed' }}
@@ -300,9 +375,10 @@ export function Rpm() {
                 id="rpm-pay-btn"
                 className="btn btn-primary rpm-pay-submit"
                 type="button"
-                disabled
+                disabled={tgpayBusy}
+                onClick={() => void handleTgpayRpm()}
               >
-                Оплата отключена (настройте провайдера)
+                {tgpayBusy ? 'Создаём счёт…' : 'Оплатить в ₽ через СБП'}
               </button>
             </div>
           </div>
