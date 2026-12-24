@@ -46,7 +46,9 @@ from aiogram.types import (
 )
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
+from urllib.parse import quote
 
 # Опциональный импорт BitPapa Pay SDK (если установлен)
 try:
@@ -76,6 +78,8 @@ class Config:
     BOT_TOKEN: str = os.getenv("BOT_TOKEN", "")
     # Внешний домен вашего сайта для СБП/USDT (не открывать напрямую как оплату цифры в боте!)
     EXTERNAL_DOMAIN: str = os.getenv("EXTERNAL_DOMAIN", "https://pay.example.com").rstrip("/")
+    # Куда возвращать покупателя после оплаты (адрес сайта KapiGate)
+    KAPI_RETURN_URL: str = os.getenv("KAPI_RETURN_URL", "http://localhost:5173").rstrip("/")
 
     # BANKA BOT (СБП, карты, USDT)
     BANKA_API_URL: str = os.getenv("BANKA_API_URL", "https://api.banka.bot")
@@ -845,6 +849,29 @@ async def api_get_payment(
     if not order:
         raise HTTPException(404, "Заказ не найден")
     return order
+
+
+@app.get("/success")
+async def payment_success(order_id: str = "") -> RedirectResponse:
+    """Возврат после оплаты: редирект на сайт KapiGate с номером заказа."""
+    path = "/billing"
+    if order_id:
+        order = await repo.get_order(order_id)
+        code = str((order or {}).get("product_code") or "")
+        if code in {"day1", "day7", "day14", "day30"}:
+            path = "/pricing"
+        elif code in {"standard", "high"}:
+            path = "/rpm"
+    target = f"{Config.KAPI_RETURN_URL}{path}"
+    if order_id:
+        target += f"?tgpay={quote(order_id, safe='')}"
+    return RedirectResponse(target, status_code=302)
+
+
+@app.get("/fail")
+async def payment_fail() -> RedirectResponse:
+    """Отказ от оплаты: возвращаем на биллинг."""
+    return RedirectResponse(f"{Config.KAPI_RETURN_URL}/billing", status_code=302)
 
 
 def _parse_json_body(raw_body: bytes) -> Dict[str, Any]:

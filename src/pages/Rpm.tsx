@@ -132,7 +132,13 @@ export function Rpm() {
   }, [checkoutPlan])
 
   useEffect(() => {
-    const pending = window.localStorage.getItem(TGPAY_STORAGE_KEY)
+    const params = new URLSearchParams(window.location.search)
+    const fromUrl = params.get('tgpay')
+    if (fromUrl) {
+      window.history.replaceState({}, '', '/rpm')
+      window.localStorage.setItem(TGPAY_STORAGE_KEY, fromUrl)
+    }
+    const pending = fromUrl || window.localStorage.getItem(TGPAY_STORAGE_KEY)
     if (!pending) return
     setBanner('Проверяем оплату через СБП…')
     setTgpayOrderId(pending)

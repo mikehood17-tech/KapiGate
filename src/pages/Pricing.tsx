@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { formatTokenCount } from '../../shared/billing'
 import { PROVIDER_ORDER } from '../../shared/providers'
+import { userApi } from '../auth/userApi'
 
 type PublicPlan = {
   key: string
@@ -9,6 +10,7 @@ type PublicPlan = {
   days: number
   kind: 'custom' | 'unlimited'
   tokenLimit: number | null
+  priceCents?: number
   priceUsd: number
   isFeatured?: boolean
 }
@@ -42,6 +44,7 @@ type PublicModel = {
 
 export function PricingPage() {
   const { toast } = useToast()
+  const navigate = useNavigate()
   const [plans, setPlans] = useState<PublicPlan[]>([])
   const [models, setModels] = useState<PublicModel[]>([])
   const [provider, setProvider] = useState('All')
@@ -49,6 +52,80 @@ export function PricingPage() {
   const [preview, setPreview] = useState<PreviewModel | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [uptimeMap, setUptimeMap] = useState<Record<string, number | null>>({})
+  const [buyingKey, setBuyingKey] = useState<string | null>(null)
+  const [tgpayOrderId, setTgpayOrderId] = useState<string | null>(null)
+  const [tgpayBanner, setTgpayBanner] = useState<string | null>(null)
+  const TGPAY_STORAGE_KEY = 'tgpay_pending_subscription'
+
+  // Возврат после оплаты: шлюз редиректит на /pricing?tgpay=<order_id>.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const pending = params.get('tgpay') || window.localStorage.getItem(TGPAY_STORAGE_KEY)
+    if (!pending) return
+    setTgpayOrderId(pending)
+    setTgpayBanner('Проверяем оплату…')
+    window.history.replaceState({}, '', '/pricing')
+  }, [])
+
+  // Опрос статуса заказа у шлюза, пока подписка не активирована или платёж не закрыт.
+  useEffect(() => {
+    if (!tgpayOrderId) return
+    let stopped = false
+    const finish = () => {
+      window.localStorage.removeItem(TGPAY_STORAGE_KEY)
+      setTgpayOrderId(null)
+    }
+    const tick = async () => {
+      try {
+        const { order } = await userApi.tgpayOrder(tgpayOrderId)
+        if (stopped) return
+        if (order.credited_at) {
+          finish()
+          setTgpayBanner('Подписка активирована')
+          toast('Подписка активирована')
+        } else if (['refunded', 'failed', 'canceled', 'expired'].includes(order.payment_status)) {
+          finish()
+          setTgpayBanner(`Платёж не завершён: ${order.payment_status}`)
+        } else if (order.created_at && Date.now() - Date.parse(order.created_at) > 30 * 60 * 1000) {
+          finish()
+          setTgpayBanner('Время ожидания оплаты истекло')
+        }
+      } catch {
+        // keep polling quietly
+      }
+    }
+    void tick()
+    const timer = window.setInterval(() => void tick(), 3000)
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+    }
+  }, [tgpayOrderId, toast])
+
+  const buySubscription = async (plan: PublicPlan) => {
+    if (buyingKey) return
+    setBuyingKey(plan.key)
+    try {
+      const { order } = await userApi.tgpayCreateOrder({ purpose: 'subscription', productCode: plan.key })
+      window.localStorage.setItem(TGPAY_STORAGE_KEY, order.orderId)
+      if (order.paymentUrl) {
+        window.location.href = order.paymentUrl
+        return
+      }
+      setTgpayOrderId(order.orderId)
+      setTgpayBanner(`Счёт создан на ${(order.amountMinor / 100).toFixed(0)} ₽ — ссылка на оплату не получена`)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Не удалось создать платёж'
+      if (/unauthorized/i.test(message)) {
+        toast('Войдите, чтобы купить подписку')
+        navigate('/login')
+        return
+      }
+      toast(message, 'error')
+    } finally {
+      setBuyingKey(null)
+    }
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -124,6 +201,11 @@ export function PricingPage() {
               <p>Пул токенов на срок. Когда он заканчивается, действует дневной бесплатный лимит.</p>
             </div>
           </div>
+          {tgpayBanner ? (
+            <div className="subs-pay-banner" role="status">
+              {tgpayBanner}
+            </div>
+          ) : null}
           <div className="subs-plan-grid">
             {plans.map((plan) => (
               <article key={plan.key} className={`subs-plan ${plan.isFeatured ? 'is-featured' : ''}`}>
@@ -131,6 +213,16 @@ export function PricingPage() {
                 <em>{plan.days} дн.</em>
                 <b>{plan.kind === 'unlimited' ? 'Без лимита' : formatTokenCount(plan.tokenLimit ?? 0)}</b>
                 <span>${Number.isInteger(plan.priceUsd) ? plan.priceUsd : plan.priceUsd.toFixed(2)}</span>
+                {plan.priceUsd > 0 ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary subs-buy-btn"
+                    disabled={buyingKey !== null || tgpayOrderId !== null}
+                    onClick={() => void buySubscription(plan)}
+                  >
+                    {buyingKey === plan.key ? 'Создаём счёт…' : 'Купить в ₽ через СБП'}
+                  </button>
+                ) : null}
               </article>
             ))}
           </div>

@@ -173,12 +173,21 @@ export function Billing() {
         const { order } = await userApi.tgpayOrder(tgpayOrderId)
         if (stopped) return
         if (order.credited_at) {
-          setBanner(`Зачислено: +$${(order.price_usd_cents / 100).toFixed(2)}`)
-          toast('Баланс пополнен', 'info')
+          setBanner(
+            order.purpose === 'subscription'
+              ? 'Подписка активирована'
+              : order.purpose === 'rpm'
+                ? 'RPM-план активирован'
+                : `Зачислено: +$${(order.price_usd_cents / 100).toFixed(2)}`,
+          )
+          toast(order.purpose === 'wallet_topup' ? 'Баланс пополнен' : 'Оплата получена', 'info')
           finish()
           void refresh()
         } else if (['refunded', 'failed', 'canceled', 'expired'].includes(order.payment_status)) {
           setBanner(`Платёж не завершён: ${order.payment_status}`)
+          finish()
+        } else if (order.created_at && Date.now() - Date.parse(order.created_at) > 30 * 60 * 1000) {
+          setBanner('Время ожидания оплаты истекло')
           finish()
         }
       } catch {
