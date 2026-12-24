@@ -287,6 +287,21 @@ export function listTgpayOrders(userId: string, limit = 20): TgpayOrderRow[] {
     .all(userId, limit) as TgpayOrderRow[]
 }
 
+export function listAllTgpayOrders(limit = 100): Array<TgpayOrderRow & { user_email: string | null; user_name: string | null; user_status: string | null }> {
+  ensureTgpaySchema()
+  return db
+    .prepare(
+      `SELECT o.*, u.email AS user_email, u.name AS user_name, u.status AS user_status
+       FROM tgpay_orders o
+       LEFT JOIN users u ON u.id = o.user_id
+       ORDER BY datetime(o.created_at) DESC
+       LIMIT ?`,
+    )
+    .all(Math.max(1, Math.min(500, Math.floor(limit)))) as Array<
+    TgpayOrderRow & { user_email: string | null; user_name: string | null; user_status: string | null }
+  >
+}
+
 /**
  * Фоновая сверка: неоплаченные заказы за сутки и оплаченные за 7 дней
  * (чтобы поймать возврат/чарджбэк и заблокировать аккаунт).

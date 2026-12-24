@@ -37,6 +37,7 @@ const sections = [
   { to: '/admin/levels', label: 'Уровни', end: false, icon: IconLevels },
   { to: '/admin/settings', label: 'Настройки', end: false, icon: IconSettings },
   { to: '/admin/rpm', label: 'RPM', end: false, icon: IconGauge },
+  { to: '/admin/tgpay', label: 'Платежи ₽', end: false, icon: IconWallet },
   { to: '/admin/subscriptions', label: 'Подписки', end: false, icon: IconRefresh },
   { to: '/admin/usage', label: 'Использование', end: false, icon: IconPulse },
   { to: '/admin/statistics', label: 'Статистика', end: false, icon: IconActivity },

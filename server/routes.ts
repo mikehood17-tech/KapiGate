@@ -75,7 +75,7 @@ import {
   userRpmState,
 } from './rpmPlans.js'
 import { logUserActivity } from './userActivityLog.js'
-import { createTgpayOrder, listTgpayOrders, syncTgpayOrder } from './tgpay.js'
+import { createTgpayOrder, listAllTgpayOrders, listTgpayOrders, syncTgpayOrder } from './tgpay.js'
 
 import {
   tokensFromUsdCents,
@@ -3718,6 +3718,24 @@ export async function registerRoutes(app: FastifyInstance) {
     const { orderId } = request.params as { orderId: string }
     try {
       const order = await syncTgpayOrder(orderId, user.id)
+      return { ok: true, order }
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Не удалось проверить платёж' })
+    }
+  })
+
+  // TG-PAY: админский просмотр заказов в RUB и сверка статуса вручную.
+  app.get('/api/admin/tgpay/orders', async (request, reply) => {
+    if (!requireAuth(request, reply)) return
+    const { limit } = (request.query ?? {}) as { limit?: string }
+    return { orders: listAllTgpayOrders(Number(limit) || 100) }
+  })
+
+  app.post('/api/admin/tgpay/orders/:orderId/sync', async (request, reply) => {
+    if (!requireAuth(request, reply)) return
+    const { orderId } = request.params as { orderId: string }
+    try {
+      const order = await syncTgpayOrder(orderId)
       return { ok: true, order }
     } catch (err) {
       return reply.code(400).send({ error: err instanceof Error ? err.message : 'Не удалось проверить платёж' })
