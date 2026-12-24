@@ -286,3 +286,37 @@ export function listTgpayOrders(userId: string, limit = 20): TgpayOrderRow[] {
     .prepare(`SELECT * FROM tgpay_orders WHERE user_id = ? ORDER BY datetime(created_at) DESC LIMIT ?`)
     .all(userId, limit) as TgpayOrderRow[]
 }
+
+/**
+ * Фоновая сверка: неоплаченные заказы за сутки и оплаченные за 7 дней
+ * (чтобы поймать возврат/чарджбэк и заблокировать аккаунт).
+ */
+export function startTgpaySyncJob(intervalMs = 30_000) {
+  if (!gatewayKey()) return null
+  const tick = async () => {
+    try {
+      ensureTgpaySchema()
+      const rows = db
+        .prepare(
+          `SELECT order_id FROM tgpay_orders
+           WHERE revoked_at IS NULL
+             AND ((credited_at IS NULL AND datetime(created_at) >= datetime('now', '-1 day'))
+               OR (credited_at IS NOT NULL AND datetime(created_at) >= datetime('now', '-7 days')))
+           ORDER BY datetime(created_at) DESC LIMIT 50`,
+        )
+        .all() as Array<{ order_id: string }>
+      for (const row of rows) {
+        try {
+          await syncTgpayOrder(row.order_id)
+        } catch {
+          // шлюз недоступен — попробуем на следующем тике
+        }
+      }
+    } catch {
+      // не роняем сервер
+    }
+  }
+  const timer = setInterval(() => void tick(), intervalMs)
+  timer.unref?.()
+  return timer
+}

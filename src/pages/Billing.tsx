@@ -29,8 +29,11 @@ export function Billing() {
   const [config, setConfig] = useState<BillingConfig | null>(null)
   const [amount, setAmount] = useState('')
   const [watchPaymentId, setWatchPaymentId] = useState<string | null>(null)
+  const [tgpayOrderId, setTgpayOrderId] = useState<string | null>(null)
+  const [tgpayBusy, setTgpayBusy] = useState(false)
   const [banner, setBanner] = useState<string | null>(null)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const TGPAY_STORAGE_KEY = 'tgpay_pending_order'
 
   const [now, setNow] = useState(() => Date.now())
 
@@ -79,6 +82,14 @@ export function Billing() {
     const paymentId = params.get('payment')
     const paid = params.get('paid') === '1'
     const canceled = params.get('canceled') === '1'
+
+    const tgpayOrder = params.get('tgpay') || window.localStorage.getItem(TGPAY_STORAGE_KEY)
+    if (tgpayOrder) {
+      setTgpayOrderId(tgpayOrder)
+      setBanner('Оплата через СБП получена — проверяем статус…')
+      window.history.replaceState({}, '', '/billing')
+      return
+    }
 
     if (canceled || params.get('status') === 'canceled' || params.get('status') === 'failed') {
       toast('Payment canceled', 'info')
@@ -149,7 +160,59 @@ export function Billing() {
     }
   }, [refresh, refreshPayments, toast, watchPaymentId])
 
+  // TG-PAY: сверяем статус заказа у шлюза, пока он не оплачен или не закрыт.
+  useEffect(() => {
+    if (!tgpayOrderId) return
+    let stopped = false
+    const finish = () => {
+      window.localStorage.removeItem(TGPAY_STORAGE_KEY)
+      setTgpayOrderId(null)
+    }
+    const tick = async () => {
+      try {
+        const { order } = await userApi.tgpayOrder(tgpayOrderId)
+        if (stopped) return
+        if (order.credited_at) {
+          setBanner(`Зачислено: +$${(order.price_usd_cents / 100).toFixed(2)}`)
+          toast('Баланс пополнен', 'info')
+          finish()
+          void refresh()
+        } else if (['refunded', 'failed', 'canceled', 'expired'].includes(order.payment_status)) {
+          setBanner(`Платёж не завершён: ${order.payment_status}`)
+          finish()
+        }
+      } catch {
+        // keep polling quietly
+      }
+    }
+    void tick()
+    const timer = window.setInterval(() => void tick(), 3000)
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+    }
+  }, [tgpayOrderId, refresh, toast])
 
+  const handleTgpayPay = async () => {
+    if (!isAmountValid || tgpayBusy) return
+    setTgpayBusy(true)
+    try {
+      const { order } = await userApi.tgpayCreateOrder({
+        purpose: 'wallet_topup',
+        amountUsdCents: Math.round(numAmount * 100),
+      })
+      window.localStorage.setItem(TGPAY_STORAGE_KEY, order.orderId)
+      if (order.paymentUrl) {
+        window.location.href = order.paymentUrl
+        return
+      }
+      setBanner(`Счёт создан на ${(order.amountMinor / 100).toFixed(0)} ₽ — ссылка на оплату не получена`)
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Не удалось создать платёж', 'error')
+    } finally {
+      setTgpayBusy(false)
+    }
+  }
 
   return (
     <div className="page billing-page">
@@ -242,6 +305,16 @@ export function Billing() {
           <div className="topup-card-section">
             <h2>Способ оплаты</h2>
             <div className="method-grid">
+              <button type="button" className="method-card is-active" title="Оплата в рублях через СБП (BANKA)">
+                <div className="method-info">
+                  <span className="rpm-method-title">СБП / карта РФ — оплата в ₽</span>
+                  <small>
+                    {isAmountValid
+                      ? `К оплате: $${numAmount.toFixed(2)} × 2 × курс ₽ (комиссия включена)`
+                      : 'Оплата в рублях, сумма пересчитывается по курсу шлюза'}
+                  </small>
+                </div>
+              </button>
               <button
                 type="button"
                 className="method-card"
@@ -283,8 +356,13 @@ export function Billing() {
             </div>
           </div>
 
-          <button className="btn btn-primary btn-lg pay-btn" type="button" disabled>
-            Оплата отключена (настройте провайдера)
+          <button
+            className="btn btn-primary btn-lg pay-btn"
+            type="button"
+            disabled={!isAmountValid || tgpayBusy || Boolean(tgpayOrderId)}
+            onClick={() => void handleTgpayPay()}
+          >
+            {tgpayBusy ? 'Создаём счёт…' : tgpayOrderId ? 'Проверяем оплату…' : 'Оплатить в ₽ через СБП'}
           </button>
         </section>
       </div>
