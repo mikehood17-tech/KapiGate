@@ -28,10 +28,23 @@ git clone https://github.com/Apinex-AI/APInexGate.git
 cd APInexGate
 cp .env.example .env
 npm ci
+```
+
+Перед запуском задайте уникальный `ADMIN_PASSWORD`, а также параметры `SITE_URL=http://localhost:5173` и `CORS_ORIGINS=http://localhost:5173`.
+
+Для входа через Google создайте OAuth-клиент типа **Веб-приложение**, укажите в него параметры `GOOGLE_CLIENT_ID` и `GOOGLE_CLIENT_SECRET` и добавьте точный URI перенаправления:
+
+```text
+http://localhost:5173/api/user/auth/google/callback
+```
+
+Затем запустите приложение:
+
+```bash
 npm run dev:full
 ```
 
-Перед запуском задайте уникальный `ADMIN_PASSWORD`, параметры `SITE_URL`, `CORS_ORIGINS` и Google OAuth. Откройте `http://localhost:5173/admin`.
+Откройте `http://localhost:5173/admin`.
 
 Подробнее: [ENV-переменные](./.env.example), [руководство по развертыванию](./docs/DEPLOYMENT.md) и [основная документация на английском](./README.md).
 

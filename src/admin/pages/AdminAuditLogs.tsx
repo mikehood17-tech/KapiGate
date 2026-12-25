@@ -27,7 +27,7 @@ export function AdminAuditLogs() {
     <div className="admin-page">
       <AdminPageHeader
         title="Журнал аудита"
-        description="Каждое привилегированное действие администратор записывает с инициатором, объектом и временем."
+        description="Все привилегированные действия администраторов записываются с указанием инициатора, объекта и времени."
         actions={<SearchField value={query} onChange={setQuery} placeholder="Поиск в журнале…" />}
       />
 

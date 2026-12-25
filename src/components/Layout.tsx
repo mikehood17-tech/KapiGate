@@ -543,13 +543,13 @@ export function Layout() {
           )}
 
           {settingsTab === 'referrals' && (
-            <div className="settings-pane" role="tabpanel" aria-label="Referral rewards">
+            <div className="settings-pane" role="tabpanel" aria-label="Реферальные бонусы">
               <div className="settings-pane-header">
                 <h3>Рефералы</h3>
                 <p>
                   {rewards
-                    ? `Share your referral link. After a referred user's first crypto top-up of $${rewards.minPurchaseDollars}+, you get ${formatUsdExact(rewards.referrerRewardUsd)}, and they get ${formatUsdExact(rewards.refereeRewardUsd)}.`
-                    : 'Share your referral link and earn bonuses when friends top up.'}
+                    ? `Поделитесь реферальной ссылкой. После первой криптопополнения приглашённого пользователя на сумму от $${rewards.minPurchaseDollars} вы получите ${formatUsdExact(rewards.referrerRewardUsd)}, а он — ${formatUsdExact(rewards.refereeRewardUsd)}.`
+                    : 'Поделитесь реферальной ссылкой и получайте бонусы, когда друзья пополняют баланс.'}
                 </p>
               </div>
 
@@ -561,7 +561,7 @@ export function Layout() {
                       className="input"
                       readOnly
                       value={rewards?.code ? buildReferralLink(rewards.code) : ''}
-                      placeholder="Loading referral link..."
+                      placeholder="Загрузка реферальной ссылки..."
                     />
                     <button
                       className="btn btn-primary"
@@ -576,11 +576,11 @@ export function Layout() {
                         toast('Реферальная ссылка скопирована')
                       }}
                     >
-                      {copiedLink ? 'Copied!' : 'Copy link'}
+                      {copiedLink ? 'Скопировано!' : 'Копировать'}
                     </button>
                   </div>
                   <small className="settings-ref-hint">
-                    Anyone who visits your referral link has your code activated automatically.
+                    При переходе по вашей реферальной ссылке код активируется автоматически.
                   </small>
                 </div>
 
@@ -595,17 +595,17 @@ export function Layout() {
                       </div>
                       <div className="settings-ref-linked-meta">
                         <span className="settings-ref-linked-title">
-                          Activated Referral code: <strong>{rewards.referredByCode}</strong>
+                          Активирован реферальный код: <strong>{rewards.referredByCode}</strong>
                         </span>
                         <span className="settings-ref-linked-sub">
-                          Permanent connection • Cannot be modified
+                          Постоянная связь • Изменить нельзя
                         </span>
                       </div>
                     </div>
                     <p className="settings-ref-linked-desc">
                       {rewards.rewardGranted
-                        ? 'Referral bonuses were credited to you and your referrer.'
-                        : `Reward pending: You and your referrer will receive the reward after your first purchase of $${rewards.minPurchaseDollars}+.`}
+                        ? 'Реферальные бонусы начислены вам и вашему рефереру.'
+                        : `Награда ожидается: вы и ваш реферер получите бонус после вашей первой покупки от $${rewards.minPurchaseDollars}.`}
                     </p>
                   </div>
                 ) : rewards?.enabled !== false ? (
@@ -616,7 +616,7 @@ export function Layout() {
                         className="input"
                         value={referralInput}
                         onChange={(e) => setReferralInput(e.target.value)}
-                        placeholder={`${brand.siteUrl}/ref?=CODE or CODE`}
+                        placeholder="Ссылка или код друга"
                         autoComplete="off"
                         disabled={referralBusy}
                       />
@@ -626,11 +626,11 @@ export function Layout() {
                         disabled={referralBusy || !referralInput.trim()}
                         onClick={() => void applyFriendReferral()}
                       >
-                        {referralBusy ? '…' : 'Apply'}
+                        {referralBusy ? '…' : 'Применить'}
                       </button>
                     </div>
                     <small className="settings-ref-hint">
-                      Once activated, your referral connection is permanent and cannot be changed.
+                      После активации реферальная связь становится постоянной и не может быть изменена.
                     </small>
                     {referralNotice ? <small className="rewards-referral-hint">{referralNotice}</small> : null}
                   </div>

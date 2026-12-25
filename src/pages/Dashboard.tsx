@@ -80,7 +80,7 @@ export function Dashboard() {
       if (data.type === 'topup_bonus') {
         toast(`Активирован бонус +${data.bonusPercent ?? ''}%`)
       } else if (data.type === 'free_reset') {
-        toast('Дневный лимит бесплатных запросов сброшен')
+        toast('Дневной лимит бесплатных запросов сброшен')
       } else if (data.type === 'subscription_offer') {
         toast(`Активна скидка: ${data.planLabel ?? 'Подписка'}`)
       } else if (data.type === 'subscription' || data.planLabel) {

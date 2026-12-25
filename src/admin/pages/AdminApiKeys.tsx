@@ -45,7 +45,7 @@ export function AdminApiKeys() {
         {filtered.length === 0 ? (
           <EmptyState
             title="API-ключей пока нет"
-            description="Ключи появятся после создания пользователями в личном кабинете."
+            description="Здесь появятся ключи, созданные пользователями в личном кабинете."
           />
         ) : (
           <table className="admin-table">
