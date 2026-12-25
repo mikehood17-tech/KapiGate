@@ -71,7 +71,7 @@ export function Dashboard() {
   async function redeemPromo() {
     const code = promoCode.trim()
     if (!code) {
-      toast('Введите промокод', 'error')
+      toast('Enter a promo code', 'error')
       return
     }
     setPromoBusy(true)
@@ -84,9 +84,9 @@ export function Dashboard() {
       } else if (data.type === 'subscription_offer') {
         toast(`Активна скидка: ${data.planLabel ?? 'Подписка'}`)
       } else if (data.type === 'subscription' || data.planLabel) {
-        toast(`Активирован: ${data.planLabel ?? 'Промокод'}`)
+        toast(`${data.planLabel ?? 'Promo'} unlocked`)
       } else {
-        toast(`На баланс добавлено ${formatUsdExact(data.usd)}`)
+        toast(`+${formatUsdExact(data.usd)} added to your balance`)
       }
       setPromoOpen(false)
       setPromoCode('')
@@ -101,7 +101,7 @@ export function Dashboard() {
       void userApi.stats().then((s) => setStats(s)).catch(() => undefined)
       void loadRewards()
     } catch (reason) {
-      toast(reason instanceof Error ? reason.message : 'Не удалось применить промокод', 'error')
+      toast(reason instanceof Error ? reason.message : 'Could not redeem promo', 'error')
     } finally {
       setPromoBusy(false)
     }
@@ -127,21 +127,21 @@ export function Dashboard() {
   const onboardingSteps = [
     {
       id: 'key',
-      title: 'Создать API-ключ',
+      title: 'Create API key',
       done: hasKey,
       to: '/keys' as string | null,
       action: undefined as undefined | (() => void),
     },
     {
       id: 'topup',
-      title: 'Пополнить баланс',
+      title: 'Top up balance',
       done: hasTopup || user.balanceTokens > 5_000_000,
       to: '/billing' as string | null,
       action: undefined as undefined | (() => void),
     },
     {
       id: 'request',
-      title: 'Первый запрос',
+      title: 'First request',
       done: hasUsage,
       to: '/setup' as string | null,
       action: undefined as undefined | (() => void),
@@ -158,7 +158,7 @@ export function Dashboard() {
           <div className="ov-title-wrap">
             <h1 className="ov-title">Обзор кабинета</h1>
             <p className="ov-subtitle">
-              Универсальный OpenAI-совместимый шлюз · Один ключ для GPT, Claude, Gemini, DeepSeek, Grok и открытых моделей.
+              Универсальный OpenAI-совместимый API-шлюз · один ключ для GPT, Claude, Gemini, DeepSeek, Grok и открытых моделей.
             </p>
           </div>
         </div>
@@ -169,7 +169,7 @@ export function Dashboard() {
             type="button"
             onClick={() => {
               void navigator.clipboard?.writeText(apiBase())
-              toast('Base URL скопирован')
+              toast('Base URL copied')
               setCopiedBaseUrl(true)
               setTimeout(() => setCopiedBaseUrl(false), 1800)
             }}
@@ -185,7 +185,7 @@ export function Dashboard() {
               </svg>
             )}
             <span style={copiedBaseUrl ? { color: '#34d399' } : undefined}>
-              {copiedBaseUrl ? 'Base URL Copied!' : 'Copy Base URL'}
+              {copiedBaseUrl ? 'Базовый URL скопирован!' : 'Копировать базовый URL'}
             </span>
           </button>
 
@@ -222,7 +222,7 @@ export function Dashboard() {
         <section className="ov-onboard-strip" aria-label="Руководство по настройке">
           <div className="ov-onboard-strip-header">
             <div className="ov-onboard-strip-info">
-              <span className="ov-micro-tag">Чек-лист активации</span>
+              <span className="ov-micro-tag">Чек-лист запуска</span>
               <div className="ov-onboard-strip-title-row">
                 <h3>Быстрый старт</h3>
                 <span className="ov-onboard-pill">Выполнено: {onboardingDone} из {onboardingSteps.length}</span>
@@ -254,7 +254,7 @@ export function Dashboard() {
                   <div className="ov-onboard-step-text-col">
                     <strong className="ov-onboard-step-name">{step.title}</strong>
                     <span className="ov-onboard-step-status">
-                      {step.done ? 'Выполнено' : 'Требуется действие →'}
+                      {step.done ? 'Completed' : 'Action required →'}
                     </span>
                   </div>
                 </div>
@@ -302,7 +302,7 @@ export function Dashboard() {
             <div className="ov-cockpit-top">
               <div className="ov-cockpit-balance-block">
                 <div className="ov-cockpit-label-row">
-                  <span className="ov-micro-tag">Единый баланс аккаунта</span>
+                  <span className="ov-micro-tag">Общий баланс аккаунта</span>
                 </div>
                 <div className="ov-cockpit-figure-row">
                   <strong className="ov-cockpit-balance-val">{formatUsdBalance(user.balanceTokens)}</strong>
@@ -325,35 +325,35 @@ export function Dashboard() {
               <div className="ov-cockpit-free-header">
                 <div className="ov-cockpit-free-title">
                   <span className="ov-micro-tag ov-tag-accent">
-                    {freeTierPaid ? 'Подписка' : 'Ежедневный пул бесплатных моделей'}
+                    {freeTierPaid ? 'Subscription' : 'Free Models Daily Pool'}
                   </span>
                   <span className={`badge ${freeTierPaid ? 'badge-green' : 'badge-muted'}`}>
                     {freeTierPlanLabel}
                   </span>
                 </div>
                 <Link to="/subscriptions" className="ov-cockpit-link">
-                  {freeTierPaid ? 'Продлить подписку' : 'Оформить подписку'} →
+                  {freeTierPaid ? 'Extend subscription' : 'Get a subscription'} →
                 </Link>
               </div>
 
               {freeTier?.unlimited ? (
                 <div className="ov-cockpit-unlimited">
-                  <span className="ov-cockpit-unlimited-title">Неограниченный бесплатный доступ активен</span>
+                  <span className="ov-cockpit-unlimited-title">Безлимитный бесплатный доступ активен</span>
                   <span className="ov-cockpit-unlimited-meta">
-                    {formatFullTokenCount(freeTier.used)} бесплатных токенов обработано за цикл
+                    {formatFullTokenCount(freeTier.used)} free tokens processed this cycle
                   </span>
                 </div>
               ) : (
                 <div className="ov-cockpit-meter">
                   <div className="ov-cockpit-meter-row">
                     <div>
-                      <small className="ov-meter-label">{freeTierPaid ? 'Остаток пула' : 'Осталось сегодня'}</small>
+                      <small className="ov-meter-label">{freeTierPaid ? 'Remaining pool' : 'Remaining today'}</small>
                       <strong className="ov-meter-strong">
                         {freeTier ? formatFullTokenCount(freeTier.remaining ?? 0) : '—'}
                       </strong>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <small className="ov-meter-label">Использовано</small>
+                      <small className="ov-meter-label">Расход</small>
                       <span className="ov-meter-secondary">
                         {freeTier
                           ? `${formatFullTokenCount(freeTier.used)} / ${formatTokenCount(freeTier.limit ?? 0)}`
@@ -381,7 +381,7 @@ export function Dashboard() {
                         'Загрузка лимитов…'
                       )}
                     </span>
-                    <span>Использовано {freeTierPercent}%</span>
+                    <span>{freeTierPercent}% used</span>
                   </div>
                 </div>
               )}
@@ -409,7 +409,7 @@ export function Dashboard() {
                 type="button"
                 onClick={() => {
                   void navigator.clipboard?.writeText(quickStartSnippet(lang))
-                  toast('Фрагмент кода скопирован')
+                  toast('Фрагмент скопирован')
                   setCopiedSnippet(true)
                   setTimeout(() => setCopiedSnippet(false), 1800)
                 }}
@@ -425,7 +425,7 @@ export function Dashboard() {
                   </svg>
                 )}
                 <span style={copiedSnippet ? { color: '#34d399' } : undefined}>
-                  {copiedSnippet ? 'Скопировано!' : 'Скопировать'}
+                  {copiedSnippet ? 'Скопировано!' : 'Копировать'}
                 </span>
               </button>
             </div>
@@ -470,11 +470,11 @@ export function Dashboard() {
           <section className="ov-card ov-telemetry-card">
             <div className="ov-telemetry-header">
               <div className="ov-telemetry-title-block">
-                <span className="ov-micro-tag">Динамика использования</span>
-                <h3>Обработка токенов за 7 дней</h3>
+                <span className="ov-micro-tag">Динамика расходов</span>
+                <h3>Токены за 7 дней</h3>
               </div>
               <Link to="/usage" className="ov-telemetry-link-btn">
-                Analytics →
+                Аналитика →
               </Link>
             </div>
 
@@ -488,7 +488,7 @@ export function Dashboard() {
                 <strong>{(stats?.requestsTotal ?? 0).toLocaleString()}</strong>
               </div>
               <div className="ov-telemetry-stat-pill">
-                <small>Активные ключи</small>
+                <small>Активных ключей</small>
                 <strong>{stats?.activeKeys ?? 0}</strong>
               </div>
             </div>
@@ -496,8 +496,8 @@ export function Dashboard() {
             <div className="ov-telemetry-chart-wrap">
               <SpendChart
                 points={stats?.weekly ?? []}
-                emptyTitle="Нет телеметрии"
-                emptyDescription="Ожидание входящих API-запросов. Графики появятся после использования."
+                emptyTitle="Telemetry Idle"
+                emptyDescription="Waiting for inbound API requests. Spend velocity & curves will render here."
               />
             </div>
           </section>
@@ -512,12 +512,12 @@ export function Dashboard() {
                   </svg>
                 </div>
                 <div>
-                  <h3>Недавние запросы</h3>
-                  <p>Последние вызовы с использованием ваших ключей</p>
+                  <h3>Последние запросы</h3>
+                  <p>Последние ответы через ваши ключи</p>
                 </div>
               </div>
               {hasRecent && (
-                <span className="ov-recent-count">Вызовов: {recentAll.length}</span>
+                <span className="ov-recent-count">{recentAll.length} calls</span>
               )}
             </div>
 
@@ -575,8 +575,8 @@ export function Dashboard() {
       {/* Promo Redeem Modal */}
       <Modal
         open={promoOpen}
-        title="Активировать промокод"
-        description="Введите промокод или подарочный ваучер для пополнения баланса."
+        title="Redeem Promo Code"
+        description="Enter a promo code or gift voucher to credit tokens to your workspace balance."
         onClose={() => {
           setPromoOpen(false)
           const params = new URLSearchParams(window.location.search)
@@ -611,7 +611,7 @@ export function Dashboard() {
             disabled={promoBusy}
             onClick={() => void redeemPromo()}
           >
-            {promoBusy ? 'Активируем…' : 'Применить код'}
+            {promoBusy ? 'Redeeming…' : 'Submit Code'}
           </button>
         </div>
       </Modal>

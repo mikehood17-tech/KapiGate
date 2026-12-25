@@ -22,7 +22,7 @@ export function ApiKeys() {
       <div className="page-header">
         <div>
           <h1>API-ключи</h1>
-          <p>Создавайте и управляйте ключами для приложений, CLI-инструментов и агентских сценариев.</p>
+          <p>Создавайте и управляйте API-ключами для приложений, CLI и агентов.</p>
         </div>
       </div>
 
@@ -48,7 +48,7 @@ function KeysPanel() {
 
   useEffect(() => {
     refresh()
-      .catch(() => toast('Не удалось загрузить API-ключи', 'error'))
+      .catch(() => toast('Could not load API keys', 'error'))
       .finally(() => setLoading(false))
   }, [refresh, toast])
 
@@ -56,16 +56,16 @@ function KeysPanel() {
     setBusy(true)
     try {
       const data = await userApi.createKey({
-        name: name.trim() || 'Ключ без названия',
+        name: name.trim() || 'Untitled key',
       })
       const newKeyWithSecret = { ...data.key, secret: data.secret }
       setKeys((prev) => [newKeyWithSecret, ...prev])
       setCreateOpen(false)
       setName('')
       void navigator.clipboard?.writeText(data.secret)
-      toast('API-ключ создан и скопирован!')
+      toast('API key created & copied to clipboard!')
     } catch (reason) {
-      toast(reason instanceof Error ? reason.message : 'Не удалось создать ключ', 'error')
+      toast(reason instanceof Error ? reason.message : 'Could not create key', 'error')
     } finally {
       setBusy(false)
     }
@@ -78,9 +78,9 @@ function KeysPanel() {
       await userApi.revokeKey(deleteTarget.id)
       setKeys((prev) => prev.filter((key) => key.id !== deleteTarget.id))
       setDeleteTarget(null)
-      toast('Ключ удален', 'info')
+      toast('Key deleted', 'info')
     } catch (reason) {
-      toast(reason instanceof Error ? reason.message : 'Не удалось удалить ключ', 'error')
+      toast(reason instanceof Error ? reason.message : 'Could not delete key', 'error')
     } finally {
       setBusy(false)
     }
@@ -92,13 +92,13 @@ function KeysPanel() {
       void navigator.clipboard?.writeText(key.prefix)
       setCopiedKeyId(key.id)
       setTimeout(() => setCopiedKeyId((cur) => (cur === key.id ? null : cur)), 1800)
-      toast('Префикс скопирован — создайте новый ключ, если потеряли секрет', 'info')
+      toast('Prefix copied — create a new key if you lost the secret', 'info')
       return
     }
     void navigator.clipboard?.writeText(key.secret)
     setCopiedKeyId(key.id)
     setTimeout(() => setCopiedKeyId((cur) => (cur === key.id ? null : cur)), 1800)
-    toast('API-ключ скопирован')
+    toast('API key copied')
   }
 
   return (
@@ -106,7 +106,7 @@ function KeysPanel() {
       <div className="keys-panel-toolbar">
         <div className="keys-panel-meta">
           <span className="keys-live-dot" aria-hidden="true" />
-          <span>{keys.length} активн{keys.length === 1 ? 'ый' : 'ых'} ключ{keys.length === 1 ? '' : 'ей'}</span>
+          <span>{keys.length} active key{keys.length === 1 ? '' : 's'}</span>
         </div>
       <button className="btn btn-primary btn-sm keys-create-btn" type="button" onClick={() => setCreateOpen(true)}>
           <PlusIcon />
@@ -116,7 +116,7 @@ function KeysPanel() {
 
       <div className="keys-deck-container">
         {loading ? (
-          <div className="card keys-empty">Загрузка ключей…</div>
+          <div className="card keys-empty">Загружаем ключи…</div>
         ) : keys.length === 0 ? (
           <div className="card keys-empty">
             <div className="keys-empty-icon" aria-hidden="true">
@@ -127,11 +127,11 @@ function KeysPanel() {
                 <path d="M18.5 3.5 20.5 5.5" />
               </svg>
             </div>
-            <strong>API-ключи ещё не созданы</strong>
-            <p>Создайте первый ключ для Cursor, CLI-агентов и собственных SDK.</p>
+            <strong>API-ключей пока нет</strong>
+            <p>Создайте первый секретный ключ для Cursor, CLI-агентов и SDK.</p>
           </div>
         ) : (
-          <div className="keys-strip-list" role="list" aria-label="API-ключи">
+          <div className="keys-strip-list" role="list" aria-label="API keys">
             {keys.map((key) => (
               <article key={key.id} className="card key-strip-card" role="listitem">
                 <div className="key-strip-main">
@@ -165,7 +165,7 @@ function KeysPanel() {
                     className="btn btn-secondary btn-sm key-action-copy"
                     type="button"
                     onClick={() => handleCopyKey(key)}
-                    title="Скопировать API-ключ"
+                    title="Copy API key"
                   >
                     {copiedKeyId === key.id ? (
                       <>
@@ -180,7 +180,7 @@ function KeysPanel() {
                           <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                         </svg>
-                        <span>Скопировать</span>
+                        <span>Копировать</span>
                       </>
                     )}
                   </button>
@@ -189,7 +189,7 @@ function KeysPanel() {
                     type="button"
                     disabled={busy}
                     onClick={() => setDeleteTarget(key)}
-                    title="Удалить ключ"
+                    title="Delete key"
                   >
                     Удалить
                   </button>
@@ -203,8 +203,8 @@ function KeysPanel() {
       <Modal
         open={createOpen}
         onClose={() => !busy && setCreateOpen(false)}
-        title="Создать API-ключ"
-        description="Назовите ключ для удобной организации приложений и интеграций."
+        title="Create API Key"
+        description="Name this key to organize your apps and integrations."
         panelClassName="key-modal-panel"
         footer={
           <>
@@ -217,7 +217,7 @@ function KeysPanel() {
               Отмена
             </button>
             <button className="btn btn-primary btn-sm key-modal-submit" type="button" disabled={busy} onClick={() => void createKey()}>
-              {busy ? 'Создание…' : 'Создать ключ'}
+              {busy ? 'Creating…' : 'Create key'}
             </button>
           </>
         }
@@ -228,7 +228,7 @@ function KeysPanel() {
             <input
               id="key-name"
               className="input key-modal-input"
-              placeholder="Например: Production Backend, Cursor IDE"
+              placeholder="e.g. Production Backend, Cursor IDE"
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoFocus
@@ -241,9 +241,9 @@ function KeysPanel() {
       <Modal
         open={!!deleteTarget}
         onClose={() => !busy && setDeleteTarget(null)}
-        title="Удалить API-ключ?"
+        title="Delete API key?"
         description={
-          deleteTarget ? `«${deleteTarget.name}» будет удалён безвозвратно.` : undefined
+          deleteTarget ? `“${deleteTarget.name}” will be permanently deleted.` : undefined
         }
         panelClassName="key-modal-panel key-delete-modal-panel"
         footer={
@@ -257,7 +257,7 @@ function KeysPanel() {
               Отмена
             </button>
             <button className="btn btn-danger btn-sm key-modal-delete" type="button" disabled={busy} onClick={() => void deleteKey()}>
-              {busy ? 'Удаление…' : 'Удалить ключ'}
+              {busy ? 'Deleting…' : 'Delete key'}
             </button>
           </>
         }
@@ -270,7 +270,7 @@ function KeysPanel() {
               <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
             <p>
-              Приложения и инструменты с этим ключом сразу получат ошибку <code className="mono">401 Unauthorized</code>. Это действие нельзя отменить.
+              Приложения и инструменты с этим ключом сразу начнут получать <code className="mono">401 Unauthorized</code> ошибки. Действие необратимо.
             </p>
           </div>
         </div>

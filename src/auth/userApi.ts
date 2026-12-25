@@ -68,7 +68,10 @@ export type AuthChallenge = {
   enabled: boolean
   siteKey: string | null
   emailConfigured?: boolean
+  magicLinkEnabled?: boolean
   googleEnabled?: boolean
+  telegramEnabled?: boolean
+  telegramBotUsername?: string
 }
 
 export type AuthSuccess = {
@@ -83,6 +86,20 @@ export const userApi = {
   publicLevels: () => request<{ levels: PublicLevel[]; totalToMaxUsd: number }>('/api/public/levels'),
 
   authChallenge: () => request<AuthChallenge>('/api/user/auth/challenge'),
+  magicRequest: (email: string) =>
+    request<{ ok: boolean; message?: string; devLink?: string }>('/api/user/auth/magic/request', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+  telegramLoginStart: () =>
+    request<{ ok: boolean; code: string; botUrl: string; expiresInSec: number }>('/api/user/auth/telegram/start', {
+      method: 'POST',
+      body: '{}',
+    }),
+  telegramLoginStatus: (code: string) =>
+    request<{ status: 'pending' | 'confirmed' | 'expired' | 'invalid' | 'suspended'; isNew?: boolean; error?: string }>(
+      `/api/user/auth/telegram/status?code=${encodeURIComponent(code)}`,
+    ),
 
   logout: async () => {
     try {
@@ -116,6 +133,16 @@ export const userApi = {
 
   billingConfig: () => request<BillingConfig>('/api/user/billing/config'),
   billingPayments: () => request<{ payments: BillingPayment[] }>('/api/user/billing/payments'),
+
+  // TG-PAY: оплата в RUB через СБП (BANKA). Сумма пополнения — в центах USD, RUB считает сервер.
+  tgpayCreateOrder: (input: { purpose: 'wallet_topup' | 'subscription' | 'rpm'; productCode?: string; amountUsdCents?: number }) =>
+    request<{ ok: boolean; order: { orderId: string; paymentUrl: string | null; amountMinor: number; currency: string } }>(
+      '/api/user/tgpay/orders',
+      { method: 'POST', body: JSON.stringify(input) },
+    ),
+  tgpayOrder: (orderId: string) =>
+    request<{ ok: boolean; order: TgpayOrder }>(`/api/user/tgpay/orders/${encodeURIComponent(orderId)}`),
+  tgpayOrders: () => request<{ orders: TgpayOrder[] }>('/api/user/tgpay/orders'),
   createTopup: (amountDollars: number) =>
     request<{ ok: boolean; paymentId: string; invoiceUrl: string; amountCents: number }>(
       '/api/user/billing/topup',
@@ -346,6 +373,21 @@ export type CustomerStats = {
     createdAt: string
     keyPrefix: string | null
   }>
+}
+
+export type TgpayOrder = {
+  order_id: string
+  purpose: 'wallet_topup' | 'subscription' | 'rpm'
+  product_code: string
+  price_usd_cents: number
+  amount_minor: number
+  currency: string
+  payment_url: string | null
+  payment_status: string
+  fulfillment_status: string
+  credited_at: string | null
+  revoked_at: string | null
+  created_at: string
 }
 
 export type BillingConfig = {

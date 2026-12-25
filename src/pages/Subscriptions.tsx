@@ -75,7 +75,7 @@ export function Subscriptions() {
         <div className="studio-hero-title-group">
           <h1>Subscriptions</h1>
           <p>
-            A timed token pool for the <strong>Free</strong> models. Paid models still bill the USD wallet.
+            Пул токенов на срок для <strong>Free</strong> моделей. Платные модели по-прежнему списываются с USD-кошелька.
           </p>
         </div>
       </div>
@@ -107,7 +107,7 @@ export function Subscriptions() {
             >
               <span className="subs-plan-top">
                 <em>{item.days} day{item.days === 1 ? '' : 's'}</em>
-                {item.isFeatured ? <span className="subs-pill">Best value</span> : null}
+                {item.isFeatured ? <span className="subs-pill">Выгоднее всего</span> : null}
               </span>
               <b>{allowance(item)}</b>
               <span className="subs-plan-price">
@@ -129,7 +129,7 @@ export function Subscriptions() {
       {offerActive && data?.offer ? (
         <div className="promo-boost-banner" role="status">
           <span>
-            <strong>Subscription discount active</strong>: {data.offer.label} on subscription plans.
+            <strong>Скидка на подписку активна</strong>: {data.offer.label} on subscription plans.
           </span>
           <small>Ends in {formatCountdown(data.offer.expiresAt, now)}</small>
         </div>
@@ -138,14 +138,14 @@ export function Subscriptions() {
       {data?.promoBoost && data.promoBoost.bonusPct > 0 ? (
         <div className="promo-boost-banner" role="status">
           <span>
-            <strong>Promo bonus active</strong>: +{data.promoBoost.bonusPct}% tokens on the next subscription.
+            <strong>Промо-бонус активен</strong>: +{data.promoBoost.bonusPct}% tokens on the next subscription.
           </span>
           <small>Ends in {formatCountdown(data.promoBoost.expiresAt, now)}</small>
         </div>
       ) : null}
 
       <section className="card subs-pay" aria-labelledby="subs-pay-heading">
-        <h2 id="subs-pay-heading">Payment</h2>
+        <h2 id="subs-pay-heading">Оплата</h2>
         <div className="subs-pay-summary">
           <span>
             {plan ? `${plan.days} day${plan.days === 1 ? '' : 's'} · ${allowance(plan)}` : 'Select a plan'}
@@ -155,19 +155,19 @@ export function Subscriptions() {
         <div className="method-grid">
           <button type="button" className="method-card" disabled title="Crypto payments are currently disabled">
             <div className="method-info">
-              <span className="rpm-method-title">Crypto (Disabled)</span>
-              <small>Payments disabled — configure your crypto gateway</small>
+              <span className="rpm-method-title">Криптовалюта (отключена)</span>
+              <small>Оплата отключена — настройте криптошлюз</small>
             </div>
           </button>
           <button type="button" className="method-card" disabled title="Card payments are currently disabled">
             <div className="method-info">
-              <span className="rpm-method-title">Card (Disabled)</span>
-              <small>Payments disabled — configure your card gateway</small>
+              <span className="rpm-method-title">Карта (отключена)</span>
+              <small>Оплата отключена — настройте карточный шлюз</small>
             </div>
           </button>
         </div>
         <button className="btn btn-primary btn-lg pay-btn" type="button" disabled>
-          Payments disabled
+          Оплата отключена
         </button>
       </section>
     </div>

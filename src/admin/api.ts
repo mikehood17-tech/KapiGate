@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   AdminModel,
   AdminOverview,
   AdminUser,
@@ -397,6 +397,11 @@ export const adminApi = {
   }) =>
     request<{ ok: boolean }>('/api/admin/promo-event', { method: 'PUT', body: JSON.stringify(body) }),
   audit: () => request<{ logs: AuditLog[] }>('/api/admin/audit-logs'),
+  tgpayOrders: () => request<{ orders: AdminTgpayOrder[] }>('/api/admin/tgpay/orders'),
+  tgpaySync: (orderId: string) =>
+    request<{ ok: boolean; order: AdminTgpayOrder }>(`/api/admin/tgpay/orders/${encodeURIComponent(orderId)}/sync`, {
+      method: 'POST',
+    }),
 }
 
 export type AdminSubscriptionPlanKey = 'day1' | 'day7' | 'day14' | 'day30' | 'custom'
@@ -407,9 +412,9 @@ export type AdminSubscriptionPayMethod = string
 
 export type AdminSubscriptionPlan = {
   key: AdminSubscriptionPlanKey
-  /** Structural label from the server ('1 day' | '7 days' | '14 days') — not editable. */
+  /** Structural label from the server ('1 day' | '7 days' | '14 days') вЂ” not editable. */
   label: string
-  /** Structural duration in days (1 | 7 | 14) — not editable. */
+  /** Structural duration in days (1 | 7 | 14) вЂ” not editable. */
   days: number
   enabled: boolean
   priceCents: number
@@ -477,4 +482,27 @@ export type AdminSubscriptionsOverview = {
   active: AdminActiveSubscription[]
   payMethods: AdminSubscriptionPayMethod[]
   solanaConfigured?: boolean
+}
+
+
+export type AdminTgpayOrder = {
+  order_id: string
+  user_id: string
+  user_email: string | null
+  user_name: string | null
+  user_status: string | null
+  purpose: 'wallet_topup' | 'subscription' | 'rpm'
+  product_code: string
+  product_rpm: number | null
+  price_usd_cents: number
+  rub_per_usd: number
+  amount_minor: number
+  currency: string
+  provider: string
+  method: string
+  payment_status: string
+  fulfillment_status: string
+  credited_at: string | null
+  revoked_at: string | null
+  created_at: string
 }

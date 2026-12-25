@@ -156,23 +156,23 @@ export function AdminSubscriptions() {
         </button>
       </div>
 
-      {loading ? <p className="admin-hint">Loading settings…</p> : null}
+      {loading ? <p className="admin-hint">Загружаем настройки…</p> : null}
 
       {tab === 'plans' ? (
         <>
           <section className="admin-card admin-subs-card">
             <div className="admin-subs-head">
               <div>
-                <span className="eyebrow">Daily allowance</span>
-                <h2>Free tokens per day</h2>
-                <p>Used when the account has no active subscription. Resets at 00:00 UTC.</p>
+                <span className="eyebrow">Дневной лимит</span>
+                <h2>Бесплатных токенов в день</h2>
+                <p>Используется, когда нет активной подписки. Сброс в 00:00 UTC.</p>
               </div>
               <button className="btn btn-primary" type="button" disabled={busy || loading} onClick={saveAllowance}>
-                Save allowance
+                Сохранить лимит
               </button>
             </div>
             <label className="admin-field" htmlFor="daily-free-tokens">
-              <span>Daily free tokens</span>
+              <span>Дневные бесплатные токены</span>
               <input
                 id="daily-free-tokens"
                 className="input"
@@ -190,11 +190,11 @@ export function AdminSubscriptions() {
             <div className="admin-subs-head">
               <div>
                 <span className="eyebrow">Plans</span>
-                <h2>Duration and price</h2>
-                <p>Disabled plans stay hidden on the customer page.</p>
+                <h2>Срок и цена</h2>
+                <p>Отключённые тарифы скрыты на странице клиента.</p>
               </div>
               <button className="btn btn-primary" type="button" disabled={busy || loading} onClick={savePlans}>
-                Save plans
+                Сохранить тарифы
               </button>
             </div>
             <div className="admin-subs-plans">
@@ -233,8 +233,8 @@ export function AdminSubscriptions() {
                         value={plan.kind}
                         onChange={(event) => patch(plan.key, { kind: event.target.value as AdminSubscriptionKind })}
                       >
-                        <option value="custom">Fixed tokens</option>
-                        <option value="unlimited">Unlimited</option>
+                        <option value="custom">Фиксированные токены</option>
+                        <option value="unlimited">Без лимита</option>
                       </select>
                     </label>
                     <label>
@@ -273,12 +273,12 @@ export function AdminSubscriptions() {
             <div className="admin-subs-head">
               <div>
                 <span className="eyebrow">Live</span>
-                <h2>Active subscriptions</h2>
+                <h2>Активные подписки</h2>
                 <p>{active.length} active</p>
               </div>
             </div>
             {active.length === 0 ? (
-              <p className="admin-muted">No active subscriptions.</p>
+              <p className="admin-muted">Активных подписок нет.</p>
             ) : (
               <div className="admin-table-wrap">
                 <table className="admin-table">
@@ -314,8 +314,8 @@ export function AdminSubscriptions() {
           <div className="admin-subs-head">
             <div>
               <span className="eyebrow">Grant</span>
-              <h2>Give a subscription</h2>
-              <p>Same duration and token pool as a paid purchase. Extends an active plan instead of stacking a second one.</p>
+              <h2>Выдать подписку</h2>
+              <p>Тот же срок и пул токенов, что и при покупке. Продлевает активный тариф, а не создаёт второй.</p>
             </div>
           </div>
           <div className="admin-subs-grant">

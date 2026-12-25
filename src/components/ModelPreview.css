@@ -33,7 +33,7 @@
   border-radius: 20px;
   border: 1px solid rgba(15, 23, 42, 0.1);
   background:
-    radial-gradient(540px 220px at 0% 0%, rgba(47, 107, 255, 0.12), transparent 70%),
+    radial-gradient(540px 220px at 0% 0%, rgba(0, 0, 0, 0.12), transparent 70%),
     linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.05) inset,
@@ -128,7 +128,7 @@
 .mp-id-box code {
   font-family: var(--mono, monospace);
   font-size: 12px;
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .mp-copy {
   display: grid;
@@ -143,8 +143,8 @@
   transition: all 0.15s ease}
 
 .mp-copy:hover {
-  background: rgba(47, 107, 255, 0.18);
-  color: #2f6bff}
+  background: rgba(0, 0, 0, 0.18);
+  color: #1f1f1f}
 
 .mp-body {
   display: flex;
@@ -260,7 +260,7 @@
   color: #111827}
 
 .mp-code-icon {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .mp-sandbox-controls {
   display: flex;
@@ -291,7 +291,7 @@
 
 .mp-lang-tab.is-active {
   background: rgba(15, 23, 42, 0.055);
-  color: #2f6bff;
+  color: #1f1f1f;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.105)}
 
 .mp-btn-copy-code {
@@ -355,8 +355,8 @@
 .mp-terminal-target {
   font-family: var(--mono, monospace);
   font-size: 10.5px;
-  color: #2f6bff;
-  background: rgba(47, 107, 255, 0.08);
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.08);
   padding: 1px 6px;
   border-radius: 4px;
   flex-shrink: 0;

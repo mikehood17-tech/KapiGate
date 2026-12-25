@@ -75,6 +75,7 @@ import {
   userRpmState,
 } from './rpmPlans.js'
 import { logUserActivity } from './userActivityLog.js'
+import { createTgpayOrder, listAllTgpayOrders, listTgpayOrders, syncTgpayOrder } from './tgpay.js'
 
 import {
   tokensFromUsdCents,
@@ -139,6 +140,20 @@ import {
   siteBaseUrl,
   statesMatch,
 } from './googleAuth.js'
+import {
+  consumeMagicLinkToken,
+  createMagicLinkToken,
+  magicLinkConfigured,
+  magicLinkUrl,
+  sendMagicLinkEmail,
+} from './magicAuth.js'
+import {
+  createTelegramLoginCode,
+  ensureTelegramBotUsername,
+  getTelegramLoginRow,
+  markTelegramCodeConsumed,
+  telegramLoginHint,
+} from './telegramAuth.js'
 import { clientIp, enforceRateLimit, rateLimitKey, RL } from './rateLimit.js'
 
 import {
@@ -621,11 +636,15 @@ export async function registerRoutes(app: FastifyInstance) {
     ) {
       return
     }
+    const telegramBotUsername = await ensureTelegramBotUsername()
     return {
       enabled: false,
       siteKey: null,
-      emailConfigured: false,
+      emailConfigured: magicLinkConfigured(),
+      magicLinkEnabled: magicLinkConfigured() || process.env.NODE_ENV !== 'production',
       googleEnabled: googleConfigured(),
+      telegramEnabled: Boolean(telegramBotUsername),
+      telegramBotUsername,
     }
   })
 
@@ -828,6 +847,253 @@ export async function registerRoutes(app: FastifyInstance) {
     bindReferrerOnSignup(user.id, refCookie)
     reply.clearCookie('ref_code', { path: '/' })
     return reply.redirect(`${site}/overview${isNewUser ? '?signed_up=1' : ''}`)
+  })
+
+  // ---------- Magic link sign-in ----------
+  app.post<{ Body: { email?: string } }>('/api/user/auth/magic/request', async (request, reply) => {
+    const ip = clientIp(request)
+    if (
+      !enforceRateLimit(
+        reply,
+        rateLimitKey(['magic-ip', ip]),
+        RL.magicIp.limit,
+        RL.magicIp.windowMs,
+        'Слишком много запросов. Попробуйте позже.',
+      )
+    ) {
+      return
+    }
+    const email = String(request.body?.email ?? '').trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      return reply.code(400).send({ error: 'Укажите корректный email' })
+    }
+    if (
+      !enforceRateLimit(
+        reply,
+        rateLimitKey(['magic-email', email]),
+        RL.magicEmail.limit,
+        RL.magicEmail.windowMs,
+        'Слишком много запросов для этого email. Попробуйте позже.',
+      )
+    ) {
+      return
+    }
+    if (isEmailBlocked(email)) {
+      return reply.code(403).send({ error: BLOCKED_EMAIL_MESSAGE })
+    }
+    if (!isAllowedEmailDomain(email)) {
+      return reply.code(400).send({ error: ALLOWED_EMAIL_DOMAINS_HINT })
+    }
+    const existing = db.prepare('SELECT id, status FROM users WHERE email = ?').get(email) as
+      | { id: string; status: string }
+      | undefined
+    if (existing?.status === 'suspended') {
+      return reply.code(403).send({ error: 'Аккаунт заблокирован' })
+    }
+    if (!magicLinkConfigured() && process.env.NODE_ENV === 'production') {
+      return reply.code(503).send({ error: 'Вход по email не настроен' })
+    }
+
+    const token = createMagicLinkToken(email, ip)
+    const link = magicLinkUrl(token)
+    if (magicLinkConfigured()) {
+      try {
+        await sendMagicLinkEmail(email, link, publicBrand().name)
+      } catch (err) {
+        request.log.error(err)
+        return reply.code(502).send({ error: 'Не удалось отправить письмо. Попробуйте позже.' })
+      }
+      return { ok: true, message: 'Если адрес существует, на него отправлена ссылка для входа.' }
+    }
+    // Development fallback when SMTP is not configured.
+    return {
+      ok: true,
+      message: 'SMTP не настроен — ссылка для входа в режиме разработки.',
+      devLink: link,
+    }
+  })
+
+  app.get<{ Querystring: { token?: string } }>('/api/user/auth/magic/verify', async (request, reply) => {
+    const site = siteBaseUrl()
+    const fail = (message: string) => reply.redirect(`${site}/login?auth_error=${encodeURIComponent(message)}`)
+    const token = String(request.query.token ?? '').trim()
+    if (!token) return fail('Ссылка для входа недействительна')
+
+    const consumed = consumeMagicLinkToken(token)
+    if (!consumed.ok) {
+      return fail(
+        consumed.reason === 'expired'
+          ? 'Ссылка для входа истекла. Запросите новую.'
+          : 'Ссылка для входа уже использована или недействительна.',
+      )
+    }
+
+    const email = consumed.email.trim().toLowerCase()
+    if (isEmailBlocked(email)) return fail(BLOCKED_EMAIL_MESSAGE)
+    if (!isAllowedEmailDomain(email)) return fail(ALLOWED_EMAIL_DOMAINS_HINT)
+
+    const now = nowIso()
+    type AuthUserRow = { id: string; email: string; name: string; plan: string; status: string; balance_tokens: number }
+    let user = db
+      .prepare('SELECT id, email, name, plan, status, balance_tokens FROM users WHERE email = ?')
+      .get(email) as AuthUserRow | undefined
+    const isNewUser = !user
+
+    if (user) {
+      if (user.status === 'suspended') return fail('Аккаунт заблокирован')
+      db.prepare(
+        `UPDATE users
+         SET email_verified_at = COALESCE(email_verified_at, ?),
+             last_seen_at = ?,
+             status = CASE WHEN status = 'pending' THEN 'active' ELSE status END
+         WHERE id = ?`,
+      ).run(now, now, user.id)
+      user = { ...user, status: user.status === 'pending' ? 'active' : user.status }
+    } else {
+      const userId = id('user')
+      const name = email.split('@')[0] || 'User'
+      let displayId = nextUserDisplayId()
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          db.prepare(`
+            INSERT INTO users
+              (id, name, email, plan, status, balance_cents, balance_tokens, requests, created_at, last_seen_at,
+               password_hash, email_verified_at, google_sub, display_id, auth_method)
+            VALUES (?, ?, ?, 'default', 'active', 0, 0, 0, ?, ?, NULL, ?, NULL, ?, 'email')
+          `).run(userId, name, email, now, now, now, displayId)
+          break
+        } catch (err: any) {
+          if (
+            attempt < 4 &&
+            (err?.code === 'SQLITE_CONSTRAINT_UNIQUE' ||
+              err?.code === 'SQLITE_CONSTRAINT' ||
+              String(err?.message).includes('display_id'))
+          ) {
+            displayId = Math.max(nextUserDisplayId(), displayId + 1)
+            continue
+          }
+          throw err
+        }
+      }
+      user = { id: userId, email, name, plan: 'default', status: 'active', balance_tokens: 0 }
+    }
+
+    const session = createUserSession(user.id)
+    setUserSessionCookie(reply, session.sessionId, session.expiresAt)
+    ensureUserReferralCode(user.id)
+    bindReferrerOnSignup(user.id, request.cookies.ref_code)
+    reply.clearCookie('ref_code', { path: '/' })
+    return reply.redirect(`${site}/overview${isNewUser ? '?signed_up=1' : ''}`)
+  })
+
+  // ---------- Telegram sign-in (bot deep link + polling) ----------
+  app.post('/api/user/auth/telegram/start', async (request, reply) => {
+    const ip = clientIp(request)
+    if (
+      !enforceRateLimit(
+        reply,
+        rateLimitKey(['tg-start', ip]),
+        RL.telegramStartIp.limit,
+        RL.telegramStartIp.windowMs,
+        'Слишком много попыток. Попробуйте позже.',
+      )
+    ) {
+      return
+    }
+    const botUsername = await ensureTelegramBotUsername()
+    if (!botUsername) {
+      return reply.code(503).send({ error: 'Вход через Telegram не настроен' })
+    }
+    const code = createTelegramLoginCode()
+    const botUrl = telegramLoginHint(code)
+    return { ok: true, code, botUrl, expiresInSec: Math.round(10 * 60) }
+  })
+
+  app.get<{ Querystring: { code?: string } }>('/api/user/auth/telegram/status', async (request, reply) => {
+    const ip = clientIp(request)
+    if (
+      !enforceRateLimit(
+        reply,
+        rateLimitKey(['tg-status', ip]),
+        RL.telegramStatusIp.limit,
+        RL.telegramStatusIp.windowMs,
+        'Слишком много запросов. Попробуйте позже.',
+      )
+    ) {
+      return
+    }
+    const code = String(request.query.code ?? '').trim().toLowerCase()
+    if (!/^[a-f0-9]{8,64}$/.test(code)) {
+      return reply.code(400).send({ status: 'invalid' })
+    }
+    const row = getTelegramLoginRow(code)
+    if (!row || row.status === 'consumed') return { status: 'expired' }
+    if (row.status === 'pending') {
+      if (Date.parse(row.expires_at) <= Date.now()) return { status: 'expired' }
+      return { status: 'pending' }
+    }
+
+    const telegramId = row.telegram_id
+    if (!telegramId) return { status: 'expired' }
+
+    const now = nowIso()
+    type AuthUserRow = { id: string; email: string; name: string; plan: string; status: string; balance_tokens: number }
+    let user = db
+      .prepare('SELECT id, email, name, plan, status, balance_tokens FROM users WHERE telegram_id = ?')
+      .get(telegramId) as AuthUserRow | undefined
+    const isNewUser = !user
+    const telegramName = (row.telegram_first_name || row.telegram_username || 'Telegram User').trim()
+
+    if (user) {
+      if (user.status === 'suspended') {
+        markTelegramCodeConsumed(code)
+        return reply.code(403).send({ status: 'suspended', error: 'Аккаунт заблокирован' })
+      }
+      db.prepare(
+        `UPDATE users
+         SET telegram_username = COALESCE(?, telegram_username),
+             telegram_verified_at = COALESCE(telegram_verified_at, ?),
+             last_seen_at = ?,
+             status = CASE WHEN status = 'pending' THEN 'active' ELSE status END
+         WHERE id = ?`,
+      ).run(row.telegram_username, now, now, user.id)
+    } else {
+      const userId = id('user')
+      const email = `tg_${telegramId}@telegram.local`
+      let displayId = nextUserDisplayId()
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          db.prepare(`
+            INSERT INTO users
+              (id, name, email, plan, status, balance_cents, balance_tokens, requests, created_at, last_seen_at,
+               password_hash, email_verified_at, google_sub, display_id, auth_method,
+               telegram_id, telegram_username, telegram_verified_at)
+            VALUES (?, ?, ?, 'default', 'active', 0, 0, 0, ?, ?, NULL, NULL, NULL, ?, 'telegram', ?, ?, ?)
+          `).run(userId, telegramName, email, now, now, displayId, telegramId, row.telegram_username, now)
+          break
+        } catch (err: any) {
+          if (
+            attempt < 4 &&
+            (err?.code === 'SQLITE_CONSTRAINT_UNIQUE' ||
+              err?.code === 'SQLITE_CONSTRAINT' ||
+              String(err?.message).includes('display_id'))
+          ) {
+            displayId = Math.max(nextUserDisplayId(), displayId + 1)
+            continue
+          }
+          throw err
+        }
+      }
+      user = { id: userId, email, name: telegramName, plan: 'default', status: 'active', balance_tokens: 0 }
+    }
+
+    markTelegramCodeConsumed(code)
+    const session = createUserSession(user.id)
+    setUserSessionCookie(reply, session.sessionId, session.expiresAt)
+    ensureUserReferralCode(user.id)
+    bindReferrerOnSignup(user.id, request.cookies.ref_code)
+    reply.clearCookie('ref_code', { path: '/' })
+    return { status: 'confirmed', isNew: isNewUser }
   })
 
   app.post('/api/user/logout', async (request, reply) => {
@@ -3420,6 +3686,60 @@ export async function registerRoutes(app: FastifyInstance) {
   app.get('/api/admin/audit-logs', async (request, reply) => {
     if (!requireAuth(request, reply)) return
     return { logs: db.prepare('SELECT * FROM audit_logs ORDER BY datetime(created_at) DESC').all() }
+  })
+
+  // TG-PAY: оплата в RUB (BANKA СБП), кошелёк/подписка/RPM. Статус сверяем опросом шлюза.
+  app.post('/api/user/tgpay/orders', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    try {
+      const body = (request.body ?? {}) as { purpose?: string; productCode?: string; amountUsdCents?: number }
+      const order = await createTgpayOrder({
+        userId: user.id,
+        purpose: String(body.purpose ?? ''),
+        productCode: body.productCode != null ? String(body.productCode) : undefined,
+        amountUsdCents: body.amountUsdCents != null ? Number(body.amountUsdCents) : undefined,
+      })
+      return { ok: true, order }
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Не удалось создать платёж' })
+    }
+  })
+
+  app.get('/api/user/tgpay/orders', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    return { orders: listTgpayOrders(user.id) }
+  })
+
+  app.get('/api/user/tgpay/orders/:orderId', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    const { orderId } = request.params as { orderId: string }
+    try {
+      const order = await syncTgpayOrder(orderId, user.id)
+      return { ok: true, order }
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Не удалось проверить платёж' })
+    }
+  })
+
+  // TG-PAY: админский просмотр заказов в RUB и сверка статуса вручную.
+  app.get('/api/admin/tgpay/orders', async (request, reply) => {
+    if (!requireAuth(request, reply)) return
+    const { limit } = (request.query ?? {}) as { limit?: string }
+    return { orders: listAllTgpayOrders(Number(limit) || 100) }
+  })
+
+  app.post('/api/admin/tgpay/orders/:orderId/sync', async (request, reply) => {
+    if (!requireAuth(request, reply)) return
+    const { orderId } = request.params as { orderId: string }
+    try {
+      const order = await syncTgpayOrder(orderId)
+      return { ok: true, order }
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Не удалось проверить платёж' })
+    }
   })
 
   await registerGatewayRoutes(app)

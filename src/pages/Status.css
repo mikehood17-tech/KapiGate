@@ -21,13 +21,13 @@
   padding: 28px 30px;
   border-radius: 20px;
   background:
-    radial-gradient(600px 240px at 0% 0%, rgba(47, 107, 255, 0.15), transparent 60%),
-    radial-gradient(420px 200px at 100% 0%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(600px 240px at 0% 0%, rgba(0, 0, 0, 0.15), transparent 60%),
+    radial-gradient(420px 200px at 100% 0%, rgba(0, 0, 0, 0.12), transparent 60%),
     linear-gradient(150deg, #ffffff, #ffffff);
-  border: 1px solid rgba(47, 107, 255, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.22);
   box-shadow:
     0 20px 48px rgba(15, 23, 42, 0.158),
-    0 0 32px rgba(47, 107, 255, 0.06),
+    0 0 32px rgba(0, 0, 0, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
@@ -170,8 +170,8 @@
   border: 1px solid transparent;
   border-radius: 9999px !important;
   color: #ffffff;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(47, 107, 255, 0.3)}
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.3)}
 
 .status-filter-btn.is-active:focus,
 .status-filter-btn.is-active:focus-visible {
@@ -208,7 +208,7 @@
   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease}
 
 .status-row-card:hover {
-  border-color: rgba(47, 107, 255, 0.25);
+  border-color: rgba(0, 0, 0, 0.25);
   transform: translateY(-1px);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.112)}
 

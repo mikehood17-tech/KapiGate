@@ -562,34 +562,34 @@ export function Playground() {
               onClick={loadDemoTurn}
               title="Load sample message with code to test copy buttons"
             >
-              <span>Demo Message</span>
+              <span>Демо-сообщение</span>
             </button>
 
             <button
               type="button"
               className="btn btn-secondary playground-action-btn"
-              aria-label="History"
+              aria-label="История"
               onClick={() => setHistoryOpen(true)}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="9" />
                 <polyline points="12 7 12 12 15 15" />
               </svg>
-              <span>History</span>
+              <span>История</span>
               {history.length > 0 && <span className="playground-history-count">{history.length}</span>}
             </button>
 
             <button
               type="button"
               className="btn btn-primary playground-action-btn playground-new-btn"
-              aria-label="New chat"
+              aria-label="Новый чат"
               onClick={newChat}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
-              <span>New chat</span>
+              <span>Новый чат</span>
             </button>
           </div>
         </div>
@@ -610,7 +610,7 @@ export function Playground() {
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </div>
-            <h2>What would you like to explore?</h2>
+            <h2>Что хотите исследовать?</h2>
             <div className="playground-suggestions">
               <button
                 type="button"
@@ -621,7 +621,7 @@ export function Playground() {
                   <span className="suggest-cat">Code</span>
                   <span className="suggest-arrow">→</span>
                 </div>
-                <span className="suggest-title">Write Python streaming script</span>
+                <span className="suggest-title">Написать Python-скрипт со стримингом</span>
               </button>
               <button
                 type="button"
@@ -629,10 +629,10 @@ export function Playground() {
                 onClick={() => setPrompt('Explain quantum computing principles in simple terms with an example.')}
               >
                 <div className="suggest-card-top">
-                  <span className="suggest-cat">Theory</span>
+                  <span className="suggest-cat">Теория</span>
                   <span className="suggest-arrow">→</span>
                 </div>
-                <span className="suggest-title">Explain quantum computing</span>
+                <span className="suggest-title">Объяснить квантовые вычисления</span>
               </button>
               <button
                 type="button"
@@ -643,7 +643,7 @@ export function Playground() {
                   <span className="suggest-cat">Debug</span>
                   <span className="suggest-arrow">→</span>
                 </div>
-                <span className="suggest-title">Debug async Node.js code</span>
+                <span className="suggest-title">Отладить асинхронный код на Node.js</span>
               </button>
               <button
                 type="button"
@@ -651,10 +651,10 @@ export function Playground() {
                 onClick={() => setPrompt('Design a resilient microservices architecture for an AI proxy gateway.')}
               >
                 <div className="suggest-card-top">
-                  <span className="suggest-cat">Architecture</span>
+                  <span className="suggest-cat">Архитектура</span>
                   <span className="suggest-arrow">→</span>
                 </div>
-                <span className="suggest-title">Design AI Gateway architecture</span>
+                <span className="suggest-title">Спроектировать архитектуру AI-шлюза</span>
               </button>
             </div>
           </div>
@@ -758,7 +758,7 @@ export function Playground() {
               {modelOpen ? (
                 <div className="playground-model-menu">
                   <div className="playground-menu-header">
-                    <span>Select Model</span>
+                    <span>Выбрать модель</span>
                     <span className="menu-header-count">{chatModels.length} models</span>
                   </div>
                   <div className="playground-menu-list">
@@ -807,11 +807,11 @@ export function Playground() {
                 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                   <rect width="12" height="12" rx="2" fill="currentColor" />
                 </svg>
-                <span>Stop</span>
+                <span>Остановить</span>
               </button>
             ) : (
               <button type="submit" className="playground-send" disabled={!chatModel}>
-                <span>Send</span>
+                <span>Отправить</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -841,7 +841,7 @@ export function Playground() {
               <circle cx="12" cy="12" r="9" />
               <polyline points="12 7 12 12 15 15" />
             </svg>
-            <p>No saved conversations yet.</p>
+            <p>Сохранённых диалогов пока нет.</p>
           </div>
         ) : (
           <ul className="playground-history">

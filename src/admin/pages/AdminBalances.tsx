@@ -52,16 +52,16 @@ export function AdminBalances() {
   return (
     <div className="admin-page">
       <AdminPageHeader
-        title="Балансы"
-        description="Журнал пополнений, списаний и ручных корректировок."
-        actions={<SearchField value={query} onChange={setQuery} placeholder="Поиск транзакций…" />}
+        title="Balances"
+        description="Ledger of real top-ups, debits and manual adjustments. Billing & Telegram live under Settings."
+        actions={<SearchField value={query} onChange={setQuery} placeholder="Search transactions…" />}
       />
 
       <section className="admin-card admin-adjust-card">
         <div>
           <span className="eyebrow">Ручная корректировка</span>
           <h2>Пополнить или списать баланс пользователя</h2>
-          <p>Введите email клиента и сумму в USD (положительную или отрицательную, минимум $0.01). Каждая корректировка сохраняется в журнале.</p>
+          <p>Укажите email клиента и сумму в USD (плюс или минус, минимум $0.01). Каждая корректировка создаёт транзакцию и запись в журнале аудита.</p>
         </div>
         <div className="admin-adjust-fields">
           <input
@@ -74,13 +74,13 @@ export function AdminBalances() {
           <input
             className="input"
             inputMode="decimal"
-            placeholder="USD, например 5.00 или -1.25"
+            placeholder="USD, e.g. 5.00 or -1.25"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
           />
           <input
             className="input"
-            placeholder="Причина"
+            placeholder="Reason"
             value={note}
             onChange={(event) => setNote(event.target.value)}
           />
@@ -99,7 +99,7 @@ export function AdminBalances() {
         {filtered.length === 0 ? (
           <EmptyState
             title="Транзакций пока нет"
-            description="Пополнения и корректировки появятся здесь после проведения."
+            description="Пополнения и корректировки появятся здесь после выполнения."
           />
         ) : (
           <table className="admin-table admin-table-fixed-rows">

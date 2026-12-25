@@ -160,24 +160,24 @@ export function DevBalancePage() {
     <div className="ref-page">
       <PageHeader
         eyebrow="Начало"
-        title="Balance"
-        lead="Retrieve your spendable prepaid USD wallet balance, active in-flight holds, and the calling API key's spend limits."
+        title="Баланс"
+        lead="Доступный баланс предоплатного USD-кошелька, активные удержания по запросам и лимиты расходов вызвавшего API-ключа."
       />
       <EndpointBadge method="GET" path="/v1/balance" />
 
-      <Section title="Request">
+      <Section title="Запрос">
         <p>
-          Authenticate with the same API key used for model calls, as <code className="ref-inline">Authorization: Bearer sk-…</code> or <code className="ref-inline">x-api-key</code>.
-          For subscription/free-tier quotas use <Link to="/docs/subscription">GET /v1/subscription</Link>, and for rate limits use <Link to="/docs/rpm">GET /v1/rpm</Link>.
+          Аутентификация тем же API-ключом, что используется для вызовов моделей: <code className="ref-inline">Authorization: Bearer sk-…</code> или <code className="ref-inline">x-api-key</code>.
+          Для квот подписки и бесплатного тарифа используйте <Link to="/docs/subscription">GET /v1/subscription</Link>, для лимитов запросов — <Link to="/docs/rpm">GET /v1/rpm</Link>.
         </p>
         <CodeBlock
-          title="Read the USD wallet"
+          title="Читаем USD-кошелёк"
           code={`curl ${API_ORIGIN()}/v1/balance \\
   -H "${AUTH_HEADER}"`}
         />
       </Section>
 
-      <Section title="Response">
+      <Section title="Ответ">
         <CodeBlock
           title="200 OK"
           language="json"
@@ -197,37 +197,37 @@ export function DevBalancePage() {
         />
       </Section>
 
-      <Section title="Holds">
+      <Section title="Удержания">
         <p>
-          A paid request estimates a ceiling from the prompt plus the requested output bound, then locks that amount before the provider is contacted.
-          The lock is already absent from <code className="ref-inline">balance_usd</code>. <code className="ref-inline">reserved_usd</code> is only the held figure, shown so you can see why the wallet dipped.
+          Платный запрос оценивает максимальную стоимость по промпту и запрошенному лимиту вывода, затем блокирует эту сумму до обращения к провайдеру.
+          Заблокированная сумма уже не входит в <code className="ref-inline">balance_usd</code>. <code className="ref-inline">reserved_usd</code> — только удержанная сумма, по которой видно, почему баланс уменьшился.
         </p>
         <ol className="ref-steps">
-          <li>If the wallet or the key cap cannot cover the lock, the call stops with <code className="ref-inline">402</code> and never reaches a provider.</li>
-          <li>A successful reply charges real usage and returns the unused part of the lock.</li>
-          <li>An upstream failure or a broken stream returns the whole lock.</li>
-          <li>A lock that never settles expires after 15 minutes, so a crashed client cannot pin funds forever.</li>
+          <li>Если кошелёк или лимит ключа не покрывает удержание, вызов останавливается с <code className="ref-inline">402</code> и не доходит до провайдера.</li>
+          <li>Успешный ответ списывает фактический расход и возвращает неиспользованную часть удержания.</li>
+          <li>Сбой провайдера или оборванный поток возвращает удержание целиком.</li>
+          <li>Удержание, которое так и не закрылось, истекает через 15 минут, поэтому упавший клиент не может держать средства бесконечно.</li>
         </ol>
-        <Callout title="Do not subtract the hold twice" tone="info">
+        <Callout title="Не вычитайте удержание дважды" tone="info">
           <p>
-            <code className="ref-inline">balance_usd</code> is what the next request can spend.
-            <code className="ref-inline">reserved_usd</code> is already outside that number.
+            <code className="ref-inline">balance_usd</code> — сумма, которую может потратить следующий запрос.
+            <code className="ref-inline">reserved_usd</code> уже не входит в эту сумму.
           </p>
         </Callout>
       </Section>
 
-      <Section title="Fields">
+      <Section title="Поля">
         <ParamTable
           showRequirements={false}
           rows={[
-            { name: 'balance_usd', type: 'number', description: 'Dollars the next paid request can spend. Open holds are already removed.' },
-            { name: 'reserved_usd', type: 'number', description: 'Dollars locked by requests that have not settled yet. Unused amounts return on settle, failure, or after 15 minutes.' },
-            { name: 'api_key.id', type: 'string', description: 'Id of the key that authenticated this read.' },
-            { name: 'api_key.spend_limit_usd', type: 'number | null', description: 'Lifetime cap configured on this key, or null when the key is uncapped.' },
-            { name: 'api_key.spent_usd', type: 'number', description: 'Dollars already settled against this key.' },
-            { name: 'api_key.reserved_usd', type: 'number', description: 'Dollars currently locked by in-flight calls on this key.' },
-            { name: 'api_key.remaining_usd', type: 'number | null', description: 'Room left under the cap after settled and locked amounts. Null when the key has no cap.' },
-            { name: 'api_key.limit_reached', type: 'boolean', description: 'True when settled plus locked spend has used up the key cap.' },
+            { name: 'balance_usd', type: 'number', description: 'Сумма в долларах, которую может потратить следующий платный запрос. Открытые удержания уже вычтены.' },
+            { name: 'reserved_usd', type: 'number', description: 'Сумма в долларах, заблокированная незавершёнными запросами. Неиспользованное возвращается при закрытии, ошибке или через 15 минут.' },
+            { name: 'api_key.id', type: 'string', description: 'ID ключа, которым выполнен этот запрос.' },
+            { name: 'api_key.spend_limit_usd', type: 'number | null', description: 'Общий лимит расходов ключа или null, если лимита нет.' },
+            { name: 'api_key.spent_usd', type: 'number', description: 'Сумма в долларах, уже списанная по этому ключу.' },
+            { name: 'api_key.reserved_usd', type: 'number', description: 'Сумма в долларах, сейчас заблокированная активными вызовами по этому ключу.' },
+            { name: 'api_key.remaining_usd', type: 'number | null', description: 'Остаток лимита после списанных и заблокированных сумм. Null, если лимита нет.' },
+            { name: 'api_key.limit_reached', type: 'boolean', description: 'True, если списанные и заблокированные расходы исчерпали лимит ключа.' },
           ]}
         />
       </Section>
@@ -240,24 +240,24 @@ export function DevSubscriptionPage() {
     <div className="ref-page">
       <PageHeader
         eyebrow="Начало"
-        title="Subscription"
-        lead="Check the active subscription token pool or daily free-tier token allowance for zero-price (free/*) models."
+        title="Подписка"
+        lead="Проверка активного пула токенов подписки или дневного бесплатного лимита для моделей с нулевой ценой (free/*)."
       />
       <EndpointBadge method="GET" path="/v1/subscription" />
 
-      <Section title="Request">
+      <Section title="Запрос">
         <p>
-          Authenticate with your API key via <code className="ref-inline">Authorization: Bearer sk-…</code> or <code className="ref-inline">x-api-key</code>.
-          Zero-price models (<code className="ref-inline">free/*</code>) never touch your USD wallet — they draw from this quota instead.
+          Аутентификация API-ключом через <code className="ref-inline">Authorization: Bearer sk-…</code> или <code className="ref-inline">x-api-key</code>.
+          Модели с нулевой ценой (<code className="ref-inline">free/*</code>) не трогают USD-кошелёк — они расходуют эту квоту.
         </p>
         <CodeBlock
-          title="Read subscription & free quota"
+          title="Читаем подписку и бесплатную квоту"
           code={`curl ${API_ORIGIN()}/v1/subscription \\
   -H "${AUTH_HEADER}"`}
         />
       </Section>
 
-      <Section title="Response (Active Subscription)">
+      <Section title="Ответ (активная подписка)">
         <CodeBlock
           title="200 OK"
           language="json"
@@ -278,7 +278,7 @@ export function DevSubscriptionPage() {
         />
       </Section>
 
-      <Section title="Response (Daily Free Tier)">
+      <Section title="Ответ (дневной бесплатный тариф)">
         <CodeBlock
           title="200 OK"
           language="json"
@@ -299,21 +299,21 @@ export function DevSubscriptionPage() {
         />
       </Section>
 
-      <Section title="Fields">
+      <Section title="Поля">
         <ParamTable
           showRequirements={false}
           rows={[
-            { name: 'mode', type: '"subscription" | "free"', description: '"subscription" when a paid/promo subscription is active, or "free" when using the daily free allowance.' },
-            { name: 'active', type: 'boolean', description: 'True when an active subscription is running; false when on the daily free tier.' },
-            { name: 'plan', type: 'string | null', description: 'Normalized subscription plan key (e.g. "3_days", "10_days", "30_days"), or null on the daily free tier.' },
-            { name: 'plan_label', type: 'string', description: 'Human-readable plan name (e.g. "30 days") or "FREE".' },
-            { name: 'unlimited', type: 'boolean', description: 'True if the active subscription has no token cap.' },
-            { name: 'token_limit', type: 'number | null', description: 'Total token allowance for the active subscription or daily free bucket (null when unlimited).' },
-            { name: 'tokens_used', type: 'number', description: 'Tokens consumed so far in the current subscription period or UTC day.' },
-            { name: 'tokens_remaining', type: 'number | null', description: 'Remaining tokens available for free/* models (null when unlimited).' },
-            { name: 'expires_at_utc', type: 'string | null', description: 'ISO 8601 UTC timestamp when the active subscription ends, or null on the daily free tier.' },
-            { name: 'resets_at_utc', type: 'string | null', description: 'Next 00:00 UTC reset timestamp for the daily free bucket, or null while a subscription is active.' },
-            { name: 'allowed', type: 'boolean', description: 'Whether another free/* model request is permitted right now.' },
+            { name: 'mode', type: '"subscription" | "free"', description: '"subscription" — активна платная или промо-подписка; "free" — используется дневной бесплатный лимит.' },
+            { name: 'active', type: 'boolean', description: 'True, если активна подписка; false, если действует дневной бесплатный тариф.' },
+            { name: 'plan', type: 'string | null', description: 'Нормализованный ключ тарифа (например, "3_days", "10_days", "30_days") или null на дневном бесплатном тарифе.' },
+            { name: 'plan_label', type: 'string', description: 'Человекочитаемое название тарифа (например, "30 days") или "FREE".' },
+            { name: 'unlimited', type: 'boolean', description: 'True, если у активной подписки нет лимита токенов.' },
+            { name: 'token_limit', type: 'number | null', description: 'Общий лимит токенов активной подписки или дневного бесплатного пула (null, если без лимита).' },
+            { name: 'tokens_used', type: 'number', description: 'Сколько токенов израсходовано за текущий период подписки или сутки UTC.' },
+            { name: 'tokens_remaining', type: 'number | null', description: 'Остаток токенов для моделей free/* (null, если без лимита).' },
+            { name: 'expires_at_utc', type: 'string | null', description: 'Метка времени ISO 8601 UTC окончания активной подписки или null на дневном бесплатном тарифе.' },
+            { name: 'resets_at_utc', type: 'string | null', description: 'Следующий сброс дневного бесплатного пула в 00:00 UTC или null, пока активна подписка.' },
+            { name: 'allowed', type: 'boolean', description: 'Разрешён ли сейчас ещё один запрос к модели free/*.' },
           ]}
         />
       </Section>
@@ -343,7 +343,7 @@ const DEFAULT_RPM_PLANS: PublicRpmPlan[] = [
   { key: 'free', rpm: 5, priceCents: 0, priceUsd: 0, enabled: true, custom: false, label: '5 RPM' },
   { key: 'standard', rpm: 30, priceCents: 1000, priceUsd: 10, enabled: true, custom: false, label: '30 RPM' },
   { key: 'high', rpm: 60, priceCents: 2000, priceUsd: 20, enabled: true, custom: false, label: '60 RPM' },
-  { key: 'custom', rpm: 0, priceCents: 0, priceUsd: 0, enabled: true, custom: true, label: 'Custom' },
+  { key: 'custom', rpm: 0, priceCents: 0, priceUsd: 0, enabled: true, custom: true, label: 'Индивидуальный' },
 ]
 
 const DEFAULT_RATE_LIMITS: PublicRateLimits = {
@@ -391,23 +391,23 @@ export function DevRpmPage() {
     <div className="ref-page">
       <PageHeader
         eyebrow="Начало"
-        title="RPM (Rate Limits)"
-        lead="Inspect your account's active requests-per-minute (RPM) limit, plan tier, and response rate-limit headers."
+        title="RPM (лимиты запросов)"
+        lead="Текущий лимит запросов в минуту (RPM) аккаунта, тариф и заголовки лимитов в ответах."
       />
       <EndpointBadge method="GET" path="/v1/rpm" />
 
-      <Section title="Request">
+      <Section title="Запрос">
         <p>
-          Authenticate with your API key via <code className="ref-inline">Authorization: Bearer sk-…</code> or <code className="ref-inline">x-api-key</code>.
+          Аутентификация API-ключом через <code className="ref-inline">Authorization: Bearer sk-…</code> или <code className="ref-inline">x-api-key</code>.
         </p>
         <CodeBlock
-          title="Read account RPM"
+          title="Читаем RPM аккаунта"
           code={`curl ${API_ORIGIN()}/v1/rpm \\
   -H "${AUTH_HEADER}"`}
         />
       </Section>
 
-      <Section title="Response">
+      <Section title="Ответ">
         <CodeBlock
           title="200 OK"
           language="json"
@@ -423,47 +423,47 @@ export function DevRpmPage() {
         <ParamTable
           showRequirements={false}
           rows={[
-            { name: 'rpm', type: 'number', description: 'Active requests-per-minute ceiling for this account across all models.' },
-            { name: 'plan', type: '"free" | "standard" | "high" | "custom"', description: 'Active RPM plan key on the account.' },
-            { name: 'label', type: 'string', description: 'Human-readable RPM tier label (e.g. "5 RPM", "30 RPM", "Custom · 120 RPM").' },
-            { name: 'source', type: '"free" | "plan" | "grant"', description: 'Where the active RPM limit comes from: default free tier, purchased plan, or admin grant.' },
-            { name: 'expires_at_utc', type: 'string | null', description: 'ISO 8601 UTC timestamp when the RPM plan or grant expires, or null on the default free tier.' },
+            { name: 'rpm', type: 'number', description: 'Действующий лимит запросов в минуту для аккаунта по всем моделям.' },
+            { name: 'plan', type: '"free" | "standard" | "high" | "custom"', description: 'Ключ активного тарифа RPM аккаунта.' },
+            { name: 'label', type: 'string', description: 'Человекочитаемая метка тарифа (например, "5 RPM", "30 RPM", "Custom · 120 RPM").' },
+            { name: 'source', type: '"free" | "plan" | "grant"', description: 'Источник действующего лимита: бесплатный тариф по умолчанию, купленный план или назначение администратора.' },
+            { name: 'expires_at_utc', type: 'string | null', description: 'Метка времени ISO 8601 UTC окончания плана или назначения RPM или null на бесплатном тарифе по умолчанию.' },
           ]}
         />
       </Section>
 
-      <Section title="Available RPM plans">
+      <Section title="Доступные тарифы RPM">
         <p>
-          Chat, responses, messages, and decisions share one rolling 60-second budget per account. Extra keys do not multiply it.
+          Chat, responses, messages и decisions делят один скользящий 60-секундный бюджет на аккаунт. Дополнительные ключи его не увеличивают.
         </p>
 
         <div className="ref-table-wrap">
           <table className="ref-table">
             <thead>
               <tr>
-                <th>Plan</th>
-                <th>Ceiling</th>
-                <th>Price</th>
-                <th>How to get it</th>
+                <th>Тариф</th>
+                <th>Лимит</th>
+                <th>Цена</th>
+                <th>Как получить</th>
               </tr>
             </thead>
             <tbody>
               {rpmPlans.map((plan) => (
                 <tr key={plan.key}>
                   <td>
-                    <strong>{plan.custom ? 'Custom' : plan.label}</strong>
+                    <strong>{plan.custom ? 'Индивидуальный' : plan.label}</strong>
                   </td>
                   <td>
-                    <strong className="ref-figure">{plan.custom ? 'Agreed' : `${plan.rpm} RPM`}</strong> per account
+                    <strong className="ref-figure">{plan.custom ? 'По договорённости' : `${plan.rpm} RPM`}</strong> на аккаунт
                   </td>
-                  <td>{plan.custom ? 'Quoted in support' : plan.priceCents <= 0 ? 'Free' : money(plan.priceCents)}</td>
+                  <td>{plan.custom ? 'По запросу в поддержку' : plan.priceCents <= 0 ? 'Бесплатно' : money(plan.priceCents)}</td>
                   <td>
                     {plan.custom ? (
-                      supportUrl ? <a href={supportUrl}>Write support</a> : 'Write support'
+                      supportUrl ? <a href={supportUrl}>Написать в поддержку</a> : 'Написать в поддержку'
                     ) : plan.priceCents <= 0 ? (
-                      'Included on every account'
+                      'Включено в каждый аккаунт'
                     ) : (
-                      <Link to="/rpm">Upgrade on the RPM page</Link>
+                      <Link to="/rpm">Повысить на странице RPM</Link>
                     )}
                   </td>
                 </tr>
@@ -472,20 +472,20 @@ export function DevRpmPage() {
           </table>
         </div>
 
-        <h3>Rate-limit headers</h3>
-        <p>Every gateway response includes these headers, and <code className="ref-inline">429</code> responses add <code className="ref-inline">Retry-After</code>:</p>
+        <h3>Заголовки лимитов</h3>
+        <p>Каждый ответ шлюза содержит эти заголовки, а ответы <code className="ref-inline">429</code> добавляют <code className="ref-inline">Retry-After</code>:</p>
         <ul>
           <li>
-            <code>X-RateLimit-Limit</code> — the ceiling that applied (your account plan).
+            <code>X-RateLimit-Limit</code> — действовавший лимит (тариф аккаунта).
           </li>
           <li>
-            <code>X-RateLimit-Remaining</code> — calls left in the current window.
+            <code>X-RateLimit-Remaining</code> — сколько вызовов осталось в текущем окне.
           </li>
           <li>
-            <code>X-RateLimit-Reset</code> — unix seconds when the window rolls.
+            <code>X-RateLimit-Reset</code> — время сброса окна в unix-секундах.
           </li>
           <li>
-            <code>Retry-After</code> — seconds to wait before the next attempt, present on 429.
+            <code>Retry-After</code> — сколько секунд ждать до следующей попытки; приходит в ответах 429.
           </li>
         </ul>
       </Section>
@@ -498,39 +498,39 @@ export function DevErrorsPage() {
     <div className="ref-page">
       <PageHeader
         eyebrow="Начало"
-        title="Errors"
-        lead="Failures keep the envelope of the route family you called: OpenAI-shaped on chat, responses, and decisions, Anthropic-shaped on messages."
+        title="Ошибки"
+        lead="Ошибки сохраняют формат семейства маршрутов: формат OpenAI для chat, responses и decisions, формат Anthropic для messages."
       />
 
-      <Section title="Status codes you will actually see">
+      <Section title="Коды статуса, которые вы встретите">
         <div className="ref-status">
           <div>
             <strong>401</strong>
-            <span>No secret, or the secret is revoked or unknown.</span>
+            <span>Ключ не передан, отозван или неизвестен.</span>
           </div>
           <div>
             <strong>402</strong>
-            <span>The wallet or the key cap cannot cover the hold, or the subscription remainder is too small for a zero-price model. Add dollars, buy subscription tokens, lower max output, or wait for open holds to settle.</span>
+            <span>Кошелёк или лимит ключа не покрывает удержание, либо остатка подписки мало для модели с нулевой ценой. Пополните баланс, купите токены подписки, уменьшите max output или дождитесь закрытия удержаний.</span>
           </div>
           <div>
             <strong>400</strong>
-            <span>The JSON is missing a required field or calls a model on the wrong route (for example calling a Jev Group Decision model on /v1/chat/completions instead of /v1/decisions).</span>
+            <span>В JSON не хватает обязательного поля или модель вызывается не по тому маршруту (например, decision-модель Jev Group вызывается на /v1/chat/completions вместо /v1/decisions).</span>
           </div>
           <div>
             <strong>429</strong>
-            <span>This account already used its requests-per-minute budget. Check <Link to="/docs/rpm">GET /v1/rpm</Link>.</span>
+            <span>Аккаунт уже израсходовал лимит запросов в минуту. Проверьте <Link to="/docs/rpm">GET /v1/rpm</Link>.</span>
           </div>
           <div>
             <strong>502 / 503</strong>
-            <span>The provider side failed. Retry with backoff; a failed call returns its hold.</span>
+            <span>Сбой на стороне провайдера. Повторите с задержкой; при ошибке удержание возвращается.</span>
           </div>
         </div>
       </Section>
 
-      <Section title="Error body (OpenAI-style)">
+      <Section title="Тело ошибки (в стиле OpenAI)">
         <CodeBlock
           language="json"
-          title="Example"
+          title="Пример"
           code={`{
   "error": {
     "message": "Missing API key (Bearer or x-api-key)",
@@ -602,8 +602,8 @@ export function DevModelsOverviewPage() {
       const isJev = model.provider === 'Jev Group' || /jev-|drex|subq|decision/i.test(model.id)
       const output = model.outputDollarsPer1M !== undefined ? Number(model.outputDollarsPer1M) : isJev ? 0 : input
       return free
-        ? `${model.id.padEnd(28)} free  ${model.provider} · ${model.name}`
-        : `${model.id.padEnd(28)} $${fmt(input)} in / $${fmt(output)} out  ${model.provider} · ${model.name}`
+        ? `${model.id.padEnd(28)} бесплатно  ${model.provider} · ${model.name}`
+        : `${model.id.padEnd(28)} $${fmt(input)} ввод / $${fmt(output)} вывод  ${model.provider} · ${model.name}`
     })
   }, [models])
 
@@ -619,45 +619,45 @@ export function DevModelsOverviewPage() {
               const isJev = m.provider === 'Jev Group' || /jev-|drex|subq|decision/i.test(m.id)
               const output = m.outputDollarsPer1M !== undefined ? Number(m.outputDollarsPer1M) : isJev ? 0 : input
               return free
-                ? `- ${m.id}: free (${m.name})`
-                : `- ${m.id}: $${fmt(input)} input / $${fmt(output)} output per 1M (${m.name})`
+                ? `- ${m.id}: бесплатно (${m.name})`
+                : `- ${m.id}: $${fmt(input)} ввод / $${fmt(output)} вывод за 1 млн (${m.name})`
             })
             .join('\n')
-        : '- (fetch live table from this page or GET /api/public/models)'
-    return `You are helping me pick an ${siteName()} model.
+        : '- (получите актуальную таблицу с этой страницы или GET /api/public/models)'
+    return `Ты помогаешь мне выбрать модель ${siteName()}.
 Base URL: ${API_BASE()}
-Auth: Authorization: Bearer sk-…
-Billing: prepaid USD wallet for priced models. Zero-price (free/*) models draw subscription tokens, not the wallet.
+Авторизация: Authorization: Bearer sk-…
+Оплата: предоплатный USD-кошелёк для платных моделей. Модели с нулевой ценой (free/*) расходуют токены подписки, а не кошелёк.
 
-Current retail prices (live):
+Текущие розничные цены (актуальные):
 ${table}
 
-Task: recommend a model for [describe workload], estimate cost for ~N input + M output tokens, and give a ready curl example.`
+Задача: порекомендуй модель для [опишите задачу], оцени стоимость для ~N входных + M выходных токенов и дай готовый пример curl.`
   }, [models])
 
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Models"
-        title="Model APIs"
-        lead="Chat Completions, Responses, Messages, and Decisions sit on one base URL. The model id in the body decides which family you reach."
+        eyebrow="Модели"
+        title="API моделей"
+        lead="Chat Completions, Responses, Messages и Decisions работают через один base URL. Семейство определяется id модели в теле запроса."
       />
 
-      <Callout title="Live throughput" tone="info">
-        Every account starts at <strong>{limits.rpmFree} RPM</strong>. Paid RPM plans raise that same account ceiling — currently <strong>{(limits.plans ?? []).filter((plan) => !plan.custom && plan.priceCents > 0).map((plan) => `${plan.rpm} RPM`).join(' or ') || `${limits.rpmSubscription} RPM`}</strong>. <Link to="/rpm">Raise RPM</Link> · <Link to="/docs/errors">Plans and headers</Link>
+      <Callout title="Текущая пропускная способность" tone="info">
+        Каждый аккаунт начинает с <strong>{limits.rpmFree} RPM</strong>. Платные тарифы повышают этот же лимит аккаунта — сейчас это <strong>{(limits.plans ?? []).filter((plan) => !plan.custom && plan.priceCents > 0).map((plan) => `${plan.rpm} RPM`).join(' или ') || `${limits.rpmSubscription} RPM`}</strong>. <Link to="/rpm">Повысить RPM</Link> · <Link to="/docs/errors">Тарифы и заголовки</Link>
       </Callout>
 
-      <Section title="Endpoints">
+      <Section title="Эндпоинты">
         <div className="ref-tiles">
           <Link className="ref-tile" to="/docs/models/chat">
             <em>POST</em>
             <strong>/v1/chat/completions</strong>
-            <span>Cursor, OpenCode, OpenAI SDK, most agents</span>
+            <span>Cursor, OpenCode, OpenAI SDK и большинство агентов</span>
           </Link>
           <Link className="ref-tile" to="/docs/models/responses">
             <em>POST</em>
             <strong>/v1/responses</strong>
-            <span>Codex and OpenAI Responses clients</span>
+            <span>Codex и клиенты OpenAI Responses</span>
           </Link>
           <Link className="ref-tile" to="/docs/models/messages">
             <em>POST</em>
@@ -667,63 +667,63 @@ Task: recommend a model for [describe workload], estimate cost for ~N input + M 
           <Link className="ref-tile" to="/docs/models/decisions">
             <em>POST</em>
             <strong>/v1/decisions</strong>
-            <span>Jev Group typed classification, moderation &amp; scoring</span>
+            <span>Типизированная классификация, модерация и оценка Jev Group</span>
           </Link>
           <Link className="ref-tile" to="/docs/models/connect">
-            <em>Setup</em>
+            <em>Настройка</em>
             <strong>IDE &amp; SDK</strong>
-            <span>Base URL + key wiring for popular clients</span>
+            <span>Base URL и ключ для популярных клиентов</span>
           </Link>
         </div>
       </Section>
 
-      <Section title="How billing works">
+      <Section title="Как работает оплата">
         <p>
-          Priced models bill your USD wallet directly using their published input and output rates per 1M tokens:
+          Платные модели списывают средства напрямую с USD-кошелька по опубликованным ставкам за 1 млн токенов на ввод и вывод:
         </p>
         <CodeBlock
           code={`cost_usd = (input_tokens / 1_000_000) * input_price_per_1M
          + (output_tokens / 1_000_000) * output_price_per_1M`}
         />
         <p>
-          Free models (<code className="ref-inline">free/*</code>) never charge your USD wallet — they deduct <code className="ref-inline">input_tokens + output_tokens</code> from your active subscription token pool or daily free allowance.
-          Jev Group Decision models (<code className="ref-inline">/v1/decisions</code>) charge only for input tokens (<code className="ref-inline">$0.00</code> output token cost).
+          Бесплатные модели (<code className="ref-inline">free/*</code>) не списывают средства с USD-кошелька — они вычитают <code className="ref-inline">input_tokens + output_tokens</code> из пула токенов активной подписки или дневного бесплатного лимита.
+          Decision-модели Jev Group (<code className="ref-inline">/v1/decisions</code>) тарифицируют только входные токены (стоимость выходных — <code className="ref-inline">$0.00</code>).
         </p>
       </Section>
 
-      <Section title="List models">
+      <Section title="Список моделей">
         <EndpointBadge method="GET" path="/v1/models" />
         <CodeBlock
           code={`curl ${API_BASE()}/models \\
   -H "${AUTH_HEADER}"`}
         />
         <p>
-          Authenticated catalog. Public live prices (no key) are also on{' '}
-          <code className="ref-inline">GET /api/public/models</code> and the table below.
+          Каталог с аутентификацией. Публичные актуальные цены (без ключа) также доступны в{' '}
+          <code className="ref-inline">GET /api/public/models</code> и таблице ниже.
         </p>
       </Section>
 
-      <Section title="Live model prices">
+      <Section title="Актуальные цены моделей">
         <p>
-          Retail $/1M updates with the catalog. Paste this page or the table into an assistant so it can recommend models
-          and estimate spend for your workload.
+          Розничные цены за 1 млн токенов обновляются вместе с каталогом. Вставьте эту страницу или таблицу в ассистента, чтобы он рекомендовал модели
+          и оценивал расходы для вашей задачи.
         </p>
         {!loaded ? (
-          <p className="ref-muted">Loading live prices…</p>
+          <p className="ref-muted">Загружаем актуальные цены…</p>
         ) : models.length === 0 ? (
-          <p className="ref-muted">Catalog unavailable right now — try again shortly or open the dashboard Models page.</p>
+          <p className="ref-muted">Каталог сейчас недоступен — попробуйте позже или откройте раздел «Модели» в кабинете.</p>
         ) : (
           <>
             <div className="ref-table-wrap">
               <table className="ref-table">
                 <thead>
                   <tr>
-                    <th>Model id</th>
-                    <th>Provider</th>
-                    <th>Name</th>
-                    <th>Context</th>
-                    <th>Input / 1M</th>
-                    <th>Output / 1M</th>
+                    <th>ID модели</th>
+                    <th>Провайдер</th>
+                    <th>Название</th>
+                    <th>Контекст</th>
+                    <th>Ввод / 1 млн</th>
+                    <th>Вывод / 1 млн</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -759,19 +759,19 @@ Task: recommend a model for [describe workload], estimate cost for ~N input + M 
               </table>
             </div>
             <CodeBlock
-              title="Copy-paste for agents (text)"
+              title="Для вставки агентам (текст)"
               language="text"
-              code={[`# ${siteName()} live model prices (${models.length} models)`, ...priceLines].join('\n')}
+              code={[`# Актуальные цены моделей ${siteName()} (${models.length})`, ...priceLines].join('\n')}
             />
-            <CodeBlock title="Example prompt to give your AI" language="text" code={aiPromptExample} />
+            <CodeBlock title="Пример промпта для вашего AI" language="text" code={aiPromptExample} />
             <CodeBlock
-              title="Fetch live JSON"
+              title="Получить актуальный JSON"
               code={`curl https://${SITE_HOST()}/api/public/models`}
             />
           </>
         )}
         <p className="ref-muted">
-          Wallet spend is prepaid. A priced model bills input and output at the dollars-per-million figure above. A free row does not debit the wallet; it draws subscription tokens, visible on GET /v1/balance.
+          Списание с кошелька предоплатное. Платная модель тарифицирует ввод и вывод по указанной выше цене за миллион токенов. Бесплатная строка не списывает средства с кошелька, а расходует токены подписки, видимые в GET /v1/balance.
         </p>
       </Section>
     </div>
@@ -783,7 +783,7 @@ const chatBodyRows: ParamRow[] = [
     name: 'model',
     type: 'string',
     required: true,
-    description: 'Catalog id from GET /v1/models (for example free/glm-5.3-flash). Slash and dash forms of the same id both resolve.',
+    description: 'ID из каталога GET /v1/models (например, free/glm-5.3-flash). Одна и та же модель доступна и со слэшем, и с дефисом.',
   },
   {
     name: 'messages',
@@ -791,8 +791,8 @@ const chatBodyRows: ParamRow[] = [
     required: true,
     description: (
       <>
-        Chat messages. Each item: <code>role</code> (<code>system</code> | <code>user</code> | <code>assistant</code> |
-        …) and <code>content</code> (string or content parts).
+        Сообщения чата. Каждый элемент: <code>role</code> (<code>system</code> | <code>user</code> | <code>assistant</code> |
+        …) и <code>content</code> (строка или части контента).
       </>
     ),
   },
@@ -800,27 +800,27 @@ const chatBodyRows: ParamRow[] = [
     name: 'stream',
     type: 'boolean',
     default: 'false',
-    description: 'When true, the body is an OpenAI-style server-sent event stream instead of one JSON object.',
+    description: 'При true ответ — поток server-sent events в стиле OpenAI вместо одного JSON-объекта.',
   },
   {
     name: 'temperature',
     type: 'number',
-    description: 'Sampling temperature. Ignored when the selected model does not expose it.',
+    description: 'Температура сэмплирования. Игнорируется, если выбранная модель её не поддерживает.',
   },
   {
     name: 'max_tokens',
     type: 'integer',
-    description: 'Cap on generated tokens. This value is part of the pre-call hold, so a huge cap can fail with 402 even if the final reply would have been short.',
+    description: 'Лимит сгенерированных токенов. Он входит в предварительное удержание, поэтому слишком большой лимит может дать 402, даже если ответ оказался бы коротким.',
   },
   {
     name: 'tools / tool_choice',
     type: 'object | array',
-    description: 'Function tools in the OpenAI shape, forwarded when that model can call them.',
+    description: 'Функции-инструменты в формате OpenAI; передаются, если модель умеет их вызывать.',
   },
   {
     name: 'reasoning_effort',
     type: 'string',
-    description: 'Thinking depth for models that expose it: "low", "medium", or "high".',
+    description: 'Глубина размышлений для моделей, где она поддерживается: "low", "medium" или "high".',
   },
 ]
 
@@ -829,24 +829,24 @@ const decisionTypeSafeRows: ParamRow[] = [
     name: 'model',
     type: 'string',
     required: true,
-    description: 'Jev Group model ID: jev-1.13, drex-v2.0, subq-snap-preview, gpt-6-luna-decisions, or free/jev-1.13.',
+    description: 'ID модели Jev Group: jev-1.13, drex-v2.0, subq-snap-preview, gpt-6-luna-decisions или free/jev-1.13.',
   },
   {
     name: 'state',
     type: 'string | object | array',
     required: true,
-    description: 'The text or structured data payload to evaluate.',
+    description: 'Текст или структурированные данные для оценки.',
   },
   {
     name: 'questions',
     type: 'Record<string, DecisionQuestion>',
     required: true,
-    description: 'Named map of typed questions (noul, choice, or score) to evaluate in a single pass.',
+    description: 'Именованная карта типизированных вопросов (noul, choice или score) для оценки за один проход.',
   },
   {
     name: 'images',
     type: 'array<DecisionImage>',
-    description: 'Up to 4 inline base64 images ({ mediaType: "image/png" | "image/jpeg" | "image/webp", base64: "..." }) for vision decision models such as subq-snap-preview and gpt-6-luna-decisions.',
+    description: 'До 4 встроенных base64-изображений ({ mediaType: "image/png" | "image/jpeg" | "image/webp", base64: "..." }) для vision decision-моделей, например subq-snap-preview и gpt-6-luna-decisions.',
   },
 ]
 
@@ -855,19 +855,19 @@ const decisionOpenAiRows: ParamRow[] = [
     name: 'model',
     type: 'string',
     required: true,
-    description: 'Jev Group model ID: jev-1.13, drex-v2.0, subq-snap-preview, gpt-6-luna-decisions, or free/jev-1.13.',
+    description: 'ID модели Jev Group: jev-1.13, drex-v2.0, subq-snap-preview, gpt-6-luna-decisions или free/jev-1.13.',
   },
   {
     name: 'input',
     type: 'string | array<Message>',
     required: true,
-    description: 'Text string or array of user messages containing input_text and input_image blocks.',
+    description: 'Текстовая строка или массив пользовательских сообщений с блоками input_text и input_image.',
   },
   {
     name: 'questions',
     type: 'array<Question>',
     required: true,
-    description: 'List of 1 to 100 typed questions using predicate, choice, or score.',
+    description: 'Список от 1 до 100 типизированных вопросов с типами predicate, choice или score.',
   },
 ]
 
@@ -875,35 +875,35 @@ export function DevModelsDecisionsPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Models · Jev Group"
-        title="Decisions API"
-        lead="Ask specialized Jev Group decision models typed questions about text or images and receive calibrated probabilities, confidence scores, and structured classifications in ~300ms."
+        eyebrow="Модели · Jev Group"
+        title="API решений (Decisions)"
+        lead="Задавайте специализированным decision-моделям Jev Group типизированные вопросы о тексте или изображениях и получайте калиброванные вероятности, оценку уверенности и структурированную классификацию примерно за 300 мс."
       />
       <EndpointBadge method="POST" path="/v1/decisions" />
 
-      <Section title="Available Jev Group models">
+      <Section title="Доступные модели Jev Group">
         <p>
-          Decision models return calibrated probabilities across your defined answer space in a single non-streaming pass, billing only for input tokens ($0.00 output token cost). Free decision models (<code className="ref-inline">free/jev-1.13</code>) draw from your subscription or daily free allowance and also use <code className="ref-inline">POST /v1/decisions</code>.
+          Decision-модели за один проход без стриминга возвращают калиброванные вероятности по заданному пространству ответов и тарифицируют только входные токены (стоимость вывода — $0.00). Бесплатные decision-модели (<code className="ref-inline">free/jev-1.13</code>) расходуют подписку или дневной бесплатный лимит и также используют <code className="ref-inline">POST /v1/decisions</code>.
         </p>
         <div className="ref-table-wrap">
           <table className="ref-table">
             <thead>
               <tr>
-                <th>Model ID</th>
-                <th>Group</th>
-                <th>Name</th>
-                <th>Modalities</th>
-                <th>Context</th>
-                <th>Input / 1M</th>
-                <th>Output / 1M</th>
+                <th>ID модели</th>
+                <th>Группа</th>
+                <th>Название</th>
+                <th>Модальности</th>
+                <th>Контекст</th>
+                <th>Ввод / 1 млн</th>
+                <th>Вывод / 1 млн</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>free/jev-1.13</code></td>
-                <td>Free</td>
+                <td>Бесплатно</td>
                 <td>Jev 1.13</td>
-                <td>Text → Decision</td>
+                <td>Текст → решение</td>
                 <td>64K</td>
                 <td><strong>free</strong></td>
                 <td><strong>free</strong></td>
@@ -912,7 +912,7 @@ export function DevModelsDecisionsPage() {
                 <td><code>drex-v2.0</code></td>
                 <td>Jev Group</td>
                 <td>Drex 2.0</td>
-                <td>Text → Decision</td>
+                <td>Текст → решение</td>
                 <td>131K</td>
                 <td><strong>$0.040</strong></td>
                 <td><strong>$0.00</strong></td>
@@ -921,7 +921,7 @@ export function DevModelsDecisionsPage() {
                 <td><code>jev-1.13</code></td>
                 <td>Jev Group</td>
                 <td>Jev 1.13</td>
-                <td>Text → Decision</td>
+                <td>Текст → решение</td>
                 <td>64K</td>
                 <td><strong>$0.042</strong></td>
                 <td><strong>$0.00</strong></td>
@@ -930,7 +930,7 @@ export function DevModelsDecisionsPage() {
                 <td><code>subq-snap-preview</code></td>
                 <td>Jev Group</td>
                 <td>SubQ Snap (Preview)</td>
-                <td>Text + Vision → Decision</td>
+                <td>Текст + изображение → решение</td>
                 <td>313K</td>
                 <td><strong>$0.050</strong></td>
                 <td><strong>$0.00</strong></td>
@@ -939,7 +939,7 @@ export function DevModelsDecisionsPage() {
                 <td><code>gpt-6-luna-decisions</code></td>
                 <td>Jev Group</td>
                 <td>GPT-6 Luna (Decisions)</td>
-                <td>Text + Vision → Decision</td>
+                <td>Текст + изображение → решение</td>
                 <td>1M</td>
                 <td><strong>$0.100</strong></td>
                 <td><strong>$0.00</strong></td>
@@ -947,25 +947,25 @@ export function DevModelsDecisionsPage() {
             </tbody>
           </table>
         </div>
-        <Callout title="Dedicated endpoint" tone="info">
+        <Callout title="Отдельный эндпоинт" tone="info">
           <p>
-            Decision models only accept <code className="ref-inline">POST /v1/decisions</code>. Calling a decision model on <code className="ref-inline">/v1/chat/completions</code>, <code className="ref-inline">/v1/responses</code>, or <code className="ref-inline">/v1/messages</code> returns a <code className="ref-inline">400 invalid_request_error</code>.
+            Decision-модели принимают только <code className="ref-inline">POST /v1/decisions</code>. Вызов decision-модели на <code className="ref-inline">/v1/chat/completions</code>, <code className="ref-inline">/v1/responses</code> или <code className="ref-inline">/v1/messages</code> вернёт <code className="ref-inline">400 invalid_request_error</code>.
           </p>
         </Callout>
       </Section>
 
-      <Section title="Shape 1: TypeSafe / SubQ format (state + questions map)">
+      <Section title="Формат 1: TypeSafe / SubQ (state + карта questions)">
         <p>
-          Pass content in <code className="ref-inline">state</code> and a dictionary of named questions in <code className="ref-inline">questions</code>. Supported question types:
+          Передайте содержимое в <code className="ref-inline">state</code>, а словарь именованных вопросов — в <code className="ref-inline">questions</code>. Поддерживаемые типы вопросов:
         </p>
         <ul>
-          <li><strong>noul</strong> — Binary yes/no predicate returning a probability from 0.0 to 1.0.</li>
-          <li><strong>choice</strong> — Multi-class selection requiring a <code className="ref-inline">criteria</code> object mapping each option key to its description.</li>
-          <li><strong>score</strong> — Ordered grading scale requiring a <code className="ref-inline">criteria</code> array of at least 2 ordered level labels.</li>
+          <li><strong>noul</strong> — бинарный предикат «да/нет», возвращает вероятность от 0.0 до 1.0.</li>
+          <li><strong>choice</strong> — выбор из нескольких классов; требует объект <code className="ref-inline">criteria</code>, сопоставляющий ключ варианта с его описанием.</li>
+          <li><strong>score</strong> — упорядоченная шкала оценки; требует массив <code className="ref-inline">criteria</code> минимум из 2 упорядоченных меток уровней.</li>
         </ul>
         <ParamTable rows={decisionTypeSafeRows} />
         <CodeBlock
-          title="TypeSafe / SubQ shape request"
+          title="Запрос в формате TypeSafe / SubQ"
           code={`curl ${API_BASE()}/decisions \\
   -H "${AUTH_HEADER}" \\
   -H "Content-Type: application/json" \\
@@ -995,7 +995,7 @@ export function DevModelsDecisionsPage() {
   }'`}
         />
         <CodeBlock
-          title="Response (200 OK)"
+          title="Ответ (200 OK)"
           language="json"
           code={`{
   "object": "decision",
@@ -1044,13 +1044,13 @@ export function DevModelsDecisionsPage() {
         />
       </Section>
 
-      <Section title="Shape 2: OpenAI Decisions SDK format (input + questions list)">
+      <Section title="Формат 2: OpenAI Decisions SDK (input + список questions)">
         <p>
-          Compatible with <code className="ref-inline">client.decisions.create</code> in OpenAI-style SDKs. Pass <code className="ref-inline">input</code> and an array of <code className="ref-inline">questions</code> (<code className="ref-inline">predicate</code>, <code className="ref-inline">choice</code>, or <code className="ref-inline">score</code>).
+          Совместимо с <code className="ref-inline">client.decisions.create</code> в SDK в стиле OpenAI. Передайте <code className="ref-inline">input</code> и массив <code className="ref-inline">questions</code> (<code className="ref-inline">predicate</code>, <code className="ref-inline">choice</code> или <code className="ref-inline">score</code>).
         </p>
         <ParamTable rows={decisionOpenAiRows} />
         <CodeBlock
-          title="OpenAI Decisions shape request"
+          title="Запрос в формате OpenAI Decisions"
           code={`curl ${API_BASE()}/decisions \\
   -H "${AUTH_HEADER}" \\
   -H "Content-Type: application/json" \\
@@ -1088,12 +1088,12 @@ export function DevModelsDecisionsPage() {
         />
       </Section>
 
-      <Section title="Vision decisions (SubQ Snap & GPT-6 Luna)">
+      <Section title="Vision-решения (SubQ Snap и GPT-6 Luna)">
         <p>
-          Attach up to 4 inline base64 images (<code className="ref-inline">image/png</code>, <code className="ref-inline">image/jpeg</code>, or <code className="ref-inline">image/webp</code>) to classify screenshots, receipts, UI states, or moderation targets.
+          Приложите до 4 встроенных base64-изображений (<code className="ref-inline">image/png</code>, <code className="ref-inline">image/jpeg</code> или <code className="ref-inline">image/webp</code>), чтобы классифицировать скриншоты, чеки, состояния интерфейса или объекты модерации.
         </p>
         <CodeBlock
-          title="Image + state decision example"
+          title="Пример decision с изображением и state"
           code={`curl ${API_BASE()}/decisions \\
   -H "${AUTH_HEADER}" \\
   -H "Content-Type: application/json" \\
@@ -1123,22 +1123,22 @@ export function DevModelsChatPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Models"
+        eyebrow="Модели"
         title="Chat Completions"
-        lead={`The OpenAI chat path. Point an SDK, Cursor, or OpenCode at the ${siteName()} base URL and keep the request body you already send.`}
+        lead={`OpenAI-совместимый путь чата. Направьте SDK, Cursor или OpenCode на base URL ${siteName()} и оставьте привычное тело запроса.`}
       />
       <EndpointBadge method="POST" path="/v1/chat/completions" />
 
-      <Section title="Request body">
+      <Section title="Тело запроса">
         <ParamTable rows={chatBodyRows} />
-        <Callout title="Extra fields" tone="ok">
+        <Callout title="Дополнительные поля" tone="ok">
           <p>
-            Undocumented OpenAI keys are passed through when the upstream accepts them. Prefer the fields in this table if the client has to stay portable.
+            Недокументированные ключи OpenAI передаются, если их принимает провайдер. Для переносимости используйте поля из этой таблицы.
           </p>
         </Callout>
       </Section>
 
-      <Section title="Example">
+      <Section title="Пример">
         <CodeBlock
           code={`curl ${API_BASE()}/chat/completions \\
   -H "${AUTH_HEADER}" \\
@@ -1172,35 +1172,35 @@ print(r.choices[0].message.content)`}
         />
       </Section>
 
-      <Section title="Thinking">
+      <Section title="Рассуждения модели">
         <p>
-          Models that reason expose the effort knob and return the thought text beside the final answer. Reasoning units are billed as output, not as a separate meter.
+          Модели с рассуждениями поддерживают параметр усилия и возвращают текст размышлений рядом с итоговым ответом. Токены рассуждений тарифицируются как вывод, отдельного счётчика нет.
         </p>
         <div className="ref-tiles" style={{ marginBottom: 20 }}>
           <div className="ref-tile">
-            <em>Parameter</em>
+            <em>Параметр</em>
             <strong><code>reasoning_effort</code></strong>
             <span>
-              Body field. <code>"low"</code>, <code>"medium"</code>, or <code>"high"</code> changes how long the model thinks before it answers.
+              Поле тела запроса. <code>"low"</code>, <code>"medium"</code> или <code>"high"</code> задаёт, сколько модель размышляет перед ответом.
             </span>
           </div>
           <div className="ref-tile">
-            <em>Streaming</em>
+            <em>Стриминг</em>
             <strong><code>reasoning_content</code></strong>
             <span>
-              With <code>stream: true</code>, thoughts arrive live on <code>delta.reasoning_content</code>.
+              При <code>stream: true</code> размышления приходят в потоке в <code>delta.reasoning_content</code>.
             </span>
           </div>
           <div className="ref-tile">
-            <em>Non-Streaming</em>
+            <em>Без стриминга</em>
             <strong><code>message.reasoning_content</code></strong>
             <span>
-              A non-streaming reply puts the full thought trace on <code>message.reasoning_content</code>, next to <code>content</code>.
+              Ответ без стриминга содержит полный текст размышлений в <code>message.reasoning_content</code> рядом с <code>content</code>.
             </span>
           </div>
         </div>
         <CodeBlock
-          title="Reasoning request example"
+          title="Пример запроса с рассуждениями"
           code={`curl ${API_BASE()}/chat/completions \\
   -H "${AUTH_HEADER}" \\
   -H "Content-Type: application/json" \\
@@ -1214,72 +1214,72 @@ print(r.choices[0].message.content)`}
         />
       </Section>
 
-      <Section title="What each family accepts">
+      <Section title="Что поддерживает каждое семейство">
         <p>
-          A snapshot of input types and tool support. The catalog is the source of truth if a row changes.
+          Сводка по типам входа и поддержке инструментов. Если строка устарела, ориентируйтесь на каталог.
         </p>
         <div className="ref-table-wrap" style={{ marginBottom: 24 }}>
           <table>
             <thead>
               <tr>
-                <th style={{ width: '18%' }}>Model Family</th>
-                <th style={{ width: '22%' }}>Examples</th>
-                <th style={{ width: '18%' }}>Input Modalities</th>
-                <th style={{ width: '26%' }}>Reasoning / Thinking</th>
-                <th style={{ width: '16%' }}>Tools</th>
+                <th style={{ width: '18%' }}>Семейство</th>
+                <th style={{ width: '22%' }}>Примеры</th>
+                <th style={{ width: '18%' }}>Входные модальности</th>
+                <th style={{ width: '26%' }}>Рассуждения</th>
+                <th style={{ width: '16%' }}>Инструменты</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>DeepSeek V4</strong></td>
                 <td><code>deepseek-v4-flash</code><br /><code>deepseek-v4-pro</code></td>
-                <td>Text</td>
-                <td>Supported (<code>reasoning_effort</code>)</td>
-                <td>Yes</td>
+                <td>Текст</td>
+                <td>Поддерживается (<code>reasoning_effort</code>)</td>
+                <td>Да</td>
               </tr>
               <tr>
                 <td><strong>Gemini 3.8 / 3.1</strong></td>
                 <td><code>gemini-3.8-flash</code><br /><code>gemini-3.1-pro</code></td>
-                <td>Text, Images (<code>image_url</code>)</td>
-                <td>Configurable</td>
-                <td>Yes</td>
+                <td>Текст, изображения (<code>image_url</code>)</td>
+                <td>Настраивается</td>
+                <td>Да</td>
               </tr>
               <tr>
                 <td><strong>Claude 5 / Sonnet / Opus</strong></td>
                 <td><code>claude-sonnet-5</code><br /><code>claude-opus-5</code></td>
-                <td>Text, Images (<code>image_url</code>)</td>
-                <td>Extended thinking</td>
-                <td>Yes</td>
+                <td>Текст, изображения (<code>image_url</code>)</td>
+                <td>Расширенное мышление</td>
+                <td>Да</td>
               </tr>
               <tr>
                 <td><strong>GPT-6</strong></td>
                 <td><code>gpt-6-luna</code><br /><code>gpt-6-astra</code><br /><code>gpt-6.1-sol</code></td>
-                <td>OpenAI GPT-6 frontier models.</td>
-                <td>Built-in</td>
-                <td>Yes</td>
+                <td>Флагманские модели OpenAI GPT-6.</td>
+                <td>Встроено</td>
+                <td>Да</td>
               </tr>
               <tr>
                 <td><strong>GLM 5.3</strong></td>
                 <td><code>glm-5.3-flash</code><br /><code>glm-5.3</code></td>
-                <td>Text</td>
-                <td>Always on (<code>reasoning_content</code>)</td>
-                <td>Yes</td>
+                <td>Текст</td>
+                <td>Всегда включено (<code>reasoning_content</code>)</td>
+                <td>Да</td>
               </tr>
               <tr>
                 <td><strong>Grok 4.6</strong></td>
                 <td><code>grok-4.6</code></td>
-                <td>Text</td>
-                <td>Supported</td>
-                <td>Yes</td>
+                <td>Текст</td>
+                <td>Поддерживается</td>
+                <td>Да</td>
               </tr>
             </tbody>
           </table>
         </div>
       </Section>
 
-      <Section title="Images">
+      <Section title="Изображения">
         <p>
-          When the catalog model accepts images, send <code className="ref-inline">content</code> as parts instead of a string:
+          Если модель из каталога принимает изображения, передавайте <code className="ref-inline">content</code> частями вместо строки:
         </p>
         <CodeBlock
           code={`curl ${API_BASE()}/chat/completions \\
@@ -1300,10 +1300,10 @@ print(r.choices[0].message.content)`}
         />
       </Section>
 
-      <Section title="What comes back">
+      <Section title="Что возвращается">
         <p>
-          The body matches OpenAI chat: read <code className="ref-inline">choices[].message.content</code>.
-          <code className="ref-inline">usage</code> reports prompt and completion totals. The wallet debit is the catalog dollar rate applied to those totals.
+          Тело ответа совпадает с OpenAI chat: читайте <code className="ref-inline">choices[].message.content</code>.
+          <code className="ref-inline">usage</code> содержит итоги по промпту и ответу. Списание с кошелька — долларовая ставка из каталога, применённая к этим итогам.
         </p>
       </Section>
     </div>
@@ -1315,24 +1315,24 @@ const responsesRows: ParamRow[] = [
     name: 'model',
     type: 'string',
     required: true,
-    description: 'Catalog id. Codex should use the same id you set in config.toml.',
+    description: 'ID из каталога. Codex должен использовать тот же id, что указан в config.toml.',
   },
   {
     name: 'input',
     type: 'string | array',
     required: true,
-    description: 'The turn to run. A string is enough; structured input items are accepted when the client sends them.',
+    description: 'Ход для выполнения. Достаточно строки; структурированные элементы входа принимаются, если клиент их отправляет.',
   },
   {
     name: 'stream',
     type: 'boolean',
     default: 'false',
-    description: 'Set true when the client reads a Responses event stream.',
+    description: 'Установите true, если клиент читает поток событий Responses.',
   },
   {
     name: 'instructions',
     type: 'string',
-    description: 'Standing instructions for this run, separate from the user input.',
+    description: 'Постоянные инструкции для этого запуска, отдельно от пользовательского ввода.',
   },
 ]
 
@@ -1340,17 +1340,17 @@ export function DevModelsResponsesPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Models"
+        eyebrow="Модели"
         title="Responses"
-        lead="The OpenAI Responses path. Codex reaches it when wire_api is responses. Other Responses clients can call it directly."
+        lead="Путь OpenAI Responses. Codex обращается к нему при wire_api = responses. Другие клиенты Responses могут вызывать его напрямую."
       />
       <EndpointBadge method="POST" path="/v1/responses" />
 
-      <Section title="Request body">
+      <Section title="Тело запроса">
         <ParamTable rows={responsesRows} />
       </Section>
 
-      <Section title="Example">
+      <Section title="Пример">
         <CodeBlock
           code={`curl ${API_BASE()}/responses \\
   -H "${AUTH_HEADER}" \\
@@ -1364,8 +1364,8 @@ export function DevModelsResponsesPage() {
 
       <Section title="Codex">
         <p>
-          The filled-in version is on <Link to="/docs/models/connect">IDE and SDK setup</Link> and in dashboard{' '}
-          <a href="/setup">Setup</a>.
+          Готовый вариант — в разделе <Link to="/docs/models/connect">Настройка IDE и SDK</Link> и в кабинете{' '}
+          <a href="/setup">Настройка</a>.
         </p>
         <CodeBlock
           language="toml"
@@ -1389,30 +1389,30 @@ const messagesRows: ParamRow[] = [
     name: 'model',
     type: 'string',
     required: true,
-    description: 'Any catalog id. Claude Code maps its opus / sonnet / haiku slots onto the ids you set in settings.',
+    description: 'Любой id из каталога. Claude Code подставляет свои слоты opus / sonnet / haiku из настроек.',
   },
   {
     name: 'messages',
     type: 'array<object>',
     required: true,
-    description: 'Turns in the Anthropic shape: role plus a string or content blocks.',
+    description: 'Ходы в формате Anthropic: роль и строка либо блоки контента.',
   },
   {
     name: 'max_tokens',
     type: 'integer',
     required: true,
-    description: 'Anthropic requires this cap. It also sizes the pre-call hold on priced models.',
+    description: 'Anthropic требует этот лимит. Он также определяет размер предварительного удержания для платных моделей.',
   },
   {
     name: 'system',
     type: 'string | array',
-    description: 'System prompt, as a string or as Anthropic text blocks.',
+    description: 'Системный промпт: строка или текстовые блоки Anthropic.',
   },
   {
     name: 'stream',
     type: 'boolean',
     default: 'false',
-    description: 'When true, the reply is an Anthropic event stream.',
+    description: 'При true ответ приходит потоком событий Anthropic.',
   },
 ]
 
@@ -1420,9 +1420,9 @@ export function DevModelsMessagesPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Models"
+        eyebrow="Модели"
         title="Messages"
-        lead="Anthropic Messages shape for Claude Code and any client that already speaks /v1/messages."
+        lead="Формат Anthropic Messages для Claude Code и любого клиента, который уже умеет /v1/messages."
       />
       <EndpointBadge method="POST" path="/v1/messages" />
 
@@ -1434,15 +1434,15 @@ anthropic-version: 2023-06-01
 Content-Type: application/json`}
         />
         <p>
-          Claude Code appends <code className="ref-inline">/v1/messages</code> itself, so its base URL is the origin without <code className="ref-inline">/v1</code>. Bearer works if you are not using that client.
+          Claude Code сам добавляет <code className="ref-inline">/v1/messages</code>, поэтому его base URL — origin без <code className="ref-inline">/v1</code>. Bearer работает, если вы не используете этот клиент.
         </p>
       </Section>
 
-      <Section title="Request body">
+      <Section title="Тело запроса">
         <ParamTable rows={messagesRows} />
       </Section>
 
-      <Section title="Example">
+      <Section title="Пример">
         <CodeBlock
           code={`curl ${API_BASE()}/messages \\
   -H "x-api-key: sk-…" \\
@@ -1463,12 +1463,12 @@ export function DevModelsConnectPage() {
   return (
     <div className="ref-page">
       <PageHeader
-        eyebrow="Models"
-        title="Wire a client"
-        lead="The shortest config for each client. Signed-in setup in the dashboard pastes your real secret into these same files."
+        eyebrow="Модели"
+        title="Подключение клиентов"
+        lead="Минимальная конфигурация для каждого клиента. Мастер в кабинете после входа подставит ваш реальный секрет в эти же файлы."
       />
 
-      <Section title="Values every client needs">
+      <Section title="Что нужно каждому клиенту">
         <div className="ref-status">
           <div>
             <strong>Base URL</strong>
@@ -1477,15 +1477,15 @@ export function DevModelsConnectPage() {
             </span>
           </div>
           <div>
-            <strong>API key</strong>
+            <strong>API-ключ</strong>
             <span>
-              <code className="ref-inline">sk-…</code> from the dashboard
+              <code className="ref-inline">sk-…</code> из кабинета
             </span>
           </div>
           <div>
-            <strong>Model id</strong>
+            <strong>ID модели</strong>
             <span>
-              Copy from <a href="/models">Models & Pricing</a>
+              Скопируйте из <a href="/models">Модели и тарифы</a>
             </span>
           </div>
         </div>
@@ -1494,17 +1494,17 @@ export function DevModelsConnectPage() {
       <Section title="Kimi Code CLI">
         <p style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <img src="/brand/moonshot.png" alt="" width={28} height={28} style={{ borderRadius: 6 }} />
-          Kimi Code CLI uses {siteName()} as an OpenAI-style provider. Install the CLI, then either run the script or drop the file below in place.
+          Kimi Code CLI использует {siteName()} как провайдера в стиле OpenAI. Установите CLI, затем выполните скрипт или вручную положите файл ниже.
         </p>
         <p>
-          macOS and Linux store it at <code className="ref-inline">~/.kimi-code/config.toml</code>. Windows uses{' '}
-          <code className="ref-inline">%USERPROFILE%\.kimi-code\config.toml</code>. The script copies the previous file to{' '}
-          <code className="ref-inline">config.toml.{brandSlug()}.bak</code> before it writes.
+          В macOS и Linux он лежит в <code className="ref-inline">~/.kimi-code/config.toml</code>. В Windows используется{' '}
+          <code className="ref-inline">%USERPROFILE%\.kimi-code\config.toml</code>. Скрипт копирует предыдущий файл в{' '}
+          <code className="ref-inline">config.toml.{brandSlug()}.bak</code> перед записью.
         </p>
-        <p>Models written into the file:</p>
+        <p>Модели, записываемые в файл:</p>
         <ul>
           <li><code className="ref-inline">free/kimi-k3</code></li>
-          <li><code className="ref-inline">free/kimi-k3</code> (default)</li>
+          <li><code className="ref-inline">free/kimi-k3</code> (по умолчанию)</li>
           <li><code className="ref-inline">gpt-6-sol</code></li>
           <li><code className="ref-inline">claude-opus-5.5</code></li>
           <li><code className="ref-inline">grok-4.7</code></li>
@@ -1512,7 +1512,7 @@ export function DevModelsConnectPage() {
 
         <CodeBlock
           language="bash"
-          title="macOS and Linux"
+          title="macOS и Linux"
           code={`bash <(curl -fsSL "https://${SITE_HOST()}/i?tool=kimi") <YOUR_API_KEY>`}
         />
         <CodeBlock
@@ -1522,7 +1522,7 @@ export function DevModelsConnectPage() {
         />
         <CodeBlock
           language="toml"
-          title="Manual config.toml — same file on every OS"
+          title="Ручной config.toml — один файл для всех ОС"
           code={`default_model = "${brandSlug()}/free/kimi-k3"
 
 [providers.${brandSlug()}]
@@ -1555,39 +1555,39 @@ max_context_size = 500000
 capabilities = ["tool_use", "thinking"]`}
         />
         <p>
-          Check it with <code className="ref-inline">kimi doctor</code>, then{' '}
-          <code className="ref-inline">kimi -p "Reply with the single word pong" -m {brandSlug()}/gpt-6-sol</code>. Switch models with <code className="ref-inline">-m {brandSlug()}/claude-opus-5.5</code>, <code className="ref-inline">{brandSlug()}/grok-4.7</code>, or <code className="ref-inline">{brandSlug()}/free/kimi-k3</code>.
+          Проверьте командой <code className="ref-inline">kimi doctor</code>, затем{' '}
+          <code className="ref-inline">kimi -p "Reply with the single word pong" -m {brandSlug()}/gpt-6-sol</code>. Переключайте модели через <code className="ref-inline">-m {brandSlug()}/claude-opus-5.5</code>, <code className="ref-inline">{brandSlug()}/grok-4.7</code> или <code className="ref-inline">{brandSlug()}/free/kimi-k3</code>.
         </p>
       </Section>
 
       <Section title="Cursor">
         <ol className="ref-steps">
-          <li>Open Settings, then Models, and turn on <strong>Override OpenAI Base URL</strong>.</li>
-          <li>Set that URL to <code className="ref-inline">{API_BASE()}</code>.</li>
-          <li>Put the {siteName()} secret in <strong>OpenAI API Key</strong>.</li>
-          <li>Add a catalog id such as <code className="ref-inline">free/glm-5.3-flash</code> and press Verify.</li>
+          <li>Откройте Settings → Models и включите <strong>Override OpenAI Base URL</strong>.</li>
+          <li>Укажите в этом поле <code className="ref-inline">{API_BASE()}</code>.</li>
+          <li>Вставьте секрет {siteName()} в <strong>OpenAI API Key</strong>.</li>
+          <li>Добавьте id из каталога, например <code className="ref-inline">free/glm-5.3-flash</code>, и нажмите Verify.</li>
         </ol>
       </Section>
 
       <Section title="OpenCode">
         <p>
-          One shell command writes the global file. You can also create it by hand if you would rather not run a remote script.
+          Одна команда оболочки записывает глобальный файл. Можно создать его вручную, если не хотите запускать удалённый скрипт.
         </p>
 
         <CodeBlock
           language="bash"
-          title="macOS / Linux: one-line setup"
+          title="macOS / Linux: установка одной строкой"
           code={`bash <(curl -fsSL "https://${SITE_HOST()}/i?tool=opencode") <YOUR_API_KEY>`}
         />
 
         <CodeBlock
           language="powershell"
-          title="Windows: one-line setup (PowerShell)"
+          title="Windows: установка одной строкой (PowerShell)"
           code={`$env:API_KEY="<YOUR_API_KEY>"; irm "https://${SITE_HOST()}/i?os=windows&tool=opencode" | iex`}
         />
 
         <p style={{ marginTop: '12px' }}>
-          <strong>Where the file lives:</strong>
+          <strong>Где лежит файл:</strong>
         </p>
         <ul>
           <li>
@@ -1597,7 +1597,7 @@ capabilities = ["tool_use", "thinking"]`}
             <strong>macOS / Linux:</strong> <code className="ref-inline">~/.config/opencode/opencode.json</code>
           </li>
           <li>
-            <strong>Per-project (any OS):</strong> <code className="ref-inline">./opencode.json</code> in your project root
+            <strong>В проекте (любая ОС):</strong> <code className="ref-inline">./opencode.json</code> в корне проекта
           </li>
         </ul>
 
@@ -1627,31 +1627,31 @@ capabilities = ["tool_use", "thinking"]`}
 
       <Section title="Hermes">
         <p>
-          Hermes speaks Chat Completions. Quit it fully before editing files, or the background gateway keeps the old endpoint.
+          Hermes работает через Chat Completions. Полностью закройте его перед правкой файлов, иначе фоновый шлюз сохранит старый эндпоинт.
         </p>
 
         <CodeBlock
           language="bash"
-          title="macOS / Linux: one-line setup"
+          title="macOS / Linux: установка одной строкой"
           code={`bash <(curl -fsSL "https://${SITE_HOST()}/i?tool=hermes") <YOUR_API_KEY>`}
         />
 
         <CodeBlock
           language="powershell"
-          title="Windows: one-line setup (PowerShell)"
+          title="Windows: установка одной строкой (PowerShell)"
           code={`$env:API_KEY="<YOUR_API_KEY>"; irm "https://${SITE_HOST()}/i?os=windows&tool=hermes" | iex`}
         />
 
         <p style={{ marginTop: '12px' }}>
-          <strong>By hand:</strong>
+          <strong>Вручную:</strong>
         </p>
         <ol className="ref-steps">
-          <li>Quit Hermes (Quit or Cmd+Q). Closing the window leaves the gateway running.</li>
+          <li>Завершите Hermes (Quit или Cmd+Q). Закрытие окна оставляет шлюз запущенным.</li>
           <li>
-            Open <code className="ref-inline">~/.hermes</code> (Windows: <code className="ref-inline">%USERPROFILE%\.hermes</code>).
+            Откройте <code className="ref-inline">~/.hermes</code> (Windows: <code className="ref-inline">%USERPROFILE%\.hermes</code>).
           </li>
           <li>
-            Replace <code className="ref-inline">config.yaml</code>:
+            Замените <code className="ref-inline">config.yaml</code>:
           </li>
         </ol>
 
@@ -1677,7 +1677,7 @@ model:
 
         <ol className="ref-steps">
           <li>
-            Replace <code className="ref-inline">.env</code>. Both lines are required — without <code className="ref-inline">OPENAI_BASE_URL</code> Hermes still calls OpenAI.
+            Замените <code className="ref-inline">.env</code>. Нужны обе строки — без <code className="ref-inline">OPENAI_BASE_URL</code> Hermes всё равно обращается к OpenAI.
           </li>
         </ol>
 
@@ -1690,10 +1690,10 @@ OPENAI_BASE_URL=${API_BASE()}`}
 
         <ol className="ref-steps">
           <li>
-            Delete <code className="ref-inline">auth.json</code> if it is there. It caches the old endpoint and blocks the new <code className="ref-inline">.env</code>.
+            Удалите <code className="ref-inline">auth.json</code>, если он есть. Он кэширует старый эндпоинт и мешает новому <code className="ref-inline">.env</code>.
           </li>
           <li>
-            Launch Hermes again. The first message should hit {siteName()}.
+            Запустите Hermes снова. Первое сообщение должно уйти в {siteName()}.
           </li>
         </ol>
       </Section>
@@ -1701,12 +1701,12 @@ OPENAI_BASE_URL=${API_BASE()}`}
       <Section title="Codex">
         <CodeBlock
           language="bash"
-          title="macOS / Linux: one-line setup"
+          title="macOS / Linux: установка одной строкой"
           code={`bash <(curl -fsSL "https://${SITE_HOST()}/i?tool=codex") <YOUR_API_KEY>`}
         />
         <CodeBlock
           language="powershell"
-          title="Windows: one-line setup (PowerShell)"
+          title="Windows: установка одной строкой (PowerShell)"
           code={`$env:API_KEY="<YOUR_API_KEY>"; irm "https://${SITE_HOST()}/i?os=windows&tool=codex" | iex`}
         />
         <CodeBlock
@@ -1733,16 +1733,16 @@ requires_openai_auth = true`}
 
       <Section title="Claude Code">
         <p>
-          Do not put <code className="ref-inline">/v1</code> in <code className="ref-inline">ANTHROPIC_BASE_URL</code>. Claude Code adds <code className="ref-inline">/v1/messages</code> on its own, and a doubled prefix 404s.
+          Не добавляйте <code className="ref-inline">/v1</code> в <code className="ref-inline">ANTHROPIC_BASE_URL</code>. Claude Code сам добавляет <code className="ref-inline">/v1/messages</code>, и удвоенный префикс даёт 404.
         </p>
         <CodeBlock
           language="bash"
-          title="macOS / Linux: one-line setup"
+          title="macOS / Linux: установка одной строкой"
           code={`bash <(curl -fsSL "https://${SITE_HOST()}/i?tool=claude") <YOUR_API_KEY>`}
         />
         <CodeBlock
           language="powershell"
-          title="Windows: one-line setup (PowerShell)"
+          title="Windows: установка одной строкой (PowerShell)"
           code={`$env:API_KEY="<YOUR_API_KEY>"; irm "https://${SITE_HOST()}/i?os=windows&tool=claude" | iex`}
         />
         <CodeBlock
@@ -1761,9 +1761,9 @@ requires_openai_auth = true`}
         />
       </Section>
 
-      <Callout title="Prefer the wizard once you are signed in" tone="info">
+      <Callout title="После входа лучше использовать мастер" tone="info">
         <p>
-          <a href="/setup">Setup</a> writes the same files with the secret already filled from your newest active key.
+          <a href="/setup">Настройка</a> записывает те же файлы, подставляя секрет вашего самого свежего активного ключа.
         </p>
       </Callout>
     </div>

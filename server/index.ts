@@ -1,4 +1,4 @@
-import 'dotenv/config'
+﻿import 'dotenv/config'
 import Fastify from 'fastify'
 import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
@@ -7,9 +7,11 @@ import { registerSecurityHeaders } from './securityHeaders.js'
 import { startReservationExpiryJob } from './tokenReservations.js'
 import { startOpsMonitor } from './opsMonitor.js'
 import { startModelStatusPoller } from './modelStatusPoller.js'
+import { startTelegramBot } from './telegramAuth.js'
 
 import { startProviderBalanceSyncJob } from './providerKeys.js'
 import { startPaymentInvoiceExpiryJob } from './paymentExpiry.js'
+import { startTgpaySyncJob } from './tgpay.js'
 import './seed.js'
 import { importCatalogFiles } from './catalogImport.js'
 import { sanitizeErrorMessage } from './upstreamFallback.js'
@@ -272,8 +274,10 @@ startReservationExpiryJob()
 startOpsMonitor()
 startModelStatusPoller()
 startProviderBalanceSyncJob()
+startTelegramBot()
 
 startPaymentInvoiceExpiryJob()
+startTgpaySyncJob()
 
 try {
   const { startActivityLogMaintenance } = await import('./userActivityLog.js')

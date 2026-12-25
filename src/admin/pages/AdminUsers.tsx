@@ -119,7 +119,7 @@ export function AdminUsers() {
             <SearchField value={query} onChange={setQuery} placeholder="Search users or promo code…" />
             <button className="btn btn-primary" type="button" onClick={() => setCreateOpen(true)}>
               <IconPlus size={15} />
-              Create user
+              Создать пользователя
             </button>
           </>
         }
@@ -137,7 +137,7 @@ export function AdminUsers() {
             action={
               users.length === 0 ? (
                 <button className="btn btn-primary btn-sm" type="button" onClick={() => setCreateOpen(true)}>
-                  Create user
+                  Создать пользователя
                 </button>
               ) : undefined
             }
@@ -272,7 +272,7 @@ export function AdminUsers() {
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Create user"
+        title="Создать пользователя"
         description="Email and optional starting USD balance."
         footer={
           <>
@@ -285,7 +285,7 @@ export function AdminUsers() {
               disabled={busy || !email.trim()}
               onClick={() => void createUser()}
             >
-              Create user
+              Создать пользователя
             </button>
           </>
         }
@@ -302,7 +302,7 @@ export function AdminUsers() {
             />
           </div>
           <div className="field">
-            <label htmlFor="user-balance">Initial balance (USD)</label>
+            <label htmlFor="user-balance">Начальный баланс (USD)</label>
             <input
               id="user-balance"
               className="input"

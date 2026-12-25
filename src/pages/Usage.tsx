@@ -71,7 +71,7 @@ export function Usage({ embedded = false }: { embedded?: boolean } = {}) {
       {embedded ? null : (
         <div className="page-header usage-header-cockpit">
           <div>
-            <h1>Usage &amp; Telemetry</h1>
+            <h1>Использование и телеметрия</h1>
           </div>
           <div className="usage-header-actions">
             <button
@@ -94,38 +94,38 @@ export function Usage({ embedded = false }: { embedded?: boolean } = {}) {
       <section className="usage-metrics-grid" aria-label="Usage overview metrics">
         <div className="card usage-metric-card">
           <div className="usage-metric-head">
-            <span className="usage-metric-label">Total Requests</span>
+            <span className="usage-metric-label">Всего запросов</span>
             <span className="usage-metric-dot" aria-hidden="true" />
           </div>
           <strong className="usage-metric-value">{metrics.totalEvents.toLocaleString()}</strong>
-          <span className="usage-metric-sub">Recorded in gateway</span>
+          <span className="usage-metric-sub">Зафиксировано шлюзом</span>
         </div>
 
         <div className="card usage-metric-card">
           <div className="usage-metric-head">
-            <span className="usage-metric-label">Success Rate</span>
+            <span className="usage-metric-label">Доля успешных</span>
             <span className="usage-metric-badge is-good">200 OK</span>
           </div>
           <strong className="usage-metric-value">{metrics.successRate}%</strong>
-          <span className="usage-metric-sub">Across logged calls</span>
+          <span className="usage-metric-sub">По всем записанным вызовам</span>
         </div>
 
         <div className="card usage-metric-card">
           <div className="usage-metric-head">
-            <span className="usage-metric-label">Token Volume</span>
-            <span className="usage-metric-badge">Throughput</span>
+            <span className="usage-metric-label">Объём токенов</span>
+            <span className="usage-metric-badge">Пропускная способность</span>
           </div>
           <strong className="usage-metric-value">{formatFullTokenCount(metrics.totalTokens)}</strong>
-          <span className="usage-metric-sub">Prompt + completion</span>
+          <span className="usage-metric-sub">Запрос + ответ</span>
         </div>
 
         <div className="card usage-metric-card">
           <div className="usage-metric-head">
-            <span className="usage-metric-label">Average Latency</span>
+            <span className="usage-metric-label">Средняя задержка</span>
             <span className="usage-metric-badge">TTFT</span>
           </div>
           <strong className="usage-metric-value">{formatLatencySec(metrics.avgLatencyMs)}</strong>
-          <span className="usage-metric-sub">Time to first token</span>
+          <span className="usage-metric-sub">Время до первого токена</span>
         </div>
       </section>
 
@@ -134,7 +134,7 @@ export function Usage({ embedded = false }: { embedded?: boolean } = {}) {
         {loading && !data ? (
           <div className="usage-empty">
             <div className="usage-loader-spin" aria-hidden="true" />
-            <p>Streaming telemetry records…</p>
+            <p>Загружаем записи телеметрии…</p>
           </div>
         ) : !data || data.events.length === 0 ? (
           <div className="usage-empty">
@@ -144,8 +144,8 @@ export function Usage({ embedded = false }: { embedded?: boolean } = {}) {
                 <path d="M12 6v6l4 2" />
               </svg>
             </div>
-            <strong>No requests recorded yet</strong>
-            <p>API requests sent via your keys will appear in this telemetry stream with model, latency, and token metrics.</p>
+            <strong>Запросов пока нет</strong>
+            <p>Запросы через ваши ключи появятся здесь с моделью, задержкой и токенами.</p>
           </div>
         ) : (
           <>
@@ -153,10 +153,10 @@ export function Usage({ embedded = false }: { embedded?: boolean } = {}) {
             <table className="usage-table">
               <thead>
                 <tr>
-                  <th>Timestamp</th>
-                  <th>Model / Provider</th>
-                  <th>Token Usage</th>
-                  <th>Cost / Billed</th>
+                  <th>Время</th>
+                  <th>Модель / провайдер</th>
+                  <th>Токены</th>
+                  <th>Стоимость / списано</th>
                   <th>TTFT</th>
                   <th>Status</th>
                 </tr>

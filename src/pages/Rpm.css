@@ -14,14 +14,14 @@
   gap: 2px;
   padding: 10px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(47, 107, 255, 0.28);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   background: #ffffff}
 
 .rpm-current span {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .rpm-current strong {
   font-size: 20px;
@@ -34,7 +34,7 @@
 .rpm-card-until {
   margin: -4px 0 12px;
   font-size: 13px;
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .rpm-grid {
   display: grid;
@@ -50,17 +50,17 @@
   border-radius: 18px;
   border: 1px solid rgba(148, 163, 184, 0.16);
   background:
-    radial-gradient(280px 120px at 0% 0%, rgba(47, 107, 255, 0.12), transparent 60%),
+    radial-gradient(280px 120px at 0% 0%, rgba(0, 0, 0, 0.12), transparent 60%),
     linear-gradient(165deg, #ffffff, #ffffff);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.098)}
 
 .rpm-card.is-active {
-  border-color: rgba(47, 107, 255, 0.55);
-  box-shadow: 0 0 0 1px rgba(47, 107, 255, 0.25), 0 16px 36px rgba(15, 23, 42, 0.112)}
+  border-color: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 16px 36px rgba(15, 23, 42, 0.112)}
 
 .rpm-card.is-custom {
   background:
-    radial-gradient(280px 120px at 100% 0%, rgba(74, 123, 245, 0.16), transparent 62%),
+    radial-gradient(280px 120px at 100% 0%, rgba(0, 0, 0, 0.16), transparent 62%),
     linear-gradient(165deg, #ffffff, #ffffff)}
 
 .rpm-card-top {
@@ -74,7 +74,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .rpm-pill {
   font-size: 11px;
@@ -133,9 +133,9 @@
   border-radius: 20px;
   border: 1px solid rgba(148, 163, 184, 0.18);
   background:
-    radial-gradient(320px 160px at 50% 0%, rgba(47, 107, 255, 0.14), transparent 70%),
+    radial-gradient(320px 160px at 50% 0%, rgba(0, 0, 0, 0.14), transparent 70%),
     linear-gradient(165deg, #ffffff, #ffffff);
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.175), 0 0 0 1px rgba(47, 107, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.175), 0 0 0 1px rgba(0, 0, 0, 0.1);
   padding: 24px 22px;
   display: flex;
   flex-direction: column;
@@ -192,17 +192,17 @@
   transition: all 0.18s ease}
 
 .rpm-method-btn:hover:not(:disabled) {
-  border-color: rgba(47, 107, 255, 0.4);
-  background: rgba(47, 107, 255, 0.05)}
+  border-color: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.05)}
 
 .rpm-method-btn:disabled {
   cursor: not-allowed;
   opacity: 0.55}
 
 .rpm-method-btn.is-active {
-  border-color: #2f6bff;
-  background: rgba(47, 107, 255, 0.12);
-  box-shadow: 0 0 0 1px #2f6bff, 0 8px 20px rgba(47, 107, 255, 0.15);
+  border-color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 1px #1f1f1f, 0 8px 20px rgba(0, 0, 0, 0.15);
   color: #111827}
 
 .rpm-method-top {
@@ -222,7 +222,7 @@
 .rpm-method-price {
   font-size: 17px;
   font-weight: 700;
-  color: #2f6bff;
+  color: #1f1f1f;
   letter-spacing: -0.02em}
 
 .rpm-method-note {

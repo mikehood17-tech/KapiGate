@@ -56,10 +56,10 @@ export function AdminDashboard() {
     <div className="admin-page">
       <AdminPageHeader
         title="Дашборд"
-        description="Users, spend, keys and request health."
+        description="Пользователи, расходы, ключи и доступность запросов."
         actions={
           <Link className="btn btn-primary" to="/admin/users">
-            Manage users
+            Пользователи
           </Link>
         }
       />
@@ -72,7 +72,7 @@ export function AdminDashboard() {
             <span>Баланс APInex</span>
           </div>
           <strong className="provider-balance">{balanceUsdFormatted}</strong>
-          <small>{apinexKey ? 'Available USD wallet' : 'No key configured'}</small>
+          <small>{apinexKey ? 'Available USD wallet' : 'Ключ не настроен'}</small>
           <div style={{ marginTop: 12 }}>
             <a
               href="https://apinex.bond/billing"
@@ -81,7 +81,7 @@ export function AdminDashboard() {
               className="btn btn-primary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
-              Top Up ↗
+              Пополнить ↗
             </a>
           </div>
         </article>
@@ -92,7 +92,7 @@ export function AdminDashboard() {
             <span>Баланс подписки</span>
           </div>
           <strong className="provider-balance">{subTokensFormatted}</strong>
-          <small>{apinexKey?.subscriptionPlan ? apinexKey.subscriptionPlan : 'Tokens remaining'}</small>
+          <small>{apinexKey?.subscriptionPlan ? apinexKey.subscriptionPlan : 'Осталось токенов'}</small>
           <div style={{ marginTop: 12 }}>
             <a
               href="https://apinex.bond/subscriptions"
@@ -101,7 +101,7 @@ export function AdminDashboard() {
               className="btn btn-primary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
-              Subscriptions ↗
+              Подписки ↗
             </a>
           </div>
         </article>
@@ -112,7 +112,7 @@ export function AdminDashboard() {
             <span>RPM</span>
           </div>
           <strong className="provider-balance">{rpmValue} RPM</strong>
-          <small>{`Rate limit (${rpmPlan})`}</small>
+          <small>{`Лимит запросов (${rpmPlan})`}</small>
           <div style={{ marginTop: 12 }}>
             <a
               href="https://apinex.bond/rpm"
@@ -121,7 +121,7 @@ export function AdminDashboard() {
               className="btn btn-primary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
-              Increase RPM ↗
+              Увеличить RPM ↗
             </a>
           </div>
         </article>
@@ -176,8 +176,8 @@ export function AdminDashboard() {
             <SpendChart
               tone="admin"
               points={data.usage}
-              emptyTitle="No usage yet"
-              emptyDescription="Token usage will appear here after the gateway starts recording traffic."
+              emptyTitle="Данных об использовании пока нет"
+              emptyDescription="Статистика по токенам появится здесь, когда шлюз начнёт записывать трафик."
             />
           </div>
         </article>

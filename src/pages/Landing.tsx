@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
 import { PROVIDER_ORDER } from '../../shared/providers'
 import { officialPriceForModel } from '../../shared/officialPrices'
-import { providerSlug } from '../lib/providerStyle'
 
 import { ProviderIcon } from '../components/ProviderIcon'
 import { userApi } from '../auth/userApi'
@@ -10,6 +8,7 @@ import { captureReferralFromUrl } from '../auth/referral'
 import { useSiteLinks } from '../lib/siteLinks'
 import { apiOrigin } from '../lib/brand'
 import { BrandName } from '../components/BrandName'
+import { API_SNIPPET, CONNECT_STEPS, LANDING_CATALOG, LANDING_FAQ } from './landingContent'
 import './Landing.css'
 
 type PublicModel = {
@@ -21,6 +20,16 @@ type PublicModel = {
   dollarsPer1M: number
   inputDollarsPer1M?: number
   outputDollarsPer1M?: number
+}
+
+type PublicPlan = {
+  key: string
+  label: string
+  days: number
+  kind: 'custom' | 'unlimited'
+  tokenLimit: number | null
+  priceUsd: number
+  isFeatured?: boolean
 }
 
 const LANDING_PROVIDERS = PROVIDER_ORDER.filter((name) => name !== 'Free')
@@ -49,12 +58,28 @@ function cheaperTimes(official: number, ours: number) {
   return times >= 10 ? Math.round(times) : Math.round(times * 10) / 10
 }
 
-function GatewayControlDeck({ models }: { models: PublicModel[] }) {
+function modelRate(model: PublicModel) {
+  const input = Number(model.inputDollarsPer1M ?? model.dollarsPer1M) || 0
+  const output = Number(model.outputDollarsPer1M ?? model.dollarsPer1M) || input
+  return { input, output }
+}
+
+function officialRate(model: PublicModel) {
+  const own = modelRate(model)
+  const official = officialPriceForModel(model.id)
+  if (official && official.inputPer1M > 0) {
+    return { input: official.inputPer1M, output: official.outputPer1M > 0 ? official.outputPer1M : official.inputPer1M }
+  }
+  return { input: own.input * 3, output: own.output * 3 }
+}
+
+function ControlPanel({ models, online }: { models: PublicModel[]; online: boolean }) {
   const [modelOpen, setModelOpen] = useState(false)
   const [modelSearch, setModelSearch] = useState('')
   const modelPickRef = useRef<HTMLDivElement>(null)
+  const [modelId, setModelId] = useState('claude-opus-5.5')
+  const [millions, setMillions] = useState(10)
 
-  // Paid models only (strictly NO Free models)
   const options = useMemo(
     () =>
       models.filter(
@@ -65,10 +90,8 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
       ),
     [models],
   )
-  const [modelId, setModelId] = useState('claude-opus-5.5')
-  const [millions, setMillions] = useState(10)
+  const list = options.length > 0 ? options : FALLBACK_PAID_MODELS
   const filteredOptions = useMemo(() => {
-    const list = options.length > 0 ? options : FALLBACK_PAID_MODELS
     const q = modelSearch.trim().toLowerCase()
     if (!q) return list
     return list.filter(
@@ -77,238 +100,240 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
         m.id.toLowerCase().includes(q) ||
         m.provider.toLowerCase().includes(q),
     )
-  }, [options, modelSearch])
+  }, [list, modelSearch])
 
-  const selected = options.find((model) => model.id === modelId) ?? FALLBACK_PAID_MODELS.find((m) => m.id === modelId) ?? options[0] ?? FALLBACK_PAID_MODELS[0]
-
-  useEffect(() => {
-    const list = options.length > 0 ? options : FALLBACK_PAID_MODELS
-    if (!selected && list[0]) setModelId(list[0].id)
-  }, [options, selected])
+  const selected = list.find((model) => model.id === modelId) ?? list[0]
 
   useEffect(() => {
     if (!modelOpen) return
-    function handleOutside(event: Event) {
+    function handleOutside(event: MouseEvent) {
       if (modelPickRef.current && !modelPickRef.current.contains(event.target as Node)) {
         setModelOpen(false)
         setModelSearch('')
       }
     }
-    document.addEventListener('pointerdown', handleOutside)
     document.addEventListener('mousedown', handleOutside)
-    document.addEventListener('touchstart', handleOutside)
-    return () => {
-      document.removeEventListener('pointerdown', handleOutside)
-      document.removeEventListener('mousedown', handleOutside)
-      document.removeEventListener('touchstart', handleOutside)
-    }
+    return () => document.removeEventListener('mousedown', handleOutside)
   }, [modelOpen])
 
-  const official = selected ? officialPriceForModel(selected.id) : null
-  const selectedInput = selected ? Number(selected.inputDollarsPer1M ?? selected.dollarsPer1M) || 0 : 0
-  const selectedOutput = selected ? Number(selected.outputDollarsPer1M ?? selected.dollarsPer1M) || selectedInput : 0
-  const oursInput = selectedInput * millions
-  const oursOutput = selectedOutput * millions
-  const oursTotal = (oursInput + oursOutput) / 2
-  const officialInput = official
-    ? official.inputPer1M * millions
-    : oursTotal * 1.5
-  const officialOutput = official
-    ? official.outputPer1M * millions
-    : oursTotal * 3.5
-  const officialAvg = (officialInput + officialOutput) / 2
-  const savingsMult = cheaperTimes(officialAvg, oursTotal)
-  const savingsPercent = officialAvg > 0 && oursTotal < officialAvg
-    ? Math.round(((officialAvg - oursTotal) / officialAvg) * 100)
-    : 0
+  const own = modelRate(selected)
+  const official = officialRate(selected)
+  const oursTotal = (own.input + own.output) * millions / 2
+  const officialTotal = (official.input + official.output) * millions / 2
+  const savingsMult = cheaperTimes(officialTotal, oursTotal)
+  const savingsPercent = officialTotal > 0 ? Math.max(0, Math.round((1 - oursTotal / officialTotal) * 100)) : 0
 
   return (
-    <div className="lp-console-card">
-      {/* Window Titlebar */}
-      <div className="lp-console-bar">
-        <div className="lp-console-dots" aria-hidden>
-          <span className="dot dot-red" />
-          <span className="dot dot-amber" />
-          <span className="dot dot-green" />
+    <article className="plate kg-console">
+      <div className="panel-head">
+        <div>
+          <div className="eyebrow">Панель управления</div>
+          <h2>AI Models</h2>
         </div>
-        <div className="lp-console-host">
-          <span className="live-pulse-dot" />
-          <span>{apiOrigin().replace(/^https?:\/\//, '')} · 99.99%</span>
-        </div>
+        <span className={`kg-badge ${online ? 'is-online' : 'is-warn'}`}>
+          <span className="led" />
+          {online ? 'Online' : 'Нестабильно'}
+        </span>
       </div>
 
-      <div className="lp-console-body">
-        {/* Controls: Custom Model Picker & Volume Slider */}
-        <div className="lp-deck-controls">
-          <div className="lp-deck-field has-model-picker" ref={modelPickRef}>
-            <label className="lp-deck-label">Модель</label>
-            <div className="lp-model-picker-wrap">
-              <button
-                type="button"
-                className="lp-model-btn"
-                onClick={() => setModelOpen((o) => !o)}
-              >
-                {selected ? (
-                  <span className="lp-model-btn-lead">
-                    <ProviderIcon provider={selected.provider} modelId={selected.id} size={18} />
-                    <span className="lp-model-btn-name">{selected.name}</span>
-                  </span>
-                ) : (
-                  <span>Выбрать модель</span>
-                )}
-                <div className="lp-model-btn-meta">
-                  {selected ? (
-                    <span className="lp-model-price-badge">
-                      ${selectedInput.toFixed(2)} / ${selectedOutput.toFixed(2)}
-                    </span>
-                  ) : null}
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`lp-chevron ${modelOpen ? 'is-open' : ''}`}>
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
+      <div className="deck-controls">
+        <div className="deck-field">
+          <label className="deck-label">Модель</label>
+          <div className="model-picker" ref={modelPickRef}>
+            <button type="button" className="model-btn" onClick={() => setModelOpen((o) => !o)}>
+              <span className="model-btn-lead">
+                <ProviderIcon provider={selected.provider} modelId={selected.id} size={18} />
+                <span className="model-btn-name">{selected.name}</span>
+              </span>
+              <span className="model-btn-meta">
+                <span className="model-price-badge">${own.input.toFixed(2)} / ${own.output.toFixed(2)}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`model-chevron ${modelOpen ? 'is-open' : ''}`}>
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+            {modelOpen && (
+              <div className="model-dropdown">
+                <div className="model-dd-head">
+                  <span>Доступные модели</span>
+                  <span className="model-count">Моделей: {filteredOptions.length}</span>
                 </div>
-              </button>
-
-              {modelOpen && (
-                <div className="lp-model-dropdown">
-                  <div className="lp-model-dropdown-head">
-                    <span>Доступные модели</span>
-                    <span className="lp-model-count">Моделей: {filteredOptions.length}</span>
-                  </div>
-                  <div className="lp-model-search-wrap">
-                    <input
-                      type="text"
-                      placeholder="Поиск модели или провайдера…"
-                      value={modelSearch}
-                      onChange={(e) => setModelSearch(e.target.value)}
-                      className="lp-model-search-input"
-                    />
-                  </div>
-                  <div className="lp-model-list">
-                    {filteredOptions.map((m) => {
-                      const isSelected = selected?.id === m.id
-                      return (
-                        <button
-                          key={m.id}
-                          type="button"
-                          className={`lp-model-item ${isSelected ? 'is-active' : ''}`}
-                          onClick={() => {
-                            setModelId(m.id)
-                            setModelOpen(false)
-                            setModelSearch('')
-                          }}
-                        >
-                          <div className="lp-model-item-lead">
-                            <span className="lp-model-icon">
-                              <ProviderIcon provider={m.provider} modelId={m.id} size={18} />
-                            </span>
-                            <div className="lp-model-item-text">
-                              <span className="lp-model-title">{m.name}</span>
-                              <code className="lp-model-code">{m.id}</code>
-                            </div>
-                          </div>
-                          <span className="lp-model-cost">
-                            ${(Number(m.inputDollarsPer1M ?? m.dollarsPer1M) || 0).toFixed(2)} / ${(Number(m.outputDollarsPer1M ?? m.dollarsPer1M) || Number(m.inputDollarsPer1M ?? m.dollarsPer1M) || 0).toFixed(2)}
+                <input
+                  type="text"
+                  className="model-search"
+                  placeholder="Поиск модели или провайдера…"
+                  value={modelSearch}
+                  onChange={(e) => setModelSearch(e.target.value)}
+                />
+                <div className="model-list">
+                  {filteredOptions.map((m) => {
+                    const rate = modelRate(m)
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        className={`model-item ${selected.id === m.id ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setModelId(m.id)
+                          setModelOpen(false)
+                          setModelSearch('')
+                        }}
+                      >
+                        <span className="model-item-lead">
+                          <ProviderIcon provider={m.provider} modelId={m.id} size={16} />
+                          <span className="model-item-text">
+                            <span className="model-item-title">{m.name}</span>
+                            <code className="model-code">{m.id}</code>
                           </span>
-                        </button>
-                      )
-                    })}
-                  </div>
+                        </span>
+                        <span className="model-cost">${rate.input.toFixed(2)} / ${rate.output.toFixed(2)}</span>
+                      </button>
+                    )
+                  })}
                 </div>
-              )}
-            </div>
-          </div>
-
-          <div className="lp-deck-field has-volume">
-            <div className="lp-deck-vol-label">
-              <span>Объём</span>
-              <strong>{millions} млн токенов</strong>
-            </div>
-            <input
-              type="range"
-              min={1}
-              max={100}
-              step={1}
-              value={millions}
-              onChange={(e) => setMillions(Number(e.target.value))}
-              className="lp-deck-slider"
-              style={{
-                background: `linear-gradient(to right, #2f6bff 0%, #5b8cff ${millions}%, rgba(15, 23, 42, 0.10) ${millions}%, rgba(15, 23, 42, 0.10) 100%)`,
-              }}
-            />
-            <div className="lp-deck-preset-pills">
-              {[5, 10, 25, 50, 100].map((v) => (
-                <button
-                  key={v}
-                  type="button"
-                  className={`lp-deck-pill ${millions === v ? 'is-active' : ''}`}
-                  onClick={() => setMillions(v)}
-                >
-                  {v}M
-                </button>
-              ))}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Pricing Comparison Duel Display */}
-        <div className="lp-comparison-duel">
-          <div className="lp-duel-card lp-duel-official">
-            <div className="lp-duel-header">
-              <span className="lp-duel-tag">Напрямую у вендора</span>
-              <small>Официальный прайс</small>
-            </div>
-            <div className="lp-duel-split-grid">
-              <div className="lp-split-box">
-                <span className="lp-split-name">Ввод</span>
-                <strong className="lp-split-num">{formatSpend(officialInput)}</strong>
-              </div>
-              <div className="lp-split-divider" />
-              <div className="lp-split-box">
-                <span className="lp-split-name">Вывод</span>
-                <strong className="lp-split-num">{formatSpend(officialOutput)}</strong>
-              </div>
-            </div>
+        <div className="deck-field">
+          <div className="deck-vol-label">
+            <span>Объём</span>
+            <strong>{millions} млн токенов</strong>
           </div>
-
-          <div className="lp-duel-card lp-duel-ours">
-            <div className="lp-duel-header">
-              <span className="lp-duel-tag is-ours">Шлюз <BrandName /></span>
-              {savingsMult ? (
-                <span className="lp-savings-badge">
-                  дешевле в {savingsMult}×
-                </span>
-              ) : null}
-            </div>
-            <div className="lp-duel-amount is-ours">
-              <strong>{formatSpend(oursTotal)}</strong>
-              {savingsPercent > 0 ? (
-                <small className="lp-percent-badge">-{savingsPercent}%</small>
-              ) : null}
-            </div>
+          <input
+            type="range"
+            min={1}
+            max={100}
+            step={1}
+            value={millions}
+            className="deck-slider"
+            style={{
+              background: `linear-gradient(to right, #1f1f1f 0%, #1f1f1f ${millions}%, #e2e4e8 ${millions}%, #e2e4e8 100%)`,
+            }}
+            onChange={(e) => setMillions(Number(e.target.value))}
+          />
+          <div className="deck-pills">
+            {[5, 10, 25, 50, 100].map((v) => (
+              <button
+                key={v}
+                type="button"
+                className={`deck-pill ${millions === v ? 'is-active' : ''}`}
+                onClick={() => setMillions(v)}
+              >
+                {v} млн
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Modern Providers Ribbon */}
-      <div className="lp-deck-providers-bar">
-        <span className="lp-deck-prov-title">Провайдеры:</span>
-        <div className="lp-deck-prov-list">
+      <div className="duel">
+        <div className="duel-card">
+          <div className="duel-head">
+            <span className="duel-tag">Напрямую у вендора</span>
+            <small>Официальный прайс</small>
+          </div>
+          <div className="duel-split">
+            <div className="duel-box">
+              <span>Ввод</span>
+              <strong>{formatSpend(official.input * millions)}</strong>
+            </div>
+            <div className="duel-divider" />
+            <div className="duel-box">
+              <span>Вывод</span>
+              <strong>{formatSpend(official.output * millions)}</strong>
+            </div>
+          </div>
+        </div>
+        <div className="duel-card is-ours">
+          <div className="duel-head">
+            <span className="duel-tag is-ours">KAPI key</span>
+            {savingsMult ? <span className="savings-badge">{savingsMult}× дешевле</span> : null}
+          </div>
+          <div className="duel-amount">
+            <strong>{formatSpend(oursTotal)}</strong>
+            {savingsPercent > 0 ? <small className="percent-badge">-{savingsPercent}%</small> : null}
+          </div>
+        </div>
+      </div>
+
+      <div className="providers-bar">
+        <span className="providers-title">Провайдеры:</span>
+        <div className="providers-list">
           {LANDING_PROVIDERS.map((name) => (
-            <span key={name} className={`lp-deck-chip lp-deck-chip-${providerSlug(name)}`}>
-              <ProviderIcon provider={name} size={15} />
+            <span key={name} className="provider-chip">
+              <ProviderIcon provider={name} size={14} />
               <span>{name}</span>
             </span>
           ))}
         </div>
       </div>
-    </div>
+    </article>
+  )
+}
+
+function CompareChart({ models }: { models: PublicModel[] }) {
+  const options = models.length > 0 ? models : FALLBACK_PAID_MODELS
+  const [modelId, setModelId] = useState(options[0]?.id ?? 'claude-opus-5.5')
+  const [volume, setVolume] = useState(25)
+  const selected = options.find((m) => m.id === modelId) ?? options[0]
+  const volumes = [1, 5, 10, 25, 50, 100]
+
+  const own = modelRate(selected)
+  const official = officialRate(selected)
+  const oursValues = volumes.map((v) => ((own.input + own.output) * v) / 2)
+  const officialValues = volumes.map((v) => ((official.input + official.output) * v) / 2)
+  const max = Math.max(...officialValues, ...oursValues, 0.0001)
+  const toPoints = (values: number[]) =>
+    values
+      .map((val, index) => `${(index / (values.length - 1)) * 700},${170 - (val / max) * 140}`)
+      .join(' ')
+  const currentIndex = volumes.reduce((best, v, i) => (Math.abs(v - volume) < Math.abs(volumes[best] - volume) ? i : best), 0)
+  const currentOurs = oursValues[currentIndex]
+  const currentOfficial = officialValues[currentIndex]
+
+  return (
+    <article className="plate kg-compare">
+      <div className="eyebrow">03 / Сравнение</div>
+      <h2>Сравните стоимость моделей</h2>
+      <div className="compare-controls">
+        <label>
+          Модель
+          <select value={selected.id} onChange={(e) => setModelId(e.target.value)}>
+            {options.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Объём, млн токенов: {volume}
+          <input type="range" min={1} max={100} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
+        </label>
+      </div>
+      <div className="chart">
+        <div className="chart-grid" aria-hidden />
+        <svg viewBox="0 0 700 180" preserveAspectRatio="none" role="img" aria-label="График стоимости: KAPI key и официальный прайс">
+          <polyline points={toPoints(officialValues)} fill="none" stroke="#9ca3af" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          <polyline points={toPoints(oursValues)} fill="none" stroke="#1f1f1f" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
+      <div className="chart-legend">
+        <span><i className="is-ours" /> KAPI key</span>
+        <span><i /> Официальный прайс</span>
+        <span className="chart-note">При {volumes[currentIndex]} млн: {formatSpend(currentOurs)} против {formatSpend(currentOfficial)}</span>
+      </div>
+    </article>
   )
 }
 
 export function Landing() {
-  const reduce = useReducedMotion()
   const [loggedIn, setLoggedIn] = useState(false)
   const [models, setModels] = useState<PublicModel[]>([])
+  const [plans, setPlans] = useState<PublicPlan[]>([])
+  const [online, setOnline] = useState(true)
   const links = useSiteLinks()
 
   useEffect(() => {
@@ -318,9 +343,7 @@ export function Landing() {
   useEffect(() => {
     userApi
       .me()
-      .then((data) => {
-        setLoggedIn(Boolean(data.user))
-      })
+      .then((data) => setLoggedIn(Boolean(data.user)))
       .catch(() => setLoggedIn(false))
 
     fetch('/api/public/models')
@@ -330,124 +353,206 @@ export function Landing() {
         setModels(Array.isArray(data.models) ? data.models : [])
       })
       .catch(() => undefined)
+
+    fetch('/api/public/subscriptions')
+      .then(async (res) => {
+        if (!res.ok) return
+        const data = (await res.json()) as { plans?: PublicPlan[] }
+        setPlans(Array.isArray(data.plans) ? data.plans : [])
+      })
+      .catch(() => undefined)
+
+    fetch('/api/public/status')
+      .then(async (res) => {
+        if (!res.ok) return
+        const data = (await res.json()) as { models?: Array<{ state?: string }> }
+        if (Array.isArray(data.models)) {
+          setOnline(!data.models.some((m) => m.state === 'outage' || m.state === 'partial'))
+        }
+      })
+      .catch(() => undefined)
   }, [])
 
+  const paidModelsCount = models.filter((m) => m.provider !== 'Free' && !m.id.startsWith('free/')).length || FALLBACK_PAID_MODELS.length
+  const tariffPlans = useMemo(() => {
+    const visible = plans.filter((plan) => plan.priceUsd > 0)
+    return (visible.length > 0 ? visible : plans).slice(0, 4)
+  }, [plans])
+
   return (
-    <div className="lp">
-      {/* Cybernetic Atmosphere */}
-      <div className="lp-atmosphere" aria-hidden>
-        <div className="lp-orb lp-orb-a" />
-        <div className="lp-orb lp-orb-b" />
-        <div className="lp-grid" />
+    <div className="kg">
+      <div className="kg-rail kg-rail-l" aria-hidden />
+      <div className="kg-rail kg-rail-r" aria-hidden />
+
+      <div className="kg-topbar">
+        <a href="/" className="kg-brand">
+          <img src="/brand/mark.png" alt="" />
+          <span><BrandName /></span>
+        </a>
+        <nav className="kg-nav" aria-label="Навигация">
+          <a href="#catalog">Каталог</a>
+          <a href="#compare">Сравнение</a>
+          <a href="#tariffs">Тарифы</a>
+          <a href="#api">API</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div className="kg-top-actions">
+          <a className="kg-top-link" href="/models">Модели</a>
+          <a className="kg-top-link" href="/docs">Документация</a>
+          <a className="kg-top-link" href="/status">Статус</a>
+          {loggedIn ? (
+            <a className="kg-btn kg-btn-dark kg-btn-sm" href="/overview">Открыть кабинет <span>↗</span></a>
+          ) : (
+            <>
+              <a className="kg-top-link" href="/login">Войти</a>
+              <a className="kg-btn kg-btn-dark kg-btn-sm" href="/register">Подключить <span>↗</span></a>
+            </>
+          )}
+        </div>
       </div>
 
-      {/* Header */}
-      <header className="lp-header">
-        <div className="lp-header-inner">
-          <a href="/" className="lp-brand" target="_blank" rel="noreferrer">
-            <img src="/brand/mark.png" alt="" />
-            <span><BrandName /></span>
-          </a>
-          <nav className="lp-nav">
-            <a href="/models" target="_blank" rel="noreferrer">Модели</a>
-            <a href="/docs" target="_blank" rel="noreferrer">Документация</a>
-            <a href="/status" target="_blank" rel="noreferrer">Статус</a>
-
-          </nav>
-          <div className="lp-header-actions">
-            <div className="lp-social" aria-label="Сообщество">
-              {links.telegram ? (
-              <a
-                className="lp-social-btn lp-social-tg"
-                href={links.telegram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Telegram"
-                title="Telegram"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
-                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212-.07-.062-.174-.041-.249-.024-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-                </svg>
-              </a>
-              ) : null}
-              {links.x ? (
-              <a
-                className="lp-social-btn lp-social-x"
-                href={links.x}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Мы в X"
-                title="X"
-              >
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden>
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
-                </svg>
-              </a>
-              ) : null}
+      <main className="kg-main">
+        <section id="home" className="kg-row kg-hero">
+          <article className="plate kg-hero-copy">
+            <div className="eyebrow"><span className="led" /> AI GATEWAY / 01</div>
+            <h1>Модели ИИ.<br />Каталог и запуск<br />через Web &amp; API</h1>
+            <p>
+              Единый API-ключ для Claude, GPT, Gemini, DeepSeek и других моделей. Подключайте модели, управляйте лимитами и оплачивайте использование из одного кабинета.
+            </p>
+            <div className="kg-stats">
+              <div><strong>{paidModelsCount}</strong><small>моделей</small></div>
+              <div><strong>3</strong><small>протокола</small></div>
+              <div><strong>1</strong><small>API-ключ</small></div>
             </div>
-            {loggedIn ? (
-              <a className="btn btn-primary" href="/overview" target="_blank" rel="noreferrer">
-                Открыть кабинет
+            <div className="kg-hero-actions">
+              <a className="kg-btn kg-btn-dark" href={loggedIn ? '/overview' : '/register'}>
+                {loggedIn ? 'Открыть кабинет' : 'Начать работу'} <span>↗</span>
               </a>
-            ) : (
-              <>
-                <a className="btn btn-ghost lp-btn-login" href="/login" target="_blank" rel="noreferrer">
-                  Войти
-                </a>
-                <a className="btn btn-primary" href="/register" target="_blank" rel="noreferrer">
-                  Регистрация
-                </a>
-              </>
-            )}
+              <a className="kg-btn kg-btn-light" href="/models">Каталог моделей</a>
+              <span className="knobs" aria-hidden><i /><i /><i /></span>
+            </div>
+            <div className="kg-host-line">
+              <span className="led" />
+              <span>{apiOrigin().replace(/^https?:\/\//, '')} · 99.99%</span>
+              {links.telegram ? <a href={links.telegram} target="_blank" rel="noreferrer">Telegram</a> : null}
+            </div>
+          </article>
+          <ControlPanel models={models} online={online} />
+        </section>
+
+        <section id="connect" className="kg-row kg-connect">
+          <article className="plate kg-section-intro">
+            <div className="eyebrow">01 / Подключение</div>
+            <h2>Подключение и запуск</h2>
+            <p>Разверните шлюз и подключите upstream-ключ. Подробная установка — в документации.</p>
+            <div className="kg-inline-links">
+              <a href="/docs">Документация ↗</a>
+              <a href="/docs/models/connect">Настройка IDE ↗</a>
+            </div>
+            <span className="knobs" aria-hidden><i /><i /></span>
+          </article>
+          <article className="plate kg-terminal">
+            <div className="terminal-head"><span className="terminal-dots">● ● ●</span><span>TERMINAL</span></div>
+            <pre><code><em>$</em> {CONNECT_STEPS[0]}{'\n'}<em>$</em> {CONNECT_STEPS[1]}{'\n'}<em>$</em> {CONNECT_STEPS[2]}</code></pre>
+          </article>
+        </section>
+
+        <section id="catalog" className="kg-section">
+          <div className="plate kg-section-title">
+            <div className="eyebrow">02 / Каталог</div>
+            <h2>Каталог и типы моделей</h2>
           </div>
+          <div className="kg-catalog-grid">
+            {LANDING_CATALOG.map((item) => (
+              <article key={item.title} className="plate kg-feature">
+                <span className="kg-symbol" aria-hidden>{item.symbol}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="compare" className="kg-section">
+          <CompareChart models={models} />
+        </section>
+
+        <section id="tariffs" className="kg-section">
+          <div className="plate kg-section-title">
+            <div className="eyebrow">04 / Тарифы</div>
+            <h2>Тарифы и доступ к моделям</h2>
+          </div>
+          {tariffPlans.length > 0 ? (
+            <div className="kg-tariff-grid">
+              {tariffPlans.map((plan) => (
+                <article key={plan.key} className={`plate kg-price ${plan.isFeatured ? 'is-featured' : ''}`}>
+                  {plan.isFeatured ? <span className="kg-price-tag">ХИТ</span> : null}
+                  <h3>{plan.label}</h3>
+                  <strong>${Number.isInteger(plan.priceUsd) ? plan.priceUsd : plan.priceUsd.toFixed(2)}</strong>
+                  <p>{plan.kind === 'unlimited' ? 'Без лимита токенов' : 'Пул токенов'} · {plan.days} дн.</p>
+                  <a href="/pricing">Подробнее ↗</a>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="kg-note">Тарифы подписок появятся здесь после настройки.</p>
+          )}
+          <p className="kg-note">Оплата по СБП, картой или криптовалютой. Цены и состав каталога обновляются автоматически.</p>
+        </section>
+
+        <section id="api" className="kg-section">
+          <div className="plate kg-section-title">
+            <div className="eyebrow">05 / Интеграция</div>
+            <h2>CLI и API для работы с моделями</h2>
+          </div>
+          <div className="kg-api-grid">
+            <article className="plate kg-api-card">
+              <span className="kg-symbol" aria-hidden>›_</span>
+              <h3>API и SDK</h3>
+              <p>Подключайте инструменты разработки через OpenAI-совместимый протокол.</p>
+              <code>/v1/responses</code>
+            </article>
+            <article className="plate kg-terminal">
+              <div className="terminal-head"><span className="terminal-dots">● ● ●</span><span>HTTP REQUEST</span></div>
+              <pre><code><em>POST</em> {API_SNIPPET[0].replace(/^POST /, '')}{'\n'}{API_SNIPPET[1]}{'\n'}{API_SNIPPET[2]}</code></pre>
+            </article>
+          </div>
+          <div className="kg-inline-links kg-api-links">
+            <a href="/docs">Документация API ↗</a>
+            <a href="/docs/models/chat">Chat Completions ↗</a>
+            <a href="/docs/models/responses">Responses ↗</a>
+          </div>
+        </section>
+
+        <section id="faq" className="kg-section">
+          <article className="plate kg-faq">
+            <div>
+              <div className="eyebrow">06 / Поддержка</div>
+              <h2>Частые вопросы</h2>
+              <span className="knobs" aria-hidden><i /><i /><i /></span>
+            </div>
+            <div className="kg-faq-list">
+              {LANDING_FAQ.map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer className="kg-footer">
+        <span><BrandName /> / AI API Gateway</span>
+        <div className="kg-footer-links">
+          <a href="/models">Модели</a>
+          <a href="/pricing">Тарифы</a>
+          <a href="/docs">Документация</a>
+          <a href="/status">Статус</a>
         </div>
-      </header>
-
-      {/* Hero Single-Screen Main Section */}
-      <section className="lp-hero">
-        <div className="lp-hero-glow" aria-hidden />
-
-        <motion.div
-          className="lp-hero-copy"
-          initial={reduce ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <h1 className="lp-hero-headline">
-            Все AI-модели. <br />
-            <span className="lp-hero-gradient-text">Один баланс.</span>
-          </h1>
-
-          <p className="lp-hero-desc">
-            Доступ к Claude, DeepSeek, GPT и другим моделям в 10 раз дешевле официальных тарифов. Один универсальный API-ключ для всего.
-          </p>
-
-          <div className="lp-metric-pill">
-            <span className="lp-metric-dot" />
-            <span className="lp-metric-label">Цена от</span>
-            <strong className="lp-metric-num">$0.00</strong>
-            <span className="lp-metric-unit">за 1 млн токенов</span>
-          </div>
-
-          <div className="lp-hero-cta">
-            <a className="btn btn-primary btn-lg lp-hero-btn-main" href={loggedIn ? '/overview' : '/register'} target="_blank" rel="noreferrer">
-              {loggedIn ? 'Открыть кабинет' : 'Получить API-ключ'}
-            </a>
-            <a className="btn btn-secondary btn-lg" href="/models" target="_blank" rel="noreferrer">
-              Каталог моделей
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="lp-hero-visual"
-          initial={reduce ? false : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <GatewayControlDeck models={models} />
-        </motion.div>
-      </section>
+        <a href="#home">Наверх ↑</a>
+      </footer>
     </div>
   )
 }

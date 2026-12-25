@@ -11,7 +11,7 @@
   gap: 32px;
   padding: 32px;
   background:
-    radial-gradient(420px 240px at 20% 10%, rgba(47, 107, 255, 0.16), transparent 70%),
+    radial-gradient(420px 240px at 20% 10%, rgba(0, 0, 0, 0.16), transparent 70%),
     #f7f8fb;
   border-right: 1px solid var(--border)}
 
@@ -135,14 +135,14 @@
   cursor: pointer;
   background:
     linear-gradient(#f7f8fb, #f7f8fb) padding-box,
-    linear-gradient(135deg, rgba(47, 107, 255, 0.7), rgba(15, 23, 42, 0.044) 42%, rgba(47, 107, 255, 0.35)) border-box;
+    linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(15, 23, 42, 0.044) 42%, rgba(0, 0, 0, 0.35)) border-box;
   border: 1px solid transparent;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04)}
 
 .auth-terms:hover {
   background:
     linear-gradient(#f7f8fb, #f7f8fb) padding-box,
-    linear-gradient(135deg, rgba(112, 197, 250, 0.9), rgba(15, 23, 42, 0.066) 42%, rgba(47, 107, 255, 0.5)) border-box}
+    linear-gradient(135deg, rgba(112, 197, 250, 0.9), rgba(15, 23, 42, 0.066) 42%, rgba(0, 0, 0, 0.5)) border-box}
 
 .auth-terms input {
   margin-top: 3px;
@@ -216,7 +216,7 @@
 
 .user-auth-tabs button.is-active {
   color: #ffffff;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%)}
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%)}
 
 .user-auth .admin-login-form {
   margin-top: 18px}
@@ -311,9 +311,9 @@
   padding: 8px 14px;
   margin-top: 4px;
   border-radius: 999px;
-  background: rgba(47, 107, 255, 0.08);
-  border: 1px solid rgba(47, 107, 255, 0.28);
-  color: #5b8cff;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  color: #3a3a3a;
   font-size: 13px;
   font-weight: 500;
   text-align: center}
@@ -328,9 +328,9 @@
   margin: 0;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(47, 107, 255, 0.22);
-  background: rgba(47, 107, 255, 0.08);
-  color: #5b8cff;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.08);
+  color: #3a3a3a;
   font-size: 13px;
   line-height: 1.45}
 
@@ -371,9 +371,9 @@
     background 0.18s var(--ease)}
 
 .code-input-cell:focus {
-  border-color: rgba(47, 107, 255, 0.55);
-  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.14);
-  background: rgba(47, 107, 255, 0.06)}
+  border-color: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.06)}
 
 .code-input-cell:disabled {
   opacity: 0.55}
@@ -394,4 +394,118 @@
 
   .verify-actions {
     grid-template-columns: 1fr}
+}
+
+/* Sourcecraft-style sign-in methods */
+.auth-methods {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.auth-field-label {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.auth-magic-form {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-magic-row {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-magic-row .input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.auth-magic-row .btn {
+  flex-shrink: 0;
+}
+
+.auth-magic-note {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.auth-magic-note a {
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.auth-divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.auth-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  border-radius: 8px;
+  background: #f2f3f5;
+  color: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.auth-google:hover {
+  background: #e9eaec;
+}
+
+.auth-telegram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: #ffffff;
+  color: rgba(0, 0, 0, 0.85);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.auth-telegram:hover {
+  background: #f2f3f5;
+}
+
+.auth-telegram:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .auth-magic-row {
+    flex-direction: column;
+  }
 }

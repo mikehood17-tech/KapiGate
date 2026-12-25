@@ -96,8 +96,8 @@
 .models-provider-tab.is-active {
   color: #ffffff !important;
   border-color: transparent !important;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(47, 107, 255, 0.28) !important}
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.28) !important}
 
 
 /* ==========================================================================
@@ -186,7 +186,7 @@
   padding: 3px;
   box-sizing: border-box}
 
-.model-row-free .model-cell-icon { background: rgba(47, 107, 255, 0.1); border-color: rgba(47, 107, 255, 0.25)}
+.model-row-free .model-cell-icon { background: rgba(0, 0, 0, 0.1); border-color: rgba(0, 0, 0, 0.25)}
 .model-row-openai .model-cell-icon { background: rgba(96, 165, 250, 0.1); border-color: rgba(96, 165, 250, 0.25)}
 .model-row-anthropic .model-cell-icon { background: rgba(251, 146, 60, 0.1); border-color: rgba(251, 146, 60, 0.25)}
 .model-row-gemini .model-cell-icon { background: rgba(234, 179, 8, 0.1); border-color: rgba(234, 179, 8, 0.25)}
@@ -233,7 +233,7 @@
 
 .model-cell-copy:hover {
   background: rgba(15, 23, 42, 0.044);
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .model-cell-copy.is-copied {
   color: #059669}
@@ -263,7 +263,7 @@
 
 .model-cell-rate strong {
   font-weight: 750;
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .is-free .model-cell-rate strong {
   color: #059669}
@@ -337,11 +337,11 @@
   align-items: center;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(47, 107, 255, 0.07);
-  border: 1px solid rgba(47, 107, 255, 0.16);
+  background: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.16);
   font-size: 11.5px;
   font-weight: 700;
-  color: #5b8cff;
+  color: #3a3a3a;
   white-space: nowrap}
 
 .model-cell-ratio.is-free {
@@ -370,9 +370,9 @@
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1)}
 
 .model-more-btn:hover {
-  background: rgba(47, 107, 255, 0.15);
-  border-color: rgba(47, 107, 255, 0.4);
-  color: #2f6bff;
+  background: rgba(0, 0, 0, 0.15);
+  border-color: rgba(0, 0, 0, 0.4);
+  color: #1f1f1f;
   transform: translateY(-1px)}
 
 .empty-state {

@@ -33,6 +33,7 @@ const AdminSubscriptions = lazy(() => import('./admin/pages/AdminSubscriptions')
 const AdminUsage = lazy(() => import('./admin/pages/AdminUsage').then((m) => ({ default: m.AdminUsage })))
 const AdminStatistics = lazy(() => import('./admin/pages/AdminStatistics').then((m) => ({ default: m.AdminStatistics })))
 const AdminRpm = lazy(() => import('./admin/pages/AdminRpm').then((m) => ({ default: m.AdminRpm })))
+const AdminTgpay = lazy(() => import('./admin/pages/AdminTgpay').then((m) => ({ default: m.AdminTgpay })))
 const AdminPricing = lazy(() => import('./admin/pages/AdminPricing').then((m) => ({ default: m.AdminPricing })))
 const AdminApiKeys = lazy(() => import('./admin/pages/AdminApiKeys').then((m) => ({ default: m.AdminApiKeys })))
 const AdminAuditLogs = lazy(() => import('./admin/pages/AdminAuditLogs').then((m) => ({ default: m.AdminAuditLogs })))
@@ -226,6 +227,14 @@ export default function App() {
                   element={
                     <Suspense fallback={<div className="admin-loading" style={{ minHeight: '40vh' }} />}>
                       <AdminRpm />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="tgpay"
+                  element={
+                    <Suspense fallback={<div className="admin-loading" style={{ minHeight: '40vh' }} />}>
+                      <AdminTgpay />
                     </Suspense>
                   }
                 />

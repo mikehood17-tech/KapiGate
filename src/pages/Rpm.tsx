@@ -46,7 +46,10 @@ export function Rpm() {
   const [banner, setBanner] = useState<string | null>(null)
   const [watchId, setWatchId] = useState<string | null>(null)
   const [checkoutPlan, setCheckoutPlan] = useState<RpmCatalogPlan | null>(null)
+  const [tgpayBusy, setTgpayBusy] = useState(false)
+  const [tgpayOrderId, setTgpayOrderId] = useState<string | null>(null)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const TGPAY_STORAGE_KEY = 'tgpay_pending_rpm'
 
   const load = useCallback(async () => {
     const next = await userApi.rpm()
@@ -128,6 +131,71 @@ export function Rpm() {
     }
   }, [checkoutPlan])
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const fromUrl = params.get('tgpay')
+    if (fromUrl) {
+      window.history.replaceState({}, '', '/rpm')
+      window.localStorage.setItem(TGPAY_STORAGE_KEY, fromUrl)
+    }
+    const pending = fromUrl || window.localStorage.getItem(TGPAY_STORAGE_KEY)
+    if (!pending) return
+    setBanner('Проверяем оплату через СБП…')
+    setTgpayOrderId(pending)
+  }, [])
+
+  useEffect(() => {
+    if (!tgpayOrderId) return
+    let stopped = false
+    const finish = () => {
+      window.localStorage.removeItem(TGPAY_STORAGE_KEY)
+      setTgpayOrderId(null)
+    }
+    const tick = async () => {
+      try {
+        const { order } = await userApi.tgpayOrder(tgpayOrderId)
+        if (stopped) return
+        if (order.credited_at) {
+          finish()
+          setCheckoutPlan(null)
+          setBanner('Оплата получена — RPM-план активирован')
+          toast('RPM-план активирован')
+          void load()
+        } else if (['refunded', 'failed', 'canceled', 'expired'].includes(order.payment_status)) {
+          finish()
+          setBanner(`Платёж не завершён: ${order.payment_status}`)
+        }
+      } catch {
+        // keep polling
+      }
+    }
+    void tick()
+    const timer = window.setInterval(() => void tick(), 3000)
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+    }
+  }, [tgpayOrderId, load, toast])
+
+  const handleTgpayRpm = async () => {
+    if (!checkoutPlan || tgpayBusy) return
+    setTgpayBusy(true)
+    try {
+      const { order } = await userApi.tgpayCreateOrder({ purpose: 'rpm', productCode: checkoutPlan.key })
+      window.localStorage.setItem(TGPAY_STORAGE_KEY, order.orderId)
+      if (order.paymentUrl) {
+        window.location.href = order.paymentUrl
+        return
+      }
+      setBanner(`Счёт создан на ${(order.amountMinor / 100).toFixed(0)} ₽ — ссылка на оплату не получена`)
+      setTgpayOrderId(order.orderId)
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Не удалось создать платёж', 'error')
+    } finally {
+      setTgpayBusy(false)
+    }
+  }
+
 
 
 
@@ -147,12 +215,12 @@ export function Rpm() {
         <div className="studio-hero-title-group">
           <h1>RPM</h1>
           <p>
-            Requests per minute for this account. One plan covers every API key. Pay cleanly with Card, Apple Pay, or Crypto.
+            Запросов в минуту для аккаунта. Один тариф действует на все API-ключи. Оплата картой, Apple Pay или криптовалютой.
           </p>
         </div>
         {data ? (
           <div className="rpm-current">
-            <span>Current</span>
+            <span>Текущий</span>
             <strong>{data.rpm} RPM</strong>
             {data.source !== 'free' && data.expiresAt ? (
               <small>until {formatUntil(data.expiresAt)} UTC</small>
@@ -204,7 +272,7 @@ export function Rpm() {
                       if (!data?.supportUrl) event.preventDefault()
                     }}
                   >
-                    Contact support
+                    Написать в поддержку
                   </a>
                 ) : plan.priceCents <= 0 ? (
                   <button className="btn btn-secondary rpm-btn" type="button" disabled>
@@ -255,6 +323,19 @@ export function Rpm() {
               <button
                 type="button"
                 className="rpm-method-btn"
+                disabled={tgpayBusy}
+                onClick={() => void handleTgpayRpm()}
+              >
+                <div className="rpm-method-top">
+                  <span className="rpm-method-title">СБП / карта РФ — оплата в ₽</span>
+                  <span className="rpm-method-price">${formatPrice(checkoutPlan.priceCents)} × 2</span>
+                </div>
+                <span className="rpm-method-note">Итог в рублях = цена × 2 × курс шлюза, комиссия включена</span>
+              </button>
+
+              <button
+                type="button"
+                className="rpm-method-btn"
                 disabled
                 title="Card payments are currently disabled"
                 style={{ opacity: 0.5, cursor: 'not-allowed' }}
@@ -265,11 +346,11 @@ export function Rpm() {
                       <rect x="2" y="5" width="20" height="14" rx="2" />
                       <line x1="2" y1="10" x2="22" y2="10" />
                     </svg>
-                    Card / Pay (Disabled)
+                    Карта / Pay (отключено)
                   </span>
                   <span className="rpm-method-price">${selectedTier.cardPrice}</span>
                 </div>
-                <span className="rpm-method-note">Payments disabled — configure your card gateway</span>
+                <span className="rpm-method-note">Оплата отключена — настройте карточный шлюз</span>
               </button>
 
               <button
@@ -287,11 +368,11 @@ export function Rpm() {
                       <path d="M8.5 6.5v11" />
                       <path d="M11 5v2m0 10v2m3-14v2m0 10v2" />
                     </svg>
-                    Crypto (Disabled)
+                    Криптовалюта (отключена)
                   </span>
                   <span className="rpm-method-price">${selectedTier.cryptoPrice}</span>
                 </div>
-                <span className="rpm-method-note">Crypto gateway disabled</span>
+                <span className="rpm-method-note">Криптошлюз отключён</span>
               </button>
             </div>
 
@@ -300,9 +381,10 @@ export function Rpm() {
                 id="rpm-pay-btn"
                 className="btn btn-primary rpm-pay-submit"
                 type="button"
-                disabled
+                disabled={tgpayBusy}
+                onClick={() => void handleTgpayRpm()}
               >
-                Payments disabled (configure provider)
+                {tgpayBusy ? 'Создаём счёт…' : 'Оплатить в ₽ через СБП'}
               </button>
             </div>
           </div>

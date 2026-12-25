@@ -105,7 +105,7 @@ function TotalsCard({
           <dd>{compact(totals.totalTokens)}</dd>
         </div>
         <div>
-          <dt>Revenue</dt>
+          <dt>Выручка</dt>
           <dd>{usd(totals.costUsd)}</dd>
         </div>
       </dl>
@@ -222,7 +222,7 @@ export function ModelUsagePanel() {
     <section className="model-usage">
       <div className="admin-statistics-charts-toolbar">
         <div>
-          <h2>Model requests</h2>
+          <h2>Запросы к моделям</h2>
           <p>
             Every gateway call, free and paid. Revenue is what users actually spent, so free
             models always read $0.
@@ -249,7 +249,7 @@ export function ModelUsagePanel() {
           <TotalsCard title="All requests" tone="all" totals={totals.all} />
           <TotalsCard title="Free models" tone="free" totals={totals.free} shareOf={totals.all.requests} />
           <TotalsCard title="Paid models" tone="paid" totals={totals.paid} shareOf={totals.all.requests} />
-          <TotalsCard title="Tools" tone="tool" totals={totals.tools} shareOf={totals.all.requests} />
+          <TotalsCard title="Инструменты" tone="tool" totals={totals.tools} shareOf={totals.all.requests} />
         </div>
       ) : null}
 
@@ -257,13 +257,13 @@ export function ModelUsagePanel() {
         <section className="admin-card model-usage-chart-card">
           <div className="admin-card-header">
             <div>
-              <h2>Requests per day</h2>
-              <p>Stacked by tier — hover a bar for the exact split.</p>
+              <h2>Запросов в день</h2>
+              <p>Столбцы по типу — наведите на столбец для точного разбиения.</p>
             </div>
             <div className="model-usage-legend">
               <span className="is-free">Free</span>
               <span className="is-paid">Paid</span>
-              <span className="is-tool">Tools</span>
+              <span className="is-tool">Инструменты</span>
             </div>
           </div>
           <DailyBars points={data.daily} />
@@ -273,8 +273,8 @@ export function ModelUsagePanel() {
       <section className="admin-card admin-statistics-panel">
         <div className="admin-card-header">
           <div>
-            <h2>Per-model breakdown</h2>
-            <p>Sorted by requests. Click a numeric header to re-sort.</p>
+            <h2>Разбивка по моделям</h2>
+            <p>Сортировка по запросам. Нажмите на числовой заголовок, чтобы пересортировать.</p>
           </div>
         </div>
 
@@ -333,8 +333,8 @@ export function ModelUsagePanel() {
         <section className="admin-card admin-statistics-panel">
           <div className="admin-card-header">
             <div>
-              <h2>Heaviest users</h2>
-              <p>Top consumers in this window across all models.</p>
+              <h2>Самые активные пользователи</h2>
+              <p>Крупнейшие потребители за период по всем моделям.</p>
             </div>
           </div>
           <div className="admin-statistics-table-scroll">

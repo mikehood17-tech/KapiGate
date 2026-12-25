@@ -183,7 +183,7 @@
 
 .sidebar-menu-button.is-active svg,
 .sidebar-menu-button[data-active] svg {
-  color: #2f6bff}
+  color: #1f1f1f}
 
 .sidebar-ext-icon {
   margin-left: auto;
@@ -244,7 +244,7 @@
 
 .sidebar-status-pill.is-active {
   background: rgba(15, 23, 42, 0.039);
-  border-color: rgba(47, 107, 255, 0.25);
+  border-color: rgba(0, 0, 0, 0.25);
   color: #fff}
 
 .sidebar-status-indicator {
@@ -295,9 +295,9 @@
   padding: 8px 10px;
   border-radius: var(--radius);
   background:
-    linear-gradient(135deg, rgba(47, 107, 255, 0.18), rgba(74, 123, 245, 0.1) 55%, rgba(251, 146, 60, 0.06));
-  border: 1px solid rgba(47, 107, 255, 0.24);
-  box-shadow: 0 8px 24px rgba(47, 107, 255, 0.06)}
+    linear-gradient(135deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.1) 55%, rgba(251, 146, 60, 0.06));
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06)}
 
 .balance-label {
   font-size: 12px;
@@ -382,8 +382,8 @@
   -webkit-mask-image: -webkit-radial-gradient(white, black);
   mask-image: radial-gradient(white, black);
   background:
-    radial-gradient(120% 120% at 0% 0%, rgba(47, 107, 255, 0.08), transparent 60%),
-    radial-gradient(100% 100% at 100% 100%, rgba(47, 107, 255, 0.06), transparent 55%),
+    radial-gradient(120% 120% at 0% 0%, rgba(0, 0, 0, 0.08), transparent 60%),
+    radial-gradient(100% 100% at 100% 100%, rgba(0, 0, 0, 0.06), transparent 55%),
     #ffffff !important;
   backdrop-filter: blur(28px) !important;
   -webkit-backdrop-filter: blur(28px) !important;
@@ -392,7 +392,7 @@
   box-shadow:
     0 28px 72px rgba(15, 23, 42, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 0 40px rgba(47, 107, 255, 0.08) !important}
+    0 0 40px rgba(0, 0, 0, 0.08) !important}
 
 .modal-settings .modal-header {
   padding: 18px 24px;
@@ -416,8 +416,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2f6bff;
-  box-shadow: 0 0 8px rgba(47, 107, 255, 0.8)}
+  background: #1f1f1f;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8)}
 
 .modal-panel.modal-settings .modal-body,
 .modal-settings .modal-body {
@@ -487,11 +487,11 @@
   box-shadow: none !important}
 
 .settings-tab-btn.is-active {
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%) !important;
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%) !important;
   border: 0 !important;
   color: #ffffff !important;
   font-weight: 650;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(47, 107, 255, 0.28) !important}
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.28) !important}
 
 .settings-tab-btn.is-active svg {
   color: #ffffff;
@@ -507,7 +507,7 @@
   flex-direction: column;
   gap: 16px;
   background:
-    radial-gradient(100% 100% at 100% 0%, rgba(47, 107, 255, 0.04), transparent 60%),
+    radial-gradient(100% 100% at 100% 0%, rgba(0, 0, 0, 0.04), transparent 60%),
     #ffffff;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
@@ -651,10 +651,10 @@
   box-shadow: 0 0 10px rgba(34, 197, 94, 0.15)}
 
 .settings-badge.badge-accent {
-  background: rgba(47, 107, 255, 0.14);
-  border-color: rgba(47, 107, 255, 0.32);
-  color: #2f6bff;
-  box-shadow: 0 0 10px rgba(47, 107, 255, 0.15)}
+  background: rgba(0, 0, 0, 0.14);
+  border-color: rgba(0, 0, 0, 0.32);
+  color: #1f1f1f;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15)}
 
 .settings-danger-box {
   margin-top: 10px;
@@ -728,9 +728,9 @@
 .settings-ref-linked-card {
   padding: 14px 18px;
   border-radius: 14px;
-  border: 1px solid rgba(47, 107, 255, 0.28);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(47, 107, 255, 0.12), transparent 60%),
+    radial-gradient(120% 140% at 0% 0%, rgba(0, 0, 0, 0.12), transparent 60%),
     #ffffff;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.088);
   display: flex;
@@ -748,9 +748,9 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(47, 107, 255, 0.15);
-  border: 1px solid rgba(47, 107, 255, 0.3);
-  color: #2f6bff;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  color: #1f1f1f;
   flex-shrink: 0}
 
 .settings-ref-linked-meta {
@@ -766,7 +766,7 @@
 .settings-ref-linked-title strong {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 14px;
-  color: #2f6bff;
+  color: #1f1f1f;
   letter-spacing: 0.04em;
   font-weight: 700}
 
@@ -800,7 +800,7 @@
 @media (hover: hover) {
   .settings-metric-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(47, 107, 255, 0.35);
+    border-color: rgba(0, 0, 0, 0.35);
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.105)}
 }
 
@@ -817,9 +817,9 @@
   letter-spacing: 0.05em;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(47, 107, 255, 0.12);
-  border: 1px solid rgba(47, 107, 255, 0.25);
-  color: #2f6bff}
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  color: #1f1f1f}
 
 .settings-metric-card strong {
   font-size: 19px;
@@ -848,12 +848,12 @@
   line-height: 1.4}
 
 .rewards-referral-notice.is-info {
-  border-color: rgba(74, 123, 245, 0.28);
-  background: rgba(74, 123, 245, 0.08)}
+  border-color: rgba(0, 0, 0, 0.28);
+  background: rgba(0, 0, 0, 0.08)}
 
 .rewards-referral-notice.is-success {
-  border-color: rgba(47, 107, 255, 0.35);
-  background: rgba(47, 107, 255, 0.1)}
+  border-color: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.1)}
 
 .rewards-referral-hint {
   display: block;
@@ -881,7 +881,7 @@
     margin: auto !important;
     border: 1px solid rgba(15, 23, 42, 0.12) !important;
     background:
-      radial-gradient(120% 120% at 0% 0%, rgba(47, 107, 255, 0.08), transparent 60%),
+      radial-gradient(120% 120% at 0% 0%, rgba(0, 0, 0, 0.08), transparent 60%),
       #ffffff !important;
     backdrop-filter: blur(28px) !important;
     -webkit-backdrop-filter: blur(28px) !important;
@@ -973,7 +973,7 @@
     box-shadow: none !important}
 
   .settings-tab-btn.is-active {
-    background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%) !important;
+    background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%) !important;
     color: #ffffff !important;
     border: 0 !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important}
@@ -1201,11 +1201,11 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, rgba(47, 107, 255, 0.2), rgba(74, 123, 245, 0.16));
-  border: 1px solid rgba(74, 123, 245, 0.2);
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.16));
+  border: 1px solid rgba(0, 0, 0, 0.2);
   font-weight: 650;
   font-size: 13px;
-  color: #1f56e0;
+  color: #000000;
   flex-shrink: 0}
 
 .user-chip strong {
@@ -1251,8 +1251,8 @@
 
 .verify-strip-banner {
   width: 100%;
-  background: linear-gradient(90deg, rgba(0, 136, 204, 0.12) 0%, rgba(47, 107, 255, 0.16) 50%, rgba(0, 136, 204, 0.12) 100%);
-  border-bottom: 1px solid rgba(47, 107, 255, 0.22);
+  background: linear-gradient(90deg, rgba(0, 136, 204, 0.12) 0%, rgba(0, 0, 0, 0.16) 50%, rgba(0, 136, 204, 0.12) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
   padding: 10px 24px;
   display: flex;
   align-items: center;
@@ -1262,8 +1262,8 @@
   z-index: 5}
 
 .verify-strip-banner:hover {
-  background: linear-gradient(90deg, rgba(0, 136, 204, 0.18) 0%, rgba(47, 107, 255, 0.24) 50%, rgba(0, 136, 204, 0.18) 100%);
-  border-bottom-color: rgba(47, 107, 255, 0.38)}
+  background: linear-gradient(90deg, rgba(0, 136, 204, 0.18) 0%, rgba(0, 0, 0, 0.24) 50%, rgba(0, 136, 204, 0.18) 100%);
+  border-bottom-color: rgba(0, 0, 0, 0.38)}
 
 .verify-strip-link {
   width: 100%;
@@ -1299,16 +1299,16 @@
   align-items: center;
   padding: 3px 10px;
   border-radius: 6px;
-  background: rgba(47, 107, 255, 0.2);
-  color: #2f6bff;
+  background: rgba(0, 0, 0, 0.2);
+  color: #1f1f1f;
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid rgba(47, 107, 255, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.35);
   margin-left: 6px;
   transition: all 0.15s ease}
 
 .verify-strip-link:hover .verify-strip-cta {
-  background: #2f6bff;
+  background: #1f1f1f;
   color: #0f172a}
 
 @media (max-width: 640px) {
@@ -1390,20 +1390,20 @@
   margin: 0;
   padding: 0 10px;
   border-radius: 12px;
-  border: 1px solid rgba(47, 107, 255, 0.32);
+  border: 1px solid rgba(0, 0, 0, 0.32);
   cursor: pointer;
   color: inherit;
   font: inherit;
   text-align: left;
   background:
-    linear-gradient(120deg, rgba(47, 107, 255, 0.2), rgba(47, 107, 255, 0.1) 55%, rgba(58, 159, 216, 0.1)),
+    linear-gradient(120deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1) 55%, rgba(58, 159, 216, 0.1)),
     #ffffff;
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.056);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease)}
 
 .topbar-tg-offer:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: rgba(47, 107, 255, 0.55);
+  border-color: rgba(0, 0, 0, 0.55);
   box-shadow: 0 11px 26px rgba(15, 23, 42, 0.077)}
 
 .topbar-tg-offer:focus-visible {
@@ -1505,7 +1505,7 @@
 .topbar-social-btn.lp-social-tg:hover {
   border-color: rgba(56, 178, 234, 0.45);
   background: rgba(56, 178, 234, 0.12);
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .topbar-social-btn.lp-social-x:hover {
   border-color: rgba(15, 23, 42, 0.16);
@@ -1668,7 +1668,7 @@
 
 .topbar-balance:hover {
   background: rgba(15, 23, 42, 0.044);
-  border-color: rgba(47, 107, 255, 0.28);
+  border-color: rgba(0, 0, 0, 0.28);
   color: var(--text)}
 
 .topbar-balance-amount {
@@ -1780,8 +1780,8 @@
     height: 100dvh;
     /* Mobile drawer must fully cover the page beneath it. */
     background:
-      linear-gradient(180deg, rgba(47, 107, 255, 0.08), transparent 28%),
-      linear-gradient(210deg, rgba(74, 123, 245, 0.06), transparent 40%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 28%),
+      linear-gradient(210deg, rgba(0, 0, 0, 0.06), transparent 40%),
       #1c1f24;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

@@ -107,7 +107,7 @@ export function Layout() {
     const params = new URLSearchParams(location.search)
     let dirty = false
     if (params.get('bridged') === 'google') {
-      toast(`Google привязан — вход доступен на ${brand.siteUrl.replace(/^https?:\/\//, '')}`)
+      toast(`Google linked — you can sign in on ${brand.siteUrl.replace(/^https?:\/\//, '')}`)
       void refresh()
       params.delete('bridged')
       dirty = true
@@ -119,7 +119,7 @@ export function Layout() {
     const authError = params.get('auth_error')
     if (authError) {
       const shown = /\bip\b|ip network|only 1 account|one account per|signup network/i.test(authError)
-        ? 'Сейчас нельзя завершить регистрацию.'
+        ? "We can't register you right now."
         : authError
       toast(shown, 'error')
       params.delete('auth_error')
@@ -207,7 +207,7 @@ export function Layout() {
       <button
         className="nav-backdrop"
         type="button"
-        aria-label="Закрыть меню"
+        aria-label="Close menu"
         tabIndex={menuOpen ? 0 : -1}
         onClick={() => setMenuOpen(false)}
       />
@@ -306,7 +306,7 @@ export function Layout() {
                 <span className={`sidebar-status-dot-ping ${systemHealthy === false ? 'is-warning' : ''}`} />
                 <span className={`sidebar-status-dot ${systemHealthy === false ? 'is-warning' : ''}`} />
               </span>
-              <span>{systemHealthy === false ? 'Есть проблемы с сервисом' : 'Все системы работают'}</span>
+              <span>{systemHealthy === false ? 'Degraded performance' : 'All systems normal'}</span>
             </NavLink>
           </div>
         </div>
@@ -319,7 +319,7 @@ export function Layout() {
           <button
             className="burger-btn"
             type="button"
-            aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="app-sidebar"
             onClick={() => setMenuOpen((open) => !open)}
@@ -375,8 +375,8 @@ export function Layout() {
             <NavLink
               to="/billing"
               className="topbar-balance"
-              title="Пополнить"
-              aria-label={`Баланс ${formatUsdBalance(user.balanceTokens)}. Пополнить`}
+              title="Top up"
+              aria-label={`Balance ${formatUsdBalance(user.balanceTokens)}. Top up`}
             >
               <IconWallet size={15} />
               <span className="sr-only">Баланс:</span>
@@ -386,8 +386,8 @@ export function Layout() {
               className="user-chip user-chip-button topbar-account"
               type="button"
               onClick={() => openAccountMenu()}
-              title="Настройки"
-              aria-label="Настройки аккаунта"
+              title="Settings"
+              aria-label="Account settings"
             >
               <span className="avatar" aria-hidden>
                 <IconUser size={15} />
@@ -411,8 +411,8 @@ export function Layout() {
         onClose={() => {
           if (!loggingOut) setLogoutOpen(false)
         }}
-        title="Выйти из аккаунта?"
-        description="Текущий сеанс будет завершён."
+        title="Sign out?"
+        description="This will revoke your current session cookie."
         footer={
           <>
             <button
@@ -421,10 +421,10 @@ export function Layout() {
               disabled={loggingOut}
               onClick={() => setLogoutOpen(false)}
             >
-              Отмена
+              Cancel
             </button>
             <button className="btn btn-danger" type="button" disabled={loggingOut} onClick={() => void confirmLogout()}>
-              {loggingOut ? 'Выход…' : 'Выйти'}
+              {loggingOut ? 'Signing out…' : 'Sign out'}
             </button>
           </>
         }
@@ -435,7 +435,7 @@ export function Layout() {
       <Modal
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
-        title="Настройки"
+        title="Settings"
         panelClassName="modal-settings"
       >
         <div className="settings-layout">
@@ -580,7 +580,7 @@ export function Layout() {
                     </button>
                   </div>
                   <small className="settings-ref-hint">
-                    При переходе по вашей реферальной ссылке код активируется автоматически.
+                    Все, кто перейдёт по вашей реферальной ссылке, получат код автоматически.
                   </small>
                 </div>
 
@@ -595,10 +595,10 @@ export function Layout() {
                       </div>
                       <div className="settings-ref-linked-meta">
                         <span className="settings-ref-linked-title">
-                          Активирован реферальный код: <strong>{rewards.referredByCode}</strong>
+                          Активированный реферальный код: <strong>{rewards.referredByCode}</strong>
                         </span>
                         <span className="settings-ref-linked-sub">
-                          Постоянная связь • Изменить нельзя
+                          Постоянная привязка • Изменить нельзя
                         </span>
                       </div>
                     </div>
@@ -630,7 +630,7 @@ export function Layout() {
                       </button>
                     </div>
                     <small className="settings-ref-hint">
-                      После активации реферальная связь становится постоянной и не может быть изменена.
+                      После активации реферальная привязка постоянна и не меняется.
                     </small>
                     {referralNotice ? <small className="rewards-referral-hint">{referralNotice}</small> : null}
                   </div>
@@ -701,7 +701,7 @@ export function Layout() {
                       navigate('/keys')
                     }}
                   >
-                    Manage keys ↗
+                    Управлять ключами ↗
                   </button>
                 </div>
 
@@ -720,7 +720,7 @@ export function Layout() {
                         navigate('/rpm')
                       }}
                     >
-                      Increase
+                      Увеличить
                     </button>
                   </span>
                 </div>
@@ -760,7 +760,7 @@ export function Layout() {
                       navigate('/billing')
                     }}
                   >
-                    Top up ↗
+                    Пополнить ↗
                   </button>
                 </div>
 
@@ -777,7 +777,7 @@ export function Layout() {
                       navigate('/subscriptions')
                     }}
                   >
-                    Subscriptions ↗
+                    Подписки ↗
                   </button>
                 </div>
 
@@ -794,7 +794,7 @@ export function Layout() {
                       navigate('/models')
                     }}
                   >
-                    View models ↗
+                    Каталог моделей ↗
                   </button>
                 </div>
               </div>

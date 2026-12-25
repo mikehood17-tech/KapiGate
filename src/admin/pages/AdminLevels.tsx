@@ -97,14 +97,14 @@ export function AdminLevels() {
       <section className="admin-card">
         <div className="admin-card-header">
           <div>
-            <h2>Free model multipliers</h2>
+            <h2>Множители бесплатных моделей</h2>
             <p>
               Level 1 is granted at signup. Reaching level 5 costs ${total.toFixed(2)} in fresh payments across every goal.
               A payment can be split across invoices, and extra amount fills the next goal.
             </p>
           </div>
           <button className="btn btn-primary" type="button" disabled={busy || loading} onClick={save}>
-            Save levels
+            Сохранить уровни
           </button>
         </div>
         <div className="admin-card-body">
@@ -113,9 +113,9 @@ export function AdminLevels() {
               <thead>
                 <tr>
                   <th>Level</th>
-                  <th>How it is earned</th>
-                  <th>Top-up needed</th>
-                  <th>FREE Token Weight</th>
+                  <th>Как получить</th>
+                  <th>Нужно пополнений</th>
+                  <th>Вес бесплатных токенов</th>
                 </tr>
               </thead>
               <tbody>
@@ -129,7 +129,7 @@ export function AdminLevels() {
                     </td>
                     <td>
                       {row.level === 1 ? (
-                        <span className="mono">Signup</span>
+                        <span className="mono">Регистрация</span>
                       ) : (
                         <label className="admin-inline-field">
                           <span>$</span>

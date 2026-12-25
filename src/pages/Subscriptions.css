@@ -7,7 +7,7 @@
   border-radius: 16px;
   border: 1px solid rgba(148, 163, 184, 0.16);
   background:
-    radial-gradient(420px 140px at 0% 0%, rgba(47, 107, 255, 0.12), transparent 62%),
+    radial-gradient(420px 140px at 0% 0%, rgba(0, 0, 0, 0.12), transparent 62%),
     linear-gradient(165deg, #ffffff, #ffffff)}
 
 .subs-kicker {
@@ -16,7 +16,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .subs-status h2,
 .subs-status p {
@@ -55,7 +55,7 @@
   border-radius: 16px;
   border: 1px solid rgba(148, 163, 184, 0.16);
   background:
-    radial-gradient(220px 90px at 0% 0%, rgba(47, 107, 255, 0.1), transparent 62%),
+    radial-gradient(220px 90px at 0% 0%, rgba(0, 0, 0, 0.1), transparent 62%),
     linear-gradient(165deg, #ffffff, #ffffff);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.077);
   transition:
@@ -66,8 +66,8 @@
 
 .subs-plan:hover {
   transform: translateY(-3px);
-  border-color: rgba(47, 107, 255, 0.4);
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.098), 0 0 0 1px rgba(47, 107, 255, 0.1)}
+  border-color: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.098), 0 0 0 1px rgba(0, 0, 0, 0.1)}
 
 .subs-plan:active {
   transform: translateY(-1px);
@@ -76,10 +76,10 @@
 .subs-plan.is-selected {
   border-color: rgba(201, 168, 255, 0.9);
   background:
-    radial-gradient(260px 140px at 0% 0%, rgba(47, 107, 255, 0.2), transparent 68%),
+    radial-gradient(260px 140px at 0% 0%, rgba(0, 0, 0, 0.2), transparent 68%),
     linear-gradient(165deg, #ffffff, #ffffff);
   box-shadow:
-    0 0 0 1px rgba(47, 107, 255, 0.35),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
     0 18px 36px rgba(70, 36, 120, 0.22)}
 
 .subs-plan.is-selected:hover {
@@ -93,7 +93,7 @@
   gap: 8px}
 
 .subs-plan em {
-  color: #5b8cff;
+  color: #3a3a3a;
   font-style: normal;
   font-size: 12px;
   font-weight: 700;
@@ -103,14 +103,14 @@
 .subs-pill {
   border-radius: 999px;
   padding: 3px 8px;
-  background: #2f6bff;
+  background: #1f1f1f;
   color: #160d24;
   font-size: 11px;
   font-weight: 750}
 
 .subs-pill.is-quiet {
-  background: rgba(47, 107, 255, 0.16);
-  color: #1f56e0}
+  background: rgba(0, 0, 0, 0.16);
+  color: #000000}
 
 .subs-plan b {
   font-size: 28px;
@@ -191,14 +191,14 @@
   align-items: baseline;
   padding: 12px 14px;
   border-radius: var(--radius);
-  border: 1px solid rgba(74, 123, 245, 0.28);
-  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  background: rgba(0, 0, 0, 0.12);
   color: var(--text-secondary);
   font-size: 14px;
   overflow-wrap: anywhere}
 
 .subs-banner strong {
-  color: #5b8cff}
+  color: #3a3a3a}
 
 .subs-muted {
   color: var(--text-secondary);
@@ -216,11 +216,11 @@
   padding: 28px 30px;
   border-radius: 20px;
   background:
-    radial-gradient(540px 240px at 0% 0%, rgba(47, 107, 255, 0.15), transparent 60%),
-    radial-gradient(420px 220px at 100% 0%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(540px 240px at 0% 0%, rgba(0, 0, 0, 0.15), transparent 60%),
+    radial-gradient(420px 220px at 100% 0%, rgba(0, 0, 0, 0.12), transparent 60%),
     linear-gradient(150deg, #ffffff, #ffffff);
-  border: 1px solid rgba(47, 107, 255, 0.22);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14), 0 0 35px rgba(47, 107, 255, 0.05)}
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14), 0 0 35px rgba(0, 0, 0, 0.05)}
 
 .extra-tokens-header {
   display: flex;
@@ -235,7 +235,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #2f6bff;
+  color: #1f1f1f;
   margin-bottom: 4px}
 
 .extra-tokens-header h2 {
@@ -284,7 +284,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
-  background: linear-gradient(120deg, #2f6bff, #4b7bf5, #5b8cff);
+  background: linear-gradient(120deg, #1f1f1f, #3a3a3a, #3a3a3a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -367,14 +367,14 @@
   height: 26px;
   border-radius: 50%;
   background: #ffffff;
-  border: 3px solid #2f6bff;
-  box-shadow: 0 0 14px rgba(47, 107, 255, 0.7), 0 2px 6px rgba(15, 23, 42, 0.14);
+  border: 3px solid #1f1f1f;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(15, 23, 42, 0.14);
   cursor: grab;
   transition: transform 0.15s ease, box-shadow 0.15s ease}
 
 .tokens-range-slider::-webkit-slider-thumb:hover {
   transform: scale(1.15);
-  box-shadow: 0 0 20px rgba(47, 107, 255, 0.9), 0 4px 10px rgba(15, 23, 42, 0.175)}
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.9), 0 4px 10px rgba(15, 23, 42, 0.175)}
 
 .tokens-range-slider::-webkit-slider-thumb:active {
   cursor: grabbing;
@@ -385,8 +385,8 @@
   height: 26px;
   border-radius: 50%;
   background: #ffffff;
-  border: 3px solid #2f6bff;
-  box-shadow: 0 0 14px rgba(47, 107, 255, 0.7), 0 2px 6px rgba(15, 23, 42, 0.14);
+  border: 3px solid #1f1f1f;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(15, 23, 42, 0.14);
   cursor: grab}
 
 
@@ -421,9 +421,9 @@
 
 .tokens-preset-chip.is-active {
   color: #ffffff;
-  background: linear-gradient(180deg, #8fb2ff 0%, #2f6bff 55%, #1f56e0 100%);
+  background: linear-gradient(180deg, #c9c9c9 0%, #1f1f1f 55%, #000000 100%);
   border-color: transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(47, 107, 255, 0.28)}
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.28)}
 
 /* Removed extra-tokens-perks per user request */
 

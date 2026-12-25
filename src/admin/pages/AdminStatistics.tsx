@@ -522,7 +522,7 @@ function SoftChart({ title, unit, points, moneyMode }: SoftChartProps) {
             ) : null}
           </svg>
         ) : (
-          <div className="soft-chart-empty">No data for this range</div>
+          <div className="soft-chart-empty">Нет данных за этот период</div>
         )}
 
         {active ? (
@@ -625,7 +625,7 @@ export function AdminStatistics() {
           <section className="admin-card admin-statistics-panel">
             <div className="admin-card-header">
               <div>
-                <h2>Earnings dashboard</h2>
+                <h2>Дашборд доходов</h2>
                 <p>
                   Real purchases by product. Live market: SOL ${display(prices.solUsd)}
                   {prices.source ? ` (${prices.source})` : ''}.
@@ -658,7 +658,7 @@ export function AdminStatistics() {
           <section className="admin-statistics-charts">
             <div className="admin-statistics-charts-toolbar">
               <div>
-                <h2>Charts</h2>
+                <h2>Графики</h2>
                 <p>
                   {data?.charts?.from ?? '—'} → {data?.charts?.to ?? '—'} · revenue tooltips show
                   SOL when paid on-chain
@@ -694,7 +694,7 @@ export function AdminStatistics() {
                   onChange={(e) => setCustomTo(e.target.value)}
                 />
                 <button className="btn btn-secondary btn-sm" type="button" onClick={applyCustom}>
-                  Apply
+                  Применить
                 </button>
               </div>
             ) : null}
@@ -721,9 +721,7 @@ export function AdminStatistics() {
               <div>
                 <h2>Referrals</h2>
                 <p>
-                  Full referral list by default. Search by referrer email or ID to
-                  filter who they invited.
-                </p>
+                  По умолчанию показан весь список рефералов. Поиск по email или ID пригласившего фильтрует, кого он пригласил.</p>
               </div>
             </div>
             <div className="admin-statistics-referral-form">
