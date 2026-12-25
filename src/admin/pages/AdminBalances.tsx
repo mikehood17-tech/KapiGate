@@ -90,7 +90,7 @@ export function AdminBalances() {
             disabled={busy || !email.trim() || !amount || !note.trim() || Math.abs(Number(amount) || 0) < 0.01}
             onClick={adjust}
           >
-            Apply
+            Применить
           </button>
         </div>
       </section>
@@ -98,19 +98,19 @@ export function AdminBalances() {
       <div className="admin-card admin-table-wrap admin-balances-table-wrap">
         {filtered.length === 0 ? (
           <EmptyState
-            title="No transactions yet"
-            description="Top-ups and adjustments will appear here as soon as they happen."
+            title="Транзакций пока нет"
+            description="Пополнения и корректировки появятся здесь после выполнения."
           />
         ) : (
           <table className="admin-table admin-table-fixed-rows">
             <thead>
               <tr>
                 <th>Email</th>
-                <th>Type</th>
+                <th>Тип</th>
                 <th>Сумма</th>
                 <th>Комментарий</th>
-                <th>Status</th>
-                <th>Created</th>
+                <th>Статус</th>
+                <th>Создано</th>
               </tr>
             </thead>
             <tbody>

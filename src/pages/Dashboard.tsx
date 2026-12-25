@@ -78,11 +78,11 @@ export function Dashboard() {
     try {
       const data = await userApi.redeemPromo({ code })
       if (data.type === 'topup_bonus') {
-        toast(`+${data.bonusPercent ?? ''}% bonus active`)
+        toast(`Активирован бонус +${data.bonusPercent ?? ''}%`)
       } else if (data.type === 'free_reset') {
-        toast('Daily free credit limit reset')
+        toast('Дневной лимит бесплатных запросов сброшен')
       } else if (data.type === 'subscription_offer') {
-        toast(`${data.planLabel ?? 'Subscriptions discount'} is active`)
+        toast(`Активна скидка: ${data.planLabel ?? 'Подписка'}`)
       } else if (data.type === 'subscription' || data.planLabel) {
         toast(`${data.planLabel ?? 'Promo'} unlocked`)
       } else {
@@ -185,7 +185,7 @@ export function Dashboard() {
               </svg>
             )}
             <span style={copiedBaseUrl ? { color: '#34d399' } : undefined}>
-              {copiedBaseUrl ? 'Base URL Copied!' : 'Copy Base URL'}
+              {copiedBaseUrl ? 'Базовый URL скопирован!' : 'Копировать базовый URL'}
             </span>
           </button>
 
@@ -219,13 +219,13 @@ export function Dashboard() {
 
       {/* 2. Onboarding Tracker (if incomplete) as Sleek Studio Banner */}
       {!onboardingComplete ? (
-        <section className="ov-onboard-strip" aria-label="Setup guide">
+        <section className="ov-onboard-strip" aria-label="Руководство по настройке">
           <div className="ov-onboard-strip-header">
             <div className="ov-onboard-strip-info">
               <span className="ov-micro-tag">Чек-лист запуска</span>
               <div className="ov-onboard-strip-title-row">
                 <h3>Быстрый старт</h3>
-                <span className="ov-onboard-pill">{onboardingDone} of {onboardingSteps.length} complete</span>
+                <span className="ov-onboard-pill">Выполнено: {onboardingDone} из {onboardingSteps.length}</span>
               </div>
             </div>
             <div className="ov-onboard-progress-ring-wrap">
@@ -375,10 +375,10 @@ export function Dashboard() {
                     <span>
                       {freeTier ? (
                         freeTier.mode === 'free'
-                          ? 'Resets automatically at 00:00 UTC'
-                          : 'Permanent pool · No expiration'
+                          ? 'Сброс автоматически в 00:00 UTC'
+                          : 'Постоянный пул · Без срока действия'
                       ) : (
-                        'Loading limits…'
+                        'Загрузка лимитов…'
                       )}
                     </span>
                     <span>{freeTierPercent}% used</span>
@@ -409,7 +409,7 @@ export function Dashboard() {
                 type="button"
                 onClick={() => {
                   void navigator.clipboard?.writeText(quickStartSnippet(lang))
-                  toast('Snippet copied')
+                  toast('Фрагмент скопирован')
                   setCopiedSnippet(true)
                   setTimeout(() => setCopiedSnippet(false), 1800)
                 }}
@@ -425,7 +425,7 @@ export function Dashboard() {
                   </svg>
                 )}
                 <span style={copiedSnippet ? { color: '#34d399' } : undefined}>
-                  {copiedSnippet ? 'Copied!' : 'Copy'}
+                  {copiedSnippet ? 'Скопировано!' : 'Копировать'}
                 </span>
               </button>
             </div>

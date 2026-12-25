@@ -21,7 +21,7 @@ export function ApiKeys() {
     <div className="page keys-page">
       <div className="page-header">
         <div>
-          <h1>API Keys</h1>
+          <h1>API-ключи</h1>
           <p>Создавайте и управляйте API-ключами для приложений, CLI и агентов.</p>
         </div>
       </div>
@@ -156,7 +156,7 @@ function KeysPanel() {
                   </div>
                   <div className="key-meta-col">
                     <span className="key-meta-label">Последнее использование</span>
-                    <time>{key.lastUsedAt ? formatDate(key.lastUsedAt) : 'Never'}</time>
+                    <time>{key.lastUsedAt ? formatDate(key.lastUsedAt) : 'Не использовался'}</time>
                   </div>
                 </div>
 
